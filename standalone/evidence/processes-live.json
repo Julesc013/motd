@@ -1,0 +1,42 @@
+{
+  "test": "Real Linux /proc smoke; same-user bounded children",
+  "checks": {
+    "cpu_child_observed": true,
+    "cpu_percent_plausible": true,
+    "resident_allocation_visible": true,
+    "write_child_observed": true,
+    "write_counter_nonzero": true,
+    "combined_rate_is_sum": true,
+    "write_rate_matches_counter_and_lifetime": true,
+    "scratch_size_bounded": true
+  },
+  "passed": true,
+  "cpu_percent": 96.8,
+  "rss_KiB": 23308,
+  "io_row_Bps": [
+    "6",
+    "agent",
+    "0",
+    "28435959",
+    "28435959",
+    "motd-write-test"
+  ],
+  "collector_wall_seconds_including_bash_start": 0.02780795099988609,
+  "scratch_bytes": 16777216,
+  "euid": 1000,
+  "raw_kernel_write_bytes": 16777216,
+  "writer_age_bound_centiseconds": [
+    56,
+    59
+  ],
+  "scratch_filesystem": "ext2/ext3",
+  "test_correction": "Initial scratch path was tmpfs and correctly produced zero storage write_bytes; validation moved to a bounded regular file on the workspace filesystem.",
+  "limitations": [
+    "Ordinary same-user workload; no cross-UID privileged collection claim.",
+    "Lifetime-average CPU and I/O, not a recent interval rate.",
+    "The test's 0.5-second workload warmup is outside production runtime."
+  ],
+  "scratch_cleaned": true,
+  "children_cleaned": true,
+  "collector_source_sha256": "b70c2d5e54c08d02a522911020e576236a9f6d1efb54a942a050d89fd2893a52"
+}

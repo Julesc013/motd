@@ -1,0 +1,6 @@
+.work/
+__pycache__/
+*.pyc
+.test-*/
+provenance/history.bundle
+SHA256SUMS

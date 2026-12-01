@@ -1,0 +1,269 @@
+{
+  "runtime_sha256": "9f0ff94ca6942a8ced9860c537c7544f2b792197a17ef5c756cfc8a4542527c9",
+  "platform": "Linux 6.18.64 x86_64",
+  "ssh_version": "OpenSSH_10.0p2 Debian-7+deb13u4, OpenSSL 3.5.9 29 Sep 2026",
+  "elapsed_seconds": 5.852,
+  "isolation": "bwrap private writable system directories; read-only host root; user/PID/UTS namespaces; ephemeral loopback sshd; all test directories/private keys removed",
+  "systemctl": "Mocked only for legacy service retirement in installer qualification; real SSH protocol was exercised",
+  "ssh_latency_benchmark": {
+    "method": "10 paired alternating fresh authenticated interactive SSH connections per variant; starts at client launch, ends at session exit after first prompt; no PAM; isolated small PID namespace",
+    "with_motd_ms": [
+      124.43219200031308,
+      128.57001300017146,
+      141.7257149996658,
+      134.69446999988577,
+      135.49078100004408,
+      130.08991599963338,
+      127.2353939993991,
+      129.30752299962478,
+      124.13932799972827,
+      160.8256480003547
+    ],
+    "without_motd_ms": [
+      81.39695299996674,
+      80.66195700030221,
+      85.42161999957898,
+      83.24045799963642,
+      82.15943700088246,
+      78.66745599949354,
+      79.30392100024619,
+      83.80454999951326,
+      82.10344899998745,
+      80.77932000014698
+    ],
+    "median_with_motd_ms": 129.69871949962908,
+    "median_without_motd_ms": 81.7502009999771,
+    "median_paired_difference_ms": 49.67696649964637
+  },
+  "limitations": [
+    "Test sshd used UsePAM=no; no actual host PAM session integration was exercised.",
+    "Rootless namespace maps only the invoking host UID; cross-UID process visibility is not established by these tests.",
+    "This run covers the installed Debian 13 / Bash 5.2 / OpenSSH versions, not every proposed platform."
+  ],
+  "checks": [
+    {
+      "name": "malformed_source_refused_in_or_context",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fresh_install",
+      "passed": true,
+      "detail": "Installed /etc/profile.d/workshop-motd.sh (root:root, 0644). Open a new interactive SSH login.\n"
+    },
+    {
+      "name": "installed_bytes_match",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "installed_root_0644",
+      "passed": true,
+      "detail": "0:0:644"
+    },
+    {
+      "name": "repeat_install",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "uninstall",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "repeat_uninstall",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "notices_and_ssh_preserved",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "foreign_target_refused",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "symlink_target_refused",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "modified_native_refused_before_changes",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unowned_legacy_extension_refused",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "modified_legacy_refused_before_changes",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "failed_timer_stop_prevents_publication",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "managed_verbose_migration",
+      "passed": true,
+      "detail": "Previous managed MOTD retired; backup: /var/backups/workshop-motd/migration-9kxsHJNq\nInstalled /etc/profile.d/workshop-motd.sh (root:root, 0644). Open a new interactive SSH login.\n"
+    },
+    {
+      "name": "legacy_runtime_removed",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "migration_backup_complete",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "owned_timer_retirement_requested",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "post_migration_reinstall",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "post_migration_uninstall_preserves_backup",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "real_ssh_command_no_motd",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "real_ssh_forced_tty_command_no_motd",
+      "passed": true,
+      "detail": "__TTY_COMMAND_OK__"
+    },
+    {
+      "name": "real_ssh_login_1_exactly_once",
+      "passed": true,
+      "detail": {
+        "exit": 0,
+        "headers": 1
+      }
+    },
+    {
+      "name": "real_ssh_login_1_shell_state_preserved",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "real_ssh_login_1_current_session_fallback",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "real_ssh_login_2_exactly_once",
+      "passed": true,
+      "detail": {
+        "exit": 0,
+        "headers": 1
+      }
+    },
+    {
+      "name": "real_ssh_login_2_shell_state_preserved",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "real_ssh_login_2_current_session_fallback",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "real_ssh_nested_shells_no_repeat",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "real_ssh_dumb_terminal_plain",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "real_ssh_no_color",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "real_ssh_multiplexed_login_1_once",
+      "passed": null,
+      "status": "blocked",
+      "detail": "Execution environment denied OpenSSH's Unix control socket before the remote session could start"
+    },
+    {
+      "name": "real_ssh_multiplexed_login_2_once",
+      "passed": null,
+      "status": "blocked",
+      "detail": "Execution environment denied OpenSSH's Unix control socket before the remote session could start"
+    },
+    {
+      "name": "real_ssh_benchmark_completed",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "real_sftp_byte_exact_roundtrip",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "real_legacy_scp_byte_exact_roundtrip",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "local_login_terminal_silent",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "non_bash_source_safe",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "real_rsync_integration",
+      "passed": null,
+      "status": "blocked",
+      "detail": "rsync is not installed in this execution environment"
+    },
+    {
+      "name": "real_tmux_integration",
+      "passed": null,
+      "status": "blocked",
+      "detail": "tmux is not installed in this execution environment"
+    },
+    {
+      "name": "real_screen_integration",
+      "passed": null,
+      "status": "blocked",
+      "detail": "screen is not installed in this execution environment"
+    },
+    {
+      "name": "runtime_source_unchanged_during_tests",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "passed": true,
+  "passed_checks": 37,
+  "blocked_checks": 5
+}

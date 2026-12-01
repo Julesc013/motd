@@ -1,0 +1,29 @@
+{
+  "scope": "Integrated production Bash collector fixture tests; tests/test-processes.py",
+  "passed": true,
+  "tests_passed": 18,
+  "test_names": [
+    "test_age_is_refreshed_near_later_io_observation",
+    "test_budget_keeps_cpu_ram_complete_and_marks_io_partial",
+    "test_clock_ticks_other_than_100",
+    "test_disabled_io_does_not_read_counters_or_launch_getconf",
+    "test_known_independent_rankings_and_exact_units",
+    "test_malformed_or_overflowing_io_is_unknown",
+    "test_missing_process_is_not_fatal",
+    "test_missing_ps_is_unknown_and_silent",
+    "test_near_limit_counter_avoids_multiplication_overflow",
+    "test_one_leader_mode",
+    "test_parentheses_newlines_controls_and_pipes_are_sanitised",
+    "test_permissions_and_real_zero_are_distinct",
+    "test_pid_reused_after_ps_uses_fresh_io_name_and_owner",
+    "test_pid_reused_during_io_is_rejected",
+    "test_short_process_uses_real_fractional_age",
+    "test_unknown_local_uid_keeps_numeric_owner",
+    "test_zero_io_counters_are_valid",
+    "test_zero_or_future_age_is_unknown"
+  ],
+  "collector_sha256": "b70c2d5e54c08d02a522911020e576236a9f6d1efb54a942a050d89fd2893a52",
+  "real_workload_evidence": "processes-live.json",
+  "boundary": "The permission fixture uses a mode-000 io file under an ordinary user; live workload checks are same-UID. No cross-UID privileged-collection claim.",
+  "runtime_sha256": "9f0ff94ca6942a8ced9860c537c7544f2b792197a17ef5c756cfc8a4542527c9"
+}

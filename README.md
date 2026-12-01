@@ -1,5 +1,26 @@
 # motd
 
+## Standalone workshop prerelease on `new`
+
+The `new` branch adds **[Interactive Workshop MOTD](standalone/README.md)**, a
+single installed Bash file derived from pinned EXT-IT source. It includes inline
+configuration, SSH-only login display, current sessions, top-three process
+rankings, actual terminal previews and qualification evidence.
+
+From a checkout of this branch:
+
+```bash
+sudo bash ./standalone/workshop-motd.sh --install
+```
+
+Download the standalone script or complete reviewed ZIP from the
+[workshop-v2.0.0-rc.1 prerelease](https://github.com/Julesc013/motd/releases/tag/workshop-v2.0.0-rc.1).
+See the [release notes](standalone/RELEASE.md), [verification report](standalone/verification-report.md)
+and [80×50 preview](standalone/examples/workshop-80x50.png).
+
+The original configurator and its documentation continue below.
+
+
 A small configurator for messages of the day. Start from a preset, preview the sections and presentation, then generate a standalone shell script or a static login notice.
 
 The configurator needs **Python 3.8 or later**. It contains a readable, licensed TOML parser for Python versions before 3.11; no package download is needed. Generation, inspection and previews are portable across Linux, macOS and Windows. Generated displays do not need Python, TOML, this repository, or the configurator at login. Choose **Bash, Zsh, portable sh, fish, native PowerShell or a CMD launcher**, or export static text. Their prerequisites and collector coverage differ; see the [compatibility guide](docs/compatibility.md).
