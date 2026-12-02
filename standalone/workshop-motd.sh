@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # WORKSHOP_MOTD_MANAGED_V1
-# Interactive Workshop MOTD 2.0.0 — one installed Bash file.
+# Interactive Workshop MOTD 3.0.0-rc.1 — one installed Bash file.
 # Derived from EXT IT GmbH's Apache-2.0 MOTD, copyright (c) 2026 EXT IT GmbH.
 # Upstream: https://github.com/EXT-IT/motd
 # Base: dbeb19c974c09b6c123f85213934988c11119046, motd/10-system-info.sh
-# Modified 2026-12-01: inline configuration, SSH-only entry, shared geometry,
-# bounded collectors, current sessions and single-observation process rankings.
+# Modified 2026-12-02: inline configuration, SSH-only entry, shared geometry,
+# priority process snapshot, whole disks and Debian/systemd session parsing.
 # The complete Apache-2.0 licence is included at the end of this file.
 # Install: sudo bash ./workshop-motd.sh --install
 # Preview: bash ./workshop-motd.sh --show
@@ -16,6 +16,19 @@ if [ "${BASH_SOURCE[0]}" != "$0" ]; then
     case $- in *i*) ;; *) return 0 ;; esac
     [ -n "${SSH_CONNECTION-}" ] && [ -n "${SSH_TTY-}" ] && [ -t 1 ] || return 0
     shopt -q login_shell || return 0
+    # Explicit installer opt-in only. This prelude runs before other login code;
+    # it does not render or mark the dashboard as already shown. No exported
+    # function affects remote commands, local terminals or child shells.
+    if [ "${1-}" = --prepare-login ]; then
+        fastfetch() {
+            case $- in
+                *i*) if [ -n "${SSH_CONNECTION-}" ] && [ -n "${SSH_TTY-}" ] &&
+                        [ -t 1 ] && shopt -q login_shell; then return 0; fi ;;
+            esac
+            command fastfetch "$@"
+        }
+        return 0
+    fi
     [ "${_WORKSHOP_MOTD_SESSION-}" != "${SSH_CONNECTION}|${SSH_TTY}" ] || return 0
     export _WORKSHOP_MOTD_SESSION="${SSH_CONNECTION}|${SSH_TTY}"
 fi
@@ -58,6 +71,7 @@ WARN_PERCENT=70
 CRIT_PERCENT=90
 PROBE_TIMEOUT_MS=150
 TOTAL_BUDGET_MS=400               # cooperative budget, not a kernel-I/O guarantee
+PROCESS_BUDGET_MS=200             # reserved first; ps <=150 ms, then bounded I/O
 MOTD_FOOTER=''
 # EXT-IT's catalogue, extended for workshop services. One batched state query.
 # label|unit; alternatives with the same label are deduplicated after discovery.
@@ -86,10 +100,11 @@ SERVICE_CANDIDATES=(
 REQUIRED_SERVICES=()             # e.g. ('SSH|ssh.service' 'FTP|vsftpd.service')
 # ── END COMPANY DEFAULTS ────────────────────────────────────────────────────
 
-WM_VERSION=2.0.0
+WM_VERSION=3.0.0-rc.1
 WM_FIXTURE='' WM_PROFILE=false WM_COLUMNS='' WM_DETAILS=false
 WM_PROC=/proc WM_PASSWD=/etc/passwd WM_ROOT=''
-WM_PROFILES=() WM_WARNINGS=() WM_SESSION_ROWS=() WM_SERVICE_ROWS=() WM_DISKS=()
+WM_PROFILES=() WM_WARNINGS=() WM_SESSION_ROWS=() WM_SERVICE_ROWS=() WM_DISKS=() WM_DRIVES=()
+WM_DIAGNOSTICS=()
 WM_DEADLINE_MS=0 WM_BUDGET_EXHAUSTED=false
 
 wm_now_ms() {
@@ -118,12 +133,19 @@ wm_stage() {
 wm_run() {
     local limit=$1 remaining seconds; shift
     WM_OUT='' WM_RC=124
-    wm_budget_left || return 124
+    wm_budget_left || { WM_DIAGNOSTICS+=("$1: skipped (collection allowance exhausted)"); return 124; }
     remaining=$((WM_DEADLINE_MS-WM_NOW_MS))
     ((limit > remaining)) && limit=$remaining
-    command -v timeout >/dev/null 2>&1 && command -v "$1" >/dev/null 2>&1 || { WM_RC=127; return 127; }
+    command -v timeout >/dev/null 2>&1 || { WM_DIAGNOSTICS+=("$1: unavailable (timeout utility missing)"); WM_RC=127; return 127; }
+    command -v "$1" >/dev/null 2>&1 || { WM_DIAGNOSTICS+=("$1: command not installed"); WM_RC=127; return 127; }
     printf -v seconds '%d.%03d' "$((limit/1000))" "$((limit%1000))"
     WM_OUT=$(timeout -k 0.05s "${seconds}s" "$@" 2>/dev/null); WM_RC=$?
+    case $WM_RC in
+        0) ;;
+        124) WM_DIAGNOSTICS+=("$1: timed out (${limit} ms allowance)") ;;
+        137) WM_DIAGNOSTICS+=("$1: killed (SIGKILL; ${limit} ms allowance)") ;;
+        *) WM_DIAGNOSTICS+=("$1: exit $WM_RC") ;;
+    esac
     return "$WM_RC"
 }
 # Treat all observations as data, never printf formats, escapes or shell code.
@@ -258,55 +280,176 @@ wm_collect_network() {
     [[ -n $WM_IPS ]] || WM_IPS='unavailable or no relevant address'
 }
 wm_collect_disks() {
-    local device type total used available pct mount row rootrow=''; local -a others=()
-    WM_DISKS=()
-    if ! wm_observe df df -PTk -l; then return; fi
-    while read -r device type total used available pct mount; do
-        [[ $total =~ ^[0-9]+$ && $used =~ ^[0-9]+$ && $available =~ ^[0-9]+$ ]] || continue
-        ((total>0)) || continue
-        if [[ $mount != / ]]; then case $type in tmpfs|devtmpfs|squashfs|fuse.lxcfs) continue ;; esac; fi
-        wm_clean "$mount" 256; row="$REPLY|$used|$total|$available"
-        if [[ $mount == / ]]; then rootrow=$row; else others+=("$row"); fi
-    done <<< "$WM_OUT"
-    [[ -n $rootrow ]] && WM_DISKS+=("$rootrow")
-    WM_DISKS+=("${others[@]}")
+    local device type total used available pct mount path name sectors hidden sys=/sys/class/block
+    WM_DISKS=() WM_DRIVES=()
+    # A filesystem has used/free space; a whole disk has capacity. Do not
+    # attribute root usage to a physical parent (LVM/RAID can span disks).
+    if wm_observe df df -PTk /; then
+        while read -r device type total used available pct mount; do
+            [[ $mount == / && $total =~ ^[0-9]{1,15}$ && $used =~ ^[0-9]{1,15}$ && $available =~ ^[0-9]{1,15}$ ]] || continue
+            total=$((10#$total)); used=$((10#$used)); available=$((10#$available))
+            ((total>0)) || continue
+            WM_DISKS+=("/|$used|$total|$available"); break
+        done <<< "$WM_OUT"
+    fi
+    [[ -z $WM_FIXTURE ]] || sys=$WM_FIXTURE/sys/class/block
+    for path in "$sys"/*; do
+        [[ -d $path && ! -e $path/partition && -d $path/device ]] || continue
+        name=${path##*/}
+        case $name in loop*|ram*|zram*|dm-*|md*|sr*|mmcblk*boot*|mmcblk*rpmb) continue ;; esac
+        [[ $name =~ ^[a-zA-Z0-9_.!+-]+$ ]] || continue
+        hidden=0
+        [[ ! -r $path/hidden ]] || { IFS= read -r hidden < "$path/hidden"; } 2>/dev/null
+        [[ $hidden != 1 ]] || continue
+        # Linux sysfs size uses 512-byte sectors, also for native 4K devices.
+        sectors=''
+        { IFS= read -r sectors < "$path/size"; } 2>/dev/null || continue
+        [[ $sectors =~ ^[0-9]{1,16}$ ]] || continue
+        sectors=$((10#$sectors))
+        ((sectors>0 && sectors<=18014398509481983)) || continue
+        wm_human "$((sectors*512))"
+        name=${name//!/\/}       # sysfs encodes slash-containing device names
+        WM_DRIVES+=("/dev/$name $REPLY")
+    done
 }
 
 wm_session_add() {
-    local name=$1 tty=$2 stamp=$3 host=$4 key
+    local name=$1 tty=$2 stamp=$3 host=$4 key=${5:-}
     [[ -n $name ]] || return
     wm_clean "$name" 64; name=$REPLY; wm_clean "$tty" 32; tty=$REPLY
     wm_clean "$stamp" 64; stamp=$REPLY; wm_clean "$host" 256; host=$REPLY
-    key="$name|$tty"
+    [[ -n $key ]] || key="$name|$tty"
     [[ -n ${WM_SESSION_SEEN[$key]+yes} ]] && return
     WM_SESSION_SEEN[$key]=1
     WM_SESSION_ROWS+=("$name|${tty:--}|${stamp:--}|${host:--}")
 }
+wm_session_stamp_key() {
+    # who under LC_ALL=C uses either ISO dates or abbreviated months. logind
+    # adds a weekday, seconds and timezone. Match minutes without spawning date.
+    local stamp=$1 year='' clock='' month='' day='' token i
+    local -a fields=()
+    read -r -a fields <<< "$stamp"
+    REPLY=''
+    for ((i=0; i<${#fields[@]}; i++)); do
+        token=${fields[i]}
+        if [[ $token =~ ^([0-9]{4})-([0-9]{2})-([0-9]{2})$ ]]; then
+            year=${BASH_REMATCH[1]}; month=${BASH_REMATCH[2]}; day=${BASH_REMATCH[3]}
+        else
+            case $token in Jan) month=01 ;; Feb) month=02 ;; Mar) month=03 ;; Apr) month=04 ;; May) month=05 ;; Jun) month=06 ;;
+                Jul) month=07 ;; Aug) month=08 ;; Sep) month=09 ;; Oct) month=10 ;; Nov) month=11 ;; Dec) month=12 ;; *) token='' ;; esac
+            [[ -z $token ]] || day=${fields[i+1]:-}
+        fi
+        [[ ${fields[i]} =~ ^([0-9]{2}:[0-9]{2})(:[0-9]{2})?$ ]] && clock=${BASH_REMATCH[1]}
+    done
+    [[ $month =~ ^[0-9]{2}$ && $day =~ ^[0-9]{1,2}$ && -n $clock ]] || return
+    printf -v REPLY '%s-%02d %s' "$month" "$((10#$day))" "$clock"
+    [[ -z $year ]] || REPLY="$year-$REPLY"
+}
+wm_who_record() {
+    # systemd-enabled coreutils can put a PAM service before the TTY ("sshd
+    # pts/1"). Find the date first instead of treating field 2 as always a TTY.
+    local line=$1 i date_at=-1 date_count=0 name tty stamp host='' service='' token
+    local -a fields=()
+    read -r -a fields <<< "$line"
+    ((${#fields[@]}>=4)) || return 1
+    for ((i=2; i<${#fields[@]}; i++)); do
+        token=${fields[i]}
+        if [[ $token =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ && ${fields[i+1]:-} =~ ^[0-9]{2}:[0-9]{2}(:[0-9]{2})?$ ]]; then
+            date_at=$i; date_count=2; break
+        fi
+        case $token in Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)
+            if [[ ${fields[i+1]:-} =~ ^[0-9]{1,2}$ && ${fields[i+2]:-} =~ ^[0-9]{2}:[0-9]{2}(:[0-9]{2})?$ ]]; then
+                date_at=$i; date_count=3; break
+            fi ;;
+        esac
+    done
+    ((date_at>=2)) || return 1
+    name=${fields[0]}; tty=${fields[date_at-1]}; tty=${tty#/dev/}
+    ((date_at>2)) && service=${fields[1]}
+    stamp=${fields[date_at]}
+    for ((i=date_at+1; i<date_at+date_count; i++)); do stamp+=" ${fields[i]}"; done
+    for ((i=date_at+date_count; i<${#fields[@]}; i++)); do host+="${host:+ }${fields[i]}"; done
+    host=${host#(}; host=${host%)}; host=${host:-local}
+    # Service-only rows are real no-PTY sessions, not a terminal named sshd.
+    # Keep their multiplicity; two SSH commands may share a user and address.
+    case $tty in pts/*|tty*|seat*|console|hvc*|:[0-9]*) ;;
+        *) [[ -n $service ]] || service=$tty; tty='no-tty' ;; esac
+    local before=${#WM_SESSION_ROWS[@]} identity=''
+    [[ $tty != no-tty ]] || identity="who:$before"
+    wm_session_add "$name" "$tty" "$stamp" "$host" "$identity"
+    if ((${#WM_SESSION_ROWS[@]}>before)); then
+        _wm_who_service[before]=$service
+        wm_session_stamp_key "$stamp"; _wm_who_stamp[before]=$REPLY
+    fi
+    return 0
+}
 wm_logind_record() {
+    local i name tty stamp host match=-1 key=''
+    [[ -n $session_name ]] || return
     case ${session_class:-user} in user|user-early|user-light|'') ;; *) return ;; esac
     [[ ${session_state:-active} == closing ]] && return
+    session_tty=${session_tty#/dev/}
+    # XDG_SESSION_ID is an exact association to this authenticated SSH session.
+    if [[ -z $WM_FIXTURE && -n ${SSH_TTY:-} && -n ${SSH_CONNECTION:-} && -n ${XDG_SESSION_ID:-} && $session_id == "$XDG_SESSION_ID" ]]; then
+        session_tty=${SSH_TTY#/dev/}
+    fi
+    wm_session_stamp_key "$session_stamp"; key=$REPLY
+    for ((i=0; i<_wm_who_count; i++)); do
+        [[ -z ${_wm_who_matched[i]+yes} ]] || continue
+        IFS='|' read -r name tty stamp host <<< "${WM_SESSION_ROWS[i]}"
+        [[ $name == "$session_name" ]] || continue
+        if [[ -n $session_tty && $tty != no-tty ]]; then
+            [[ $tty == "$session_tty" ]] || continue
+        elif [[ -n $session_display && $session_display == "$host" ]] || [[ -n $session_seat && $session_seat == "$tty" ]]; then
+            : # An exact graphical display/seat association, including seat0.
+        else
+            # TTY can be absent in logind's SSH records. Host alone is not an
+            # identity: require the same login minute, then match one-to-one.
+            [[ -n $key && -n ${_wm_who_stamp[i]:-} ]] || continue
+            if [[ $key != "${_wm_who_stamp[i]}" ]]; then
+                # A month-form who record has no year. Retain the year when
+                # both providers supply one instead of merging older sessions.
+                if ((${#_wm_who_stamp[i]}==11)); then [[ ${key:5} == "${_wm_who_stamp[i]}" ]] || continue
+                elif ((${#key}==11)); then [[ $key == "${_wm_who_stamp[i]:5}" ]] || continue
+                else continue; fi
+            fi
+            [[ $host == "${session_host:-local}" ]] || continue
+            [[ -z ${_wm_who_service[i]:-} || -z $session_service || ${_wm_who_service[i]} == "$session_service" ]] || continue
+        fi
+        match=$i; break
+    done
+    if ((match>=0)); then
+        _wm_who_matched[match]=1
+        if [[ $tty == no-tty && -n $session_tty ]]; then
+            wm_clean "$session_tty" 32; tty=$REPLY
+            WM_SESSION_ROWS[match]="$name|$tty|$stamp|$host"
+            WM_SESSION_SEEN["$name|$tty"]=1
+        fi
+        return
+    fi
     [[ -n $session_tty ]] || session_tty="session:${session_id:--}"
-    wm_session_add "$session_name" "$session_tty" "$session_stamp" "$session_host"
+    wm_session_add "$session_name" "$session_tty" "$session_stamp" "${session_host:-local}"
 }
 wm_collect_sessions() {
-    local name tty date time host rest id key value
+    local name tty date time host rest id key value line who_invalid=0 _wm_who_count=0
     local session_name='' session_tty='' session_stamp='' session_host='' session_id='' session_class='' session_state=''
-    local -a ids=(); local -A WM_SESSION_SEEN=()
+    local session_service='' session_display='' session_seat=''
+    local -a ids=() _wm_who_service=() _wm_who_stamp=() _wm_who_matched=(); local -A WM_SESSION_SEEN=()
     WM_SESSION_ROWS=(); WM_SESSIONS_NOTE=''; WM_WHO_OK=false WM_LOGIND_OK=false
     if wm_observe who who; then
         WM_WHO_OK=true
-        while read -r name tty date time host; do
-            [[ -n $tty ]] || continue
-            host=${host#(}; host=${host%)}
-            wm_session_add "$name" "$tty" "$date $time" "${host:-local}"
+        while IFS= read -r line; do
+            [[ -n $line ]] || continue
+            wm_who_record "$line" || ((who_invalid+=1))
         done <<< "$WM_OUT"
     fi
+    _wm_who_count=${#WM_SESSION_ROWS[@]}
     if [[ -n $WM_FIXTURE ]]; then
         wm_read "$WM_FIXTURE/loginctl" && WM_LOGIND_OK=true
     elif wm_run 80 loginctl list-sessions --no-legend --no-pager; then
         while read -r id rest; do [[ $id =~ ^[a-zA-Z0-9]+$ ]] && ids+=("$id"); done <<< "$WM_OUT"
         if ((${#ids[@]}==0)); then WM_OUT=''; WM_LOGIND_OK=true
-        elif wm_run 100 loginctl show-session "${ids[@]}" --no-pager -p Id -p Name -p TTY -p RemoteHost -p Timestamp -p Type -p Class -p State; then WM_LOGIND_OK=true; fi
+        elif wm_run 100 loginctl show-session "${ids[@]}" --no-pager -p Id -p Name -p TTY -p RemoteHost -p Timestamp -p Type -p Class -p State -p Service -p Display -p Seat; then WM_LOGIND_OK=true; fi
     fi
     if $WM_LOGIND_OK; then
         while IFS='=' read -r key value; do
@@ -314,7 +457,8 @@ wm_collect_sessions() {
                 Id) session_id=$value ;; Name) session_name=$value ;; TTY) session_tty=$value ;;
                 Timestamp) session_stamp=$value ;; RemoteHost) session_host=${value:-local} ;;
                 Class) session_class=$value ;; State) session_state=$value ;;
-                '') wm_logind_record; session_name='' session_tty='' session_stamp='' session_host='' session_id='' session_class='' session_state='' ;;
+                Service) session_service=$value ;; Display) session_display=$value ;; Seat) session_seat=$value ;;
+                '') wm_logind_record; session_name='' session_tty='' session_stamp='' session_host='' session_id='' session_class='' session_state='' session_service='' session_display='' session_seat='' ;;
             esac
         done <<< "$WM_OUT"
         wm_logind_record
@@ -323,6 +467,7 @@ wm_collect_sessions() {
     elif ! $WM_WHO_OK; then WM_SESSIONS_NOTE='logind; who unavailable'
     elif ! $WM_LOGIND_OK; then WM_SESSIONS_NOTE='who; logind unavailable'
     else WM_SESSIONS_NOTE='who + logind'; fi
+    ((who_invalid)) && WM_SESSIONS_NOTE+='; who partial'
     # Some minimal OpenSSH hosts have neither utmp nor logind registration.
     # The current authenticated SSH terminal is still directly observable.
     if [[ -z $WM_FIXTURE && -n ${SSH_TTY:-} && -n ${SSH_CONNECTION:-} ]]; then
@@ -337,9 +482,9 @@ wm_have_unit() {
     [[ -e /etc/systemd/system/$u || -e /run/systemd/system/$u || -e /usr/lib/systemd/system/$u || -e /lib/systemd/system/$u ]]
 }
 wm_collect_services() {
-    local item label unit key value id='' state='' load='' names='' seen='|' required='|' data query_rc alias
+    local item label unit key value id='' state='' load='' names='' seen='|' required='|' data query_rc alias unknown=0
     local -a units=() aliases=(); local -A labels=() states=() loads=()
-    WM_SERVICE_ROWS=()
+    WM_SERVICE_ROWS=() WM_SERVICES_NOTE=''
     for item in "${SERVICE_CANDIDATES[@]}" "${REQUIRED_SERVICES[@]}"; do
         label=${item%%|*}; unit=${item#*|}
         labels[$unit]=$label
@@ -353,7 +498,9 @@ wm_collect_services() {
     done
     ((${#units[@]})) || { WM_SERVICES_NOTE='no recognised installed units'; return; }
     wm_observe services systemctl show --no-pager -p Id -p Names -p LoadState -p ActiveState -- "${units[@]}"; query_rc=$?
-    if ((query_rc>1)) || [[ -z $WM_OUT ]]; then WM_SERVICES_NOTE='service state unavailable'; return; fi
+    if ((query_rc>1)) || [[ -z $WM_OUT ]]; then
+        WM_SERVICES_NOTE='service state unavailable'; WM_OUT=''
+    fi
     data=$WM_OUT$'\n\n'
     while IFS='=' read -r key value; do
         case $key in Id) id=$value ;; Names) names=$value ;; ActiveState) state=$value ;; LoadState) load=$value ;;
@@ -367,14 +514,19 @@ wm_collect_services() {
     seen='|'
     for unit in "${units[@]}"; do
         label=${labels[$unit]}; load=${loads[$unit]:-unknown}; state=${states[$unit]:-unknown}
-        [[ -n $WM_FIXTURE && $load == unknown && $required != *"|$unit|"* ]] && continue
+        # The terminal never receives raw property values. Recognised failures
+        # are useful observations; absent/malformed optional states are hidden.
+        case $load in stub|loaded|not-found|bad-setting|error|merged|masked) ;; *) load=unknown ;; esac
+        case $state in active|reloading|inactive|failed|activating|deactivating|maintenance|refreshing) ;; *) state=unknown ;; esac
+        [[ $load != unknown ]] || state=unknown
         [[ $load == not-found && $required != *"|$unit|"* ]] && continue
+        case $load in not-found) state=missing ;; masked|bad-setting|error) state=$load ;; esac
+        if [[ $state == unknown && $required != *"|$unit|"* ]]; then ((unknown+=1)); continue; fi
         [[ $seen == *"|$label|"* ]] && continue; seen+="$label|"
-        [[ $load == not-found ]] && state=missing
-        [[ $load == masked ]] && state=masked
         wm_clean "$label" 24; WM_SERVICE_ROWS+=("$REPLY|$state")
     done
-    WM_SERVICES_NOTE=''
+    ((unknown)) && WM_SERVICES_NOTE+="${WM_SERVICES_NOTE:+; }$unknown optional unit states unavailable"
+    return 0
 }
 wm_collect_history_updates() {
     local file=/var/lib/update-notifier/updates-available line value all='' security=''
@@ -504,7 +656,8 @@ wm_collect_processes() {
     while read -r pid uid cpu rss etimes comm; do
         [[ $pid =~ ^[0-9]{1,10}$ && $uid =~ ^[0-9]{1,10}$ && $cpu =~ ^[0-9]{1,9}(\.[0-9])?$ ]] || continue
         wm_proc_uint "$rss" || continue
-        [[ $pid == "$$" || $pid == "$BASHPID" ]] && continue
+        # Fixture IDs are synthetic and may coincide with this shell's PID.
+        [[ -z $ps_fixture && ( $pid == "$$" || $pid == "$BASHPID" ) ]] && continue
         # Helpers such as this observation's ps/timeout may already have exited.
         # Exclude vanished PIDs without hiding unrelated commands with that name.
         if [[ ! -d $proc/$pid ]]; then ((WM_IO_RACED+=1)); continue; fi
@@ -586,12 +739,148 @@ wm_collect_processes() {
 }
 
 # END PROCESS COLLECTOR
+wm_collect_priority_processes() {
+    # The process observation runs first and cannot be starved by optional
+    # systemd or login-history calls. Its I/O scan cannot consume the whole
+    # login allowance either. Already captured CPU/RAM rows are still ranked.
+    local WM_DEADLINE_MS=$WM_DEADLINE_MS WM_BUDGET_EXHAUSTED=false deadline
+    wm_now_ms; deadline=$((WM_NOW_MS+PROCESS_BUDGET_MS))
+    ((deadline<WM_DEADLINE_MS)) && WM_DEADLINE_MS=$deadline
+    wm_collect_processes "$@"
+}
 # BEGIN MANAGEMENT
 # Explicit management only; never reached from automatic login execution.
+wm_profile_block() {
+    case $1 in
+        prepare) printf '%s\n' '# BEGIN WORKSHOP MOTD PREPARE V3' \
+            '[ ! -r /etc/profile.d/workshop-motd.sh ] || . /etc/profile.d/workshop-motd.sh --prepare-login' \
+            '# END WORKSHOP MOTD PREPARE V3' ;;
+        fallback) printf '%s\n' '# BEGIN WORKSHOP MOTD FALLBACK V3' \
+            '[ ! -r /etc/profile.d/workshop-motd.sh ] || . /etc/profile.d/workshop-motd.sh' \
+            '# END WORKSHOP MOTD FALLBACK V3' ;;
+    esac
+}
+wm_profile_dispatch() {
+    # Static recognition only; never source a profile to inspect it. Debian 13
+    # uses run-parts /etc/profile.d without a trailing slash, unlike old recipes.
+    local line
+    [[ -r $1 && -f $1 ]] || return 1
+    while IFS= read -r line || [[ -n $line ]]; do
+        line=${line#"${line%%[![:space:]]*}"}
+        [[ $line == \#* ]] && continue
+        if [[ $line =~ (^|[[:space:];])(\.|source)[[:space:]]+[\"\']?/etc/profile.d/workshop-motd.sh ]] ||
+           [[ $line == *for*in*'/etc/profile.d/'*'*'* ]] ||
+           [[ $line == *run-parts*--list*'/etc/profile.d'* ]]; then return 0; fi
+    done < "$1"
+    return 1
+}
+wm_management_backup() {
+    local path=$1
+    if [[ -z ${WM_MANAGEMENT_BACKUP:-} ]]; then
+        [[ ! -L /var/backups/workshop-motd ]] &&
+            { [[ ! -e /var/backups/workshop-motd ]] ||
+              [[ -d /var/backups/workshop-motd && $(stat -c %u /var/backups/workshop-motd) == 0 ]]; } || {
+                printf 'Refusing unsafe backup directory.\n' >&2; return 1;
+            }
+        install -d -o root -g root -m 0700 /var/backups/workshop-motd || return 1
+        WM_MANAGEMENT_BACKUP=$(mktemp -d /var/backups/workshop-motd/change-XXXXXXXX) || return 1
+    fi
+    install -d -m 0700 "$WM_MANAGEMENT_BACKUP${path%/*}" || return 1
+    cp -p -- "$path" "$WM_MANAGEMENT_BACKUP$path" || return 1
+}
+wm_profile_prepare() {
+    local mode=$1 path=/etc/profile kind line captured='' active='' expected begin_count end_count
+    local have_prepare=false stripped='' choice=false
+    WM_PROFILE_STAGED='' WM_PROFILE_DIGEST=''
+    [[ -r $path && -f $path ]] || { printf 'No readable /etc/profile; cannot integrate a Bash login hook.\n' >&2; return 1; }
+    # Owned text must match exactly. Never erase a hand-edited block or assume
+    # that markers alone authorise replacing its contents.
+    for kind in prepare fallback; do
+        captured='' active='' begin_count=0 end_count=0
+        while IFS= read -r line || [[ -n $line ]]; do
+            if [[ $line == "# BEGIN WORKSHOP MOTD ${kind^^} V3" ]]; then active=yes; ((begin_count+=1)); fi
+            [[ -z $active ]] || captured+="$line"$'\n'
+            if [[ $line == "# END WORKSHOP MOTD ${kind^^} V3" ]]; then active=''; ((end_count+=1)); fi
+        done < "$path"
+        if ((begin_count || end_count)); then
+            expected=$(wm_profile_block "$kind"); expected+=$'\n'
+            ((begin_count==1 && end_count==1)) && [[ $captured == "$expected" && -z $active ]] || {
+                printf 'Refusing edited or duplicate Workshop MOTD %s block in /etc/profile.\n' "$kind" >&2; return 1;
+            }
+            [[ $kind != prepare ]] || have_prepare=true
+        fi
+    done
+    [[ $mode != preserve ]] || { $have_prepare && mode=suppress || mode=keep; }
+    # Work on an ordinary private temporary file first. The final staged copy
+    # is adjacent to /etc/profile and retains its existing owner and mode.
+    stripped=$(mktemp) || return 1
+    sed -e '/^# BEGIN WORKSHOP MOTD PREPARE V3$/,/^# END WORKSHOP MOTD PREPARE V3$/d' \
+        -e '/^# BEGIN WORKSHOP MOTD FALLBACK V3$/,/^# END WORKSHOP MOTD FALLBACK V3$/d' "$path" > "$stripped" || { rm -f -- "$stripped"; return 1; }
+    [[ $mode == remove ]] || wm_profile_dispatch "$stripped" || choice=true
+    # Already configured profiles require no write or ownership assumptions.
+    if [[ $mode != suppress ]] && ! $choice && ! $have_prepare &&
+       cmp -s -- "$path" "$stripped"; then rm -f -- "$stripped"; return 0; fi
+    [[ ! -L $path && $(stat -c %u "$path") == 0 ]] || {
+        rm -f -- "$stripped"; printf 'Refusing to alter a symlink or non-root-owned /etc/profile.\n' >&2; return 1;
+    }
+    WM_PROFILE_STAGED=$(mktemp /etc/.workshop-profile.XXXXXXXX) || { rm -f -- "$stripped"; return 1; }
+    cp -p -- "$path" "$WM_PROFILE_STAGED" || { rm -f -- "$stripped"; return 1; }
+    { [[ $mode != suppress ]] || wm_profile_block prepare
+      ! $choice || wm_profile_block fallback
+      cat -- "$stripped"
+    } > "$WM_PROFILE_STAGED" || { rm -f -- "$stripped"; return 1; }
+    rm -f -- "$stripped"
+    /bin/bash -n "$WM_PROFILE_STAGED" || return 1
+    if cmp -s -- "$path" "$WM_PROFILE_STAGED"; then rm -f -- "$WM_PROFILE_STAGED"; WM_PROFILE_STAGED=''; return 0; fi
+    WM_PROFILE_DIGEST=$(sha256sum "$path"); WM_PROFILE_DIGEST=${WM_PROFILE_DIGEST%% *}
+}
+wm_profile_publish() {
+    local digest
+    [[ -n $WM_PROFILE_STAGED ]] || return 0
+    digest=$(sha256sum /etc/profile); digest=${digest%% *}
+    [[ $digest == "$WM_PROFILE_DIGEST" ]] || { printf '/etc/profile changed during installation; refusing to overwrite it.\n' >&2; return 1; }
+    wm_management_backup /etc/profile || return 1
+    mv -fT -- "$WM_PROFILE_STAGED" /etc/profile || return 1
+    WM_PROFILE_STAGED=''
+}
+wm_doctor() {
+    local self=$1 path line n size found=false
+    printf 'Workshop MOTD %s — read-only startup diagnosis\n' "$WM_VERSION"
+    printf 'Shell: Bash %s; login hook: /etc/profile.d/workshop-motd.sh\n' "$BASH_VERSION"
+    if wm_profile_dispatch /etc/profile; then printf 'Profile: a profile.d/direct hook reference was found (static check).\n'
+    else printf 'Profile: no recognised profile.d/direct hook; --install adds a guarded fallback.\n'; fi
+    if grep -qx '# BEGIN WORKSHOP MOTD PREPARE V3' /etc/profile 2>/dev/null; then
+        printf 'Fastfetch: suppression prelude marker found; --install validates its contents.\n'
+        printf 'Manual bypass: command fastfetch\n'
+    else printf 'Fastfetch: SSH suppression is not configured.\n'; fi
+    printf 'Fastfetch references (paths and line numbers only; files are not executed):\n'
+    for path in /etc/profile /etc/bash.bashrc /etc/bashrc /etc/zsh/zprofile /etc/zsh/zshrc \
+        /etc/profile.d/*.sh "${HOME:-/nonexistent}/.profile" "${HOME:-/nonexistent}/.bash_profile" \
+        "${HOME:-/nonexistent}/.bash_login" "${HOME:-/nonexistent}/.bashrc" \
+        "${HOME:-/nonexistent}/.zprofile" "${HOME:-/nonexistent}/.zshrc"; do
+        [[ -r $path && -f $path && $path != /etc/profile.d/workshop-motd.sh && $path != "$self" ]] || continue
+        size=$(stat -c %s -- "$path" 2>/dev/null)
+        if [[ $size =~ ^[0-9]+$ ]] && ((size>1048576)); then
+            wm_clean "$path"; printf '  %s: skipped file larger than 1 MiB\n' "$REPLY"; continue
+        fi
+        n=0
+        while IFS= read -r line || [[ -n $line ]]; do
+            ((n+=1)); ((n<=10000)) || { wm_clean "$path"; printf '  %s: scan stopped at 10000 lines\n' "$REPLY"; break; }
+            [[ $line == *fastfetch* ]] || continue
+            wm_clean "$path"; printf '  %s:%s (reference; may be a comment or indirect call)\n' "$REPLY" "$n"; found=true
+        done < "$path"
+    done
+    $found || printf '  No reference in the known startup files.\n'
+    printf 'Scope: current HOME only; arbitrary sourced files, PAM and ~/.ssh/rc are not followed.\n'
+    printf 'Run without sudo to inspect your own startup files.\n\n'
+    wm_main --show --plain --ascii --profile
+}
 wm_install() (
     set -eu
     local self=$1 target=/etc/profile.d/workshop-motd.sh state=/var/backups/motd-workshop
-    local path digest receipt backup='' staged='' have_old=false
+    local path digest receipt backup='' staged='' have_old=false fastfetch_mode=${2:-preserve}
+    local WM_PROFILE_STAGED='' WM_PROFILE_DIGEST='' WM_MANAGEMENT_BACKUP=''
+    trap '[[ -z $staged ]] || rm -f -- "$staged"; [[ -z $WM_PROFILE_STAGED ]] || rm -f -- "$WM_PROFILE_STAGED"' EXIT
     local -a retire=() extension=(/usr/local/lib/motd-workshop/workshop_metrics.py
         /usr/local/lib/motd-workshop/workshop_display.py /usr/local/bin/motd-workshop
         /etc/systemd/system/motd-workshop.service /etc/systemd/system/motd-workshop.timer)
@@ -604,6 +893,7 @@ wm_install() (
                 printf 'Refusing foreign target: %s\n' "$target" >&2; exit 1;
             }
     fi
+    wm_profile_prepare "$fastfetch_mode" || exit 1
     # Validate every old active path before changing anything. These are the
     # exact files delivered in the earlier EXT-IT compact/verbose packages.
     for path in /etc/update-motd.d/10-system-info /etc/profile.d/zz-motd.sh; do
@@ -665,7 +955,6 @@ wm_install() (
     }
     install -d -o root -g root -m 0755 /etc/profile.d || exit 1
     staged=$(mktemp /etc/profile.d/.workshop-motd.XXXXXXXX) || exit 1
-    trap '[[ -z $staged ]] || rm -f -- "$staged"' EXIT
     install -o root -g root -m 0644 "$self" "$staged" || exit 1
     /bin/bash -n "$staged" || exit 1
     if (( ${#retire[@]} )); then
@@ -687,7 +976,13 @@ wm_install() (
         fi
     fi
     # Publish only a syntax-checked complete file; no partial script is sourced.
+    if [[ -f $target ]] && ! cmp -s -- "$staged" "$target"; then wm_management_backup "$target" || exit 1; fi
     mv -fT -- "$staged" "$target" || exit 1; staged=''
+    wm_profile_publish || {
+        printf 'Runtime was replaced, but profile integration failed. Re-run after resolving that error.\n' >&2
+        [[ -z $WM_MANAGEMENT_BACKUP ]] || printf 'Previous files: %s\n' "$WM_MANAGEMENT_BACKUP" >&2
+        exit 1
+    }
     for path in "${retire[@]}"; do rm -f -- "$path" || exit 1; done
     if [[ -n $backup ]]; then
         rmdir /usr/local/lib/motd-workshop /run/motd-workshop 2>/dev/null || true
@@ -696,19 +991,30 @@ wm_install() (
         printf 'Previous managed MOTD retired; backup: %s\n' "$backup"
     fi
     printf 'Installed %s (root:root, 0644). Open a new interactive SSH login.\n' "$target"
+    [[ -z $WM_MANAGEMENT_BACKUP ]] || printf 'Previous files backed up: %s\n' "$WM_MANAGEMENT_BACKUP"
+    if grep -qx '# BEGIN WORKSHOP MOTD PREPARE V3' /etc/profile; then
+        printf 'SSH Fastfetch suppression enabled. Manual bypass: command fastfetch\n'
+        printf 'Absolute-path, command/env and pre-shell/PAM calls are not intercepted.\n'
+    fi
 )
 
 wm_uninstall() (
     set -eu
-    local target=/etc/profile.d/workshop-motd.sh
+    local target=/etc/profile.d/workshop-motd.sh WM_PROFILE_STAGED='' WM_PROFILE_DIGEST='' WM_MANAGEMENT_BACKUP=''
+    trap '[[ -z $WM_PROFILE_STAGED ]] || rm -f -- "$WM_PROFILE_STAGED"' EXIT
     (( EUID == 0 )) || { printf 'Run: sudo bash %s --uninstall\n' "$target" >&2; exit 1; }
-    [[ -e $target || -L $target ]] || { printf 'Already absent: %s\n' "$target"; exit 0; }
-    [[ -f $target && ! -L $target && $(stat -c %u "$target") == 0 ]] &&
+    if [[ -e $target || -L $target ]]; then
+      [[ -f $target && ! -L $target && $(stat -c %u "$target") == 0 ]] &&
         grep -qx '# WORKSHOP_MOTD_MANAGED_V1' "$target" || {
             printf 'Refusing foreign or changed target: %s\n' "$target" >&2; exit 1;
         }
+    fi
+    wm_profile_prepare remove || exit 1
+    if [[ -f $target ]]; then wm_management_backup "$target" || exit 1; fi
+    wm_profile_publish || exit 1
     rm -f -- "$target" || exit 1
     printf 'Removed %s. Existing notices and migration backups retained.\n' "$target"
+    [[ -z $WM_MANAGEMENT_BACKUP ]] || printf 'Previous files backed up: %s\n' "$WM_MANAGEMENT_BACKUP"
 )
 
 # END MANAGEMENT
@@ -763,12 +1069,13 @@ wm_resource() {
 }
 wm_render_services() {
     local row label state token text='' colour
-    wm_section Services
-    if ((${#WM_SERVICE_ROWS[@]}==0)); then wm_line "${WM_SERVICES_NOTE:-no recognised services}" "$DIM"; fi
+    local -a rows=()
+    $SHOW_SERVICES && rows=("${WM_SERVICE_ROWS[@]}")
+    ((${#rows[@]} || ${#WM_SECURITY[@]})) && wm_section Services
     # Each token names its state, so meaning survives colour removal.
     local used=0
-    ((${#WM_SERVICE_ROWS[@]})) && printf '%s' "$WM_MARGIN"
-    for row in "${WM_SERVICE_ROWS[@]}"; do
+    ((${#rows[@]})) && printf '%s' "$WM_MARGIN"
+    for row in "${rows[@]}"; do
         IFS='|' read -r label state <<< "$row"
         case $state in active) token="$label:up"; colour=$GRN ;; failed|missing) token="$label:$state"; colour=$RED ;; *) token="$label:$state"; colour=$YLW ;; esac
         wm_fit "$token" "$WM_WIDTH"; token=${REPLY%"${REPLY##*[! ]}"}
@@ -776,8 +1083,8 @@ wm_render_services() {
         ((used)) && { printf '  '; ((used+=2)); }
         printf '%s%s%s' "$colour" "$token" "$RST"; ((used+=${#token}))
     done
-    ((${#WM_SERVICE_ROWS[@]})) && printf '\n'
-    $SHOW_UPDATES && wm_kv Updates "$WM_UPDATES"
+    ((${#rows[@]})) && printf '\n'
+    if $SHOW_UPDATES && [[ $WM_UPDATES != unknown* && -n $WM_UPDATES ]]; then wm_kv Updates "$WM_UPDATES"; fi
     $WM_REBOOT && wm_line '! System reboot required' "$YLW"
     for row in "${WM_SECURITY[@]}"; do wm_line "$row"; done
 }
@@ -790,8 +1097,12 @@ wm_process_row() {
 }
 wm_render_processes() {
     local row c r i left right lw rw heading cols pid owner readrate writerate total command a b sum text
-    if $SHOW_TOP_CPU || $SHOW_TOP_RAM; then
-        if ((WM_WIDTH>=76)) && $SHOW_TOP_CPU && $SHOW_TOP_RAM; then
+    local cpu=false ram=false io=false count=0
+    $SHOW_TOP_CPU && ((${#WM_TOP_CPU[@]})) && cpu=true
+    $SHOW_TOP_RAM && ((${#WM_TOP_RAM[@]})) && ram=true
+    $SHOW_TOP_IO && ((${#WM_TOP_IO[@]})) && io=true
+    if $cpu || $ram; then
+        if ((WM_WIDTH>=76)) && $cpu && $ram; then
             lw=$(((WM_WIDTH-2)/2)); rw=$((WM_WIDTH-lw-2))
             printf '\n'
             wm_panel_title 'CPU % (lifetime avg)' "$lw"; left=$REPLY
@@ -799,18 +1110,19 @@ wm_render_processes() {
             printf '%s%s%s  %s%s\n' "$WM_MARGIN" "$CYN" "$left" "$right" "$RST"
             wm_fit '    PID USER        CPU% COMMAND' "$lw"; left=$REPLY; wm_fit '    PID USER         MiB COMMAND' "$rw"
             printf '%s%s%s  %s%s\n' "$WM_MARGIN" "$DIM" "$left" "$REPLY" "$RST"
-            for ((i=0;i<TOP_COUNT;i++)); do
+            count=${#WM_TOP_CPU[@]}; ((${#WM_TOP_RAM[@]}>count)) && count=${#WM_TOP_RAM[@]}
+            for ((i=0;i<count;i++)); do
                 c=${WM_TOP_CPU[i]:-}; r=${WM_TOP_RAM[i]:-}
-                if [[ -n $c ]]; then wm_process_row "$c" cpu "$lw"; else wm_fit '-' "$lw"; fi; left=$REPLY
-                if [[ -n $r ]]; then wm_process_row "$r" ram "$rw"; else wm_fit '-' "$rw"; fi
+                if [[ -n $c ]]; then wm_process_row "$c" cpu "$lw"; else wm_fit '' "$lw"; fi; left=$REPLY
+                if [[ -n $r ]]; then wm_process_row "$r" ram "$rw"; else wm_fit '' "$rw"; fi
                 printf '%s%s  %s\n' "$WM_MARGIN" "$left" "$REPLY"
             done
         else
-            if $SHOW_TOP_CPU; then wm_section 'Top CPU % (lifetime avg)'; for row in "${WM_TOP_CPU[@]}"; do wm_render_process_linear "$row" cpu; done; fi
-            if $SHOW_TOP_RAM; then wm_section 'Top RAM (RSS MiB)'; for row in "${WM_TOP_RAM[@]}"; do wm_render_process_linear "$row" ram; done; fi
+            if $cpu; then wm_section 'Top CPU % (lifetime avg)'; for row in "${WM_TOP_CPU[@]}"; do wm_render_process_linear "$row" cpu; done; fi
+            if $ram; then wm_section 'Top RAM (RSS MiB)'; for row in "${WM_TOP_RAM[@]}"; do wm_render_process_linear "$row" ram; done; fi
         fi
     fi
-    if $SHOW_TOP_IO; then
+    if $io; then
         wm_section 'Top disk I/O (lifetime avg MiB/s)'
         if ((WM_WIDTH>=66)); then
             wm_line '    PID USER        READ/s   WRITE/s     R+W/s COMMAND' "$DIM"
@@ -828,8 +1140,9 @@ wm_render_processes() {
                 wm_line "$pid $owner $command"; wm_line "  R $a W $b R+W $sum MiB/s"
             done
         fi
-        ((${#WM_TOP_IO[@]})) || wm_line 'No readable I/O measurements.' "$DIM"
         wm_line "${WM_PROCESS_NOTE:-I/O unavailable}; CPU 100%=1 logical CPU" "$DIM"
+    elif $cpu; then
+        wm_line 'CPU 100%=1 logical CPU' "$DIM"
     fi
 }
 wm_panel_title() {
@@ -859,7 +1172,7 @@ wm_render_sessions() {
     ((${#WM_SESSION_ROWS[@]})) || wm_line 'No session rows reported.' "$DIM"
 }
 wm_render() {
-    local row mount used total avail
+    local row mount used total avail resources=false
     wm_header
     wm_kv 'Logged as' "$WM_USER@$WM_HOST"
     wm_kv System "$WM_OS | $WM_ARCH | $WM_TYPE"
@@ -868,38 +1181,42 @@ wm_render() {
     wm_kv Uptime "$WM_UPTIME"
     $SHOW_NETWORK && wm_kv Network "$WM_IPS"
     wm_kv Load "$WM_LOAD"
-    if $SHOW_MEMORY || $SHOW_SWAP || $SHOW_STORAGE; then
+    $SHOW_MEMORY && ((WM_MEM_TOTAL>0 && WM_MEM_AVAILABLE>=0)) && resources=true
+    $SHOW_SWAP && ((WM_SWAP_TOTAL>=0 && WM_SWAP_FREE>=0)) && resources=true
+    $SHOW_STORAGE && ((${#WM_DISKS[@]} || ${#WM_DRIVES[@]})) && resources=true
+    if $resources; then
         wm_section Resources
-        if $SHOW_MEMORY; then
-            if ((WM_MEM_AVAILABLE<0)); then wm_resource RAM -1 "$WM_MEM_TOTAL"; else wm_resource RAM "$((WM_MEM_TOTAL-WM_MEM_AVAILABLE))" "$WM_MEM_TOTAL"; fi
+        if $SHOW_MEMORY && ((WM_MEM_TOTAL>0 && WM_MEM_AVAILABLE>=0)); then
+            wm_resource RAM "$((WM_MEM_TOTAL-WM_MEM_AVAILABLE))" "$WM_MEM_TOTAL"
         fi
-        if $SHOW_SWAP; then
-            if ((WM_SWAP_TOTAL<0 || WM_SWAP_FREE<0)); then wm_kv Swap unavailable
-            elif ((WM_SWAP_TOTAL)); then wm_resource Swap "$((WM_SWAP_TOTAL-WM_SWAP_FREE))" "$WM_SWAP_TOTAL"; else wm_kv Swap 'none configured'; fi
+        if $SHOW_SWAP && ((WM_SWAP_TOTAL>=0 && WM_SWAP_FREE>=0)); then
+            if ((WM_SWAP_TOTAL)); then wm_resource Swap "$((WM_SWAP_TOTAL-WM_SWAP_FREE))" "$WM_SWAP_TOTAL"; else wm_kv Swap 'none configured'; fi
         fi
         if $SHOW_STORAGE; then
-            for row in "${WM_DISKS[@]}"; do IFS='|' read -r mount used total avail <<< "$row"; wm_resource "Disk $mount" "$used" "$total"; done
-            ((${#WM_DISKS[@]})) || wm_kv Storage 'unavailable (local mounted filesystems)'
+            for row in "${WM_DISKS[@]}"; do IFS='|' read -r mount used total avail <<< "$row"; wm_resource "Root $mount" "$used" "$total"; done
+            # Inventory is capacity, not filesystem consumption. Keep every
+            # device name readable even on a narrow terminal.
+            for row in "${WM_DRIVES[@]}"; do wm_kv Disk "$row"; done
         fi
     fi
-    if $SHOW_SERVICES; then wm_render_services; elif $SHOW_UPDATES; then wm_kv Updates "$WM_UPDATES"; fi
+    wm_render_services
     wm_render_processes
     $SHOW_SESSIONS && wm_render_sessions
-    if $SHOW_RECENT_LOGINS; then
+    if $SHOW_RECENT_LOGINS && ((${#WM_HISTORY[@]})); then
         wm_section "Recent logins ($WM_USER)"
         for row in "${WM_HISTORY[@]}"; do wm_line "$row" "$DIM"; done
-        ((${#WM_HISTORY[@]})) || wm_line 'No readable recent history.' "$DIM"
     fi
-    $WM_BUDGET_EXHAUSTED && wm_line 'Collection budget reached; unavailable/partial fields are labelled.' "$YLW"
     [[ -n $WM_FIXTURE ]] && wm_line 'SIMULATED fixture; not measurements from your machine.' "$YLW"
     [[ -n $MOTD_FOOTER ]] && { wm_clean "$MOTD_FOOTER"; wm_line "$REPLY" "$DIM"; }
     return 0
 }
 wm_help() {
-    printf '%s\n' 'Interactive Workshop MOTD 2.0.0 (EXT-IT derivative)' \
+    printf '%s\n' "Interactive Workshop MOTD $WM_VERSION (EXT-IT derivative)" \
       'sudo bash workshop-motd.sh --install      Install/migrate one runtime file' \
-      'sudo bash workshop-motd.sh --uninstall    Remove only the standalone file' \
+      'sudo bash workshop-motd.sh --uninstall    Remove runtime and exact owned profile blocks' \
       'bash workshop-motd.sh --show             Render manually' \
+      'bash workshop-motd.sh --doctor           Read-only startup and collector diagnosis' \
+      'Install option: --suppress-fastfetch-ssh (opt-in); --keep-fastfetch-ssh (undo)' \
       'Options: --plain --ascii --width N --details --profile --version' \
       'Development: --show --fixture DIR (data files; visibly labelled)' \
       'Automatic output: interactive Bash SSH login with a terminal, once per session.'
@@ -907,8 +1224,16 @@ wm_help() {
 wm_main() {
     local first=${1:---show} self=${BASH_SOURCE[0]} started
     case $first in
-        --install) (($#==1)) || return 2; wm_install "$self"; return $? ;;
+        --install)
+            case ${2:-} in
+                '') (($#==1)) || return 2; wm_install "$self" preserve ;;
+                --suppress-fastfetch-ssh) (($#==2)) || return 2; wm_install "$self" suppress ;;
+                --keep-fastfetch-ssh) (($#==2)) || return 2; wm_install "$self" keep ;;
+                *) printf 'Unknown install option: %s\n' "$2" >&2; return 2 ;;
+            esac
+            return $? ;;
         --uninstall) (($#==1)) || return 2; wm_uninstall; return $? ;;
+        --doctor) (($#==1)) || return 2; wm_doctor "$self"; return $? ;;
         --help|-h) wm_help; return 0 ;; --version) printf '%s\n' "$WM_VERSION"; return 0 ;;
     esac
     while (($#)); do
@@ -926,10 +1251,15 @@ wm_main() {
     [[ $MAX_WIDTH =~ ^[0-9]{2,3}$ ]] && ((10#$MAX_WIDTH>=20 && 10#$MAX_WIDTH<=500)) || MAX_WIDTH=160
     [[ $TOTAL_BUDGET_MS =~ ^[0-9]{2,4}$ ]] && ((10#$TOTAL_BUDGET_MS>=10 && 10#$TOTAL_BUDGET_MS<=5000)) || TOTAL_BUDGET_MS=400
     [[ $PROBE_TIMEOUT_MS =~ ^[0-9]{1,4}$ ]] && ((10#$PROBE_TIMEOUT_MS>=1 && 10#$PROBE_TIMEOUT_MS<=5000)) || PROBE_TIMEOUT_MS=150
+    [[ $PROCESS_BUDGET_MS =~ ^[0-9]{2,4}$ ]] && ((10#$PROCESS_BUDGET_MS>=10 && 10#$PROCESS_BUDGET_MS<=5000)) || PROCESS_BUDGET_MS=200
     # Treat accepted leading-zero settings as decimal in later arithmetic too.
     MAX_WIDTH=$((10#$MAX_WIDTH)); TOTAL_BUDGET_MS=$((10#$TOTAL_BUDGET_MS)); PROBE_TIMEOUT_MS=$((10#$PROBE_TIMEOUT_MS))
+    PROCESS_BUDGET_MS=$((10#$PROCESS_BUDGET_MS))
     if [[ -n $WM_FIXTURE ]]; then WM_PROC=$WM_FIXTURE/proc; WM_PASSWD=$WM_FIXTURE/passwd; fi
     wm_now_ms; WM_DEADLINE_MS=$((WM_NOW_MS+TOTAL_BUDGET_MS)); wm_stamp; started=$WM_US
+    if $SHOW_TOP_CPU || $SHOW_TOP_RAM || $SHOW_TOP_IO; then
+        wm_stage processes wm_collect_priority_processes "$WM_PROC" "$WM_PASSWD" "${WM_FIXTURE:+$WM_FIXTURE/ps}" "${WM_FIXTURE:+100}"
+    fi
     wm_stage capabilities wm_capabilities
     wm_stage system wm_collect_system
     $SHOW_NETWORK && wm_stage network wm_collect_network
@@ -937,15 +1267,32 @@ wm_main() {
     $SHOW_SESSIONS && wm_stage sessions wm_collect_sessions
     $SHOW_SERVICES && wm_stage services wm_collect_services
     wm_stage history_updates wm_collect_history_updates
-    if $SHOW_TOP_CPU || $SHOW_TOP_RAM || $SHOW_TOP_IO; then
-        wm_stage processes wm_collect_processes "$WM_PROC" "$WM_PASSWD" "${WM_FIXTURE:+$WM_FIXTURE/ps}" "${WM_FIXTURE:+100}"
-    fi
     wm_stage render wm_render
     if $WM_PROFILE; then
         wm_stamp
         printf 'stage\tmicroseconds\n' >&2
         printf '%b\n' "${WM_PROFILES[@]}" >&2
         printf 'total\t%d\n' "$((WM_US-started))" >&2
+        local diagnostic
+        for diagnostic in "${WM_DIAGNOSTICS[@]}"; do printf '# diagnostic\t%s\n' "$diagnostic" >&2; done
+        printf '# processes\t%s\n' "${WM_PROCESS_NOTE:-disabled}" >&2
+        printf '# sessions\t%s\n' "${WM_SESSIONS_NOTE:-disabled}" >&2
+        printf '# services\t%s\n' "${WM_SERVICES_NOTE:-queried}" >&2
+        printf '# updates\t%s\n' "${WM_UPDATES:-not collected}" >&2
+        if ! $SHOW_MEMORY; then diagnostic=disabled
+        elif ((WM_MEM_TOTAL<=0 || WM_MEM_AVAILABLE<0)); then diagnostic=unavailable
+        else diagnostic=available; fi
+        printf '# memory\t%s\n' "$diagnostic" >&2
+        if ! $SHOW_SWAP; then diagnostic=disabled
+        elif ((WM_SWAP_TOTAL<0 || WM_SWAP_FREE<0)); then diagnostic=unavailable
+        elif ((WM_SWAP_TOTAL==0)); then diagnostic='none configured'
+        else diagnostic=available; fi
+        printf '# swap\t%s\n' "$diagnostic" >&2
+        if ! $SHOW_STORAGE; then diagnostic=disabled
+        elif ((${#WM_DISKS[@]})); then diagnostic="root available; ${#WM_DRIVES[@]} whole disks"
+        else diagnostic="root unavailable; ${#WM_DRIVES[@]} whole disks"; fi
+        printf '# storage\t%s\n' "$diagnostic" >&2
+        printf '# budget\t%s; overall %s ms, processes %s ms\n' "$WM_BUDGET_EXHAUSTED" "$TOTAL_BUDGET_MS" "$PROCESS_BUDGET_MS" >&2
     fi
     return 0
 }

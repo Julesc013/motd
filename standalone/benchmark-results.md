@@ -1,8 +1,8 @@
 # Workshop MOTD benchmark
 
-Runtime SHA-256: `9f0ff94ca6942a8ced9860c537c7544f2b792197a17ef5c756cfc8a4542527c9`.
+Runtime SHA-256: `2b0e0c5722c0ce720ef56e8218d82a5ca158b45f06008d62b96595b95ffc2860`.
 
-Measured at 2026-12-01T13:11:05.013969+00:00.
+Measured at 2026-12-02T07:37:57.899929+00:00.
 
 Measurements were taken in the execution workspace described below. They are not predictions or measurements of an Interactive workshop host.
 
@@ -12,15 +12,15 @@ Each command wrote actual coloured output to an 80×50 pseudo-terminal. The timi
 
 | Series | Runs | Median ms | P95 ms | P99 ms | Min ms | Max ms |
 |---|---:|---:|---:|---:|---:|---:|
-| Standalone, ordinary user | 100 | 46.810 | 54.946 | 83.023 | 41.721 | 83.837 |
-| Standalone, isolated comparison | 20 | 54.071 | 62.412 | 91.032 | 47.758 | 98.187 |
-| Unmodified EXT-IT, isolated comparison | 20 | 93.336 | 119.407 | 126.193 | 71.820 | 127.889 |
+| Standalone, ordinary user | 100 | 115.380 | 144.244 | 162.130 | 90.596 | 180.349 |
+| Standalone, isolated comparison | 20 | 114.417 | 157.785 | 187.889 | 95.241 | 195.415 |
+| Unmodified EXT-IT, isolated comparison | 20 | 168.742 | 197.704 | 198.755 | 130.294 | 199.018 |
 
-First recorded standalone run: **54.691 ms**. This is a first invocation in this benchmark, not a cold-cache guarantee; caches were not dropped.
+First recorded standalone run: **103.342 ms**. This is a first invocation in this benchmark, not a cold-cache guarantee; caches were not dropped.
 
-Warm median CPU time: **32.580 ms user + 14.825 ms system**. Maximum reported `wait4` RSS: **9904 KiB**. RSS is the kernel-reported maximum for the launched command/its reaped descendants, not the sum of all concurrent processes; harness launch also contributes overhead.
+Warm median CPU time: **67.458 ms user + 46.893 ms system**. Maximum reported `wait4` RSS: **9740 KiB**. RSS is the kernel-reported maximum for the launched command/its reaped descendants, not the sum of all concurrent processes; harness launch also contributes overhead.
 
-A separate ten-run empty-Bash launch control measured 2.011 ms median and 9940 KiB maximum reported RSS. This demonstrates the harness/process-launch measurement floor. Those values were not subtracted from the MOTD results; the RSS figure is not a claim about isolated Bash memory consumption.
+A separate ten-run empty-Bash launch control measured 3.217 ms median and 9824 KiB maximum reported RSS. This demonstrates the harness/process-launch measurement floor. Those values were not subtracted from the MOTD results; the RSS figure is not a claim about isolated Bash memory consumption.
 
 ## Individual stages
 
@@ -28,16 +28,16 @@ Twenty instrumented runs used `--profile`. Stage timestamps use the runtime's cl
 
 | Stage | Median ms | P95 ms |
 |---|---:|---:|
-| capabilities | 2.230 | 3.306 |
-| system | 13.321 | 17.960 |
-| network | 2.606 | 5.591 |
-| filesystems | 2.679 | 5.561 |
-| sessions | 6.876 | 8.463 |
-| services | 5.163 | 7.639 |
-| history_updates | 0.136 | 0.265 |
-| processes | 7.896 | 11.540 |
-| render | 2.765 | 3.978 |
-| total | 45.516 | 58.339 |
+| processes | 20.567 | 27.180 |
+| capabilities | 4.566 | 7.015 |
+| system | 30.187 | 42.551 |
+| network | 5.338 | 8.868 |
+| filesystems | 5.170 | 7.314 |
+| sessions | 16.815 | 21.722 |
+| services | 11.479 | 23.633 |
+| history_updates | 0.264 | 0.853 |
+| render | 4.758 | 9.563 |
+| total | 99.059 | 127.682 |
 
 ## Process-count scaling
 
@@ -45,8 +45,8 @@ These are deterministic fixtures, not thousands of live processes. The real coll
 
 | Processes | Fixture bytes | Median ms | P95 ms | Budget/coverage observation |
 |---:|---:|---:|---:|---|
-| 1000 | 119775 | 436.549 | 444.820 | I/O coverage 907/1000; collection budget reached |
-| 4096 | 472409 | 791.791 | 824.596 | I/O coverage 1045/4096; collection budget reached |
+| 1000 | 120247 | 424.368 | 552.185 | I/O coverage 210/1000; collection budget reached |
+| 4096 | 472881 | 1131.792 | 1352.243 | I/O coverage 208/4096; collection budget reached |
 
 ## Process and syscall overhead
 
@@ -79,10 +79,10 @@ strace: cleanup: waitpid(-1, __WALL): No child processes
 | os | Debian GNU/Linux 13 (trixie) |
 | kernel | 6.18.64 |
 | architecture | x86_64 |
-| cpu_model | AMD EPYC 9V45 96-Core Processor |
+| cpu_model | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz |
 | logical_cpus_visible | 9 |
 | euid | 1000 |
-| processes_visible_before_benchmark | 2 |
+| processes_visible_before_benchmark | 3 |
 | terminal | 80 columns x 50 rows; real PTY; xterm-256color; C.UTF-8 |
 | location | ChatGPT execution workspace; not the Interactive workshop machine |
 

@@ -98,24 +98,26 @@ class RuntimeTests(unittest.TestCase):
         (self.data / 'loginctl').unlink()
         self.assertIn('session sources unavailable', self.run_motd().stdout)
 
-    def test_missing_memory_is_unknown(self):
+    def test_missing_memory_is_hidden_without_invented_usage(self):
         (self.data / 'proc/meminfo').unlink()
-        text = self.run_motd().stdout
-        self.assertRegex(text, r'RAM:\s+unavailable')
-        self.assertRegex(text, r'Swap:\s+unavailable')
-        self.assertNotIn('100%', text.split('Resources', 1)[1].split('Services', 1)[0])
+        result = self.run_motd('--profile')
+        self.assertNotRegex(result.stdout, r'(?m)^\s*(RAM|Swap)(:|\s{2,})')
+        self.assertNotIn('100%', result.stdout.split('Resources', 1)[1].split('Services', 1)[0])
+        self.assertIn('# memory\t', result.stderr)
 
     def test_missing_available_memory_does_not_report_full_usage(self):
         (self.data / 'proc/meminfo').write_text('MemTotal: 32768000 kB\nSwapTotal: 0 kB\nSwapFree: 0 kB\n')
         text = self.run_motd().stdout
-        self.assertRegex(text, r'RAM:\s+unavailable')
+        self.assertNotRegex(text, r'(?m)^\s*RAM(:|\s{2,})')
         self.assertIn('none configured', text)
+        self.assertNotIn('100%', text.split('Resources', 1)[1].split('Services', 1)[0])
 
     def test_missing_update_cache_is_unknown(self):
         (self.data / 'updates').unlink()
-        text = self.run_motd().stdout
-        self.assertIn('unknown (no readable local cache)', text)
-        self.assertNotIn('Up to date', text)
+        result = self.run_motd('--profile')
+        self.assertNotIn('Updates:', result.stdout)
+        self.assertIn('unknown (no readable local cache)', result.stderr)
+        self.assertNotIn('Up to date', result.stdout)
 
     def test_zero_updates_is_a_real_known_zero(self):
         (self.data / 'updates').write_text('Optional product preamble.\n\n0 updates can be applied immediately.\n0 security updates.\n')
@@ -124,25 +126,34 @@ class RuntimeTests(unittest.TestCase):
     def test_root_filesystem_kept_even_when_tmpfs(self):
         (self.data / 'df').write_text('Filesystem Type 1024-blocks Used Available Capacity Mounted on\nrootfs tmpfs 1048576 524288 524288 50% /\ntmpfs tmpfs 1048576 0 1048576 0% /dev/shm\n')
         text = self.run_motd().stdout
-        self.assertIn('Disk / ', text)
+        self.assertIn('Root / ', text)
+        self.assertIn('512.0 MiB / 1.0 GiB', text)
         self.assertNotIn('/dev/shm', text)
 
-    def test_missing_storage_is_unknown(self):
+    def test_missing_root_filesystem_is_hidden_and_diagnosable(self):
         (self.data / 'df').unlink()
-        self.assertIn('unavailable (local mounted filesystems)', self.run_motd().stdout)
+        result = self.run_motd('--profile')
+        self.assertNotIn('Root /', result.stdout)
+        self.assertNotIn('unavailable (local mounted filesystems)', result.stdout)
+        self.assertIn('# storage\t', result.stderr)
 
-    def test_long_mount_name_does_not_break_width(self):
-        (self.data / 'df').write_text('Filesystem Type 1024-blocks Used Available Capacity Mounted on\n/dev/a ext4 1048576 524288 524288 50% /a very long workshop path with spaces\n')
+    def test_long_nonroot_mount_name_is_excluded_without_breaking_width(self):
+        (self.data / 'df').write_text('Filesystem Type 1024-blocks Used Available Capacity Mounted on\n/dev/a ext4 1048576 524288 524288 50% /a very long workshop path with spaces\n/dev/b ext4 2097152 524288 1572864 25% /\n')
         text = self.run_motd().stdout
         self.assertTrue(all(len(x) <= 78 for x in text.splitlines()))
-        self.assertIn('Disk /a very long workshop path with spaces', text)
+        self.assertNotIn('/a very long workshop path with spaces', text)
+        self.assertIn('Root / ', text)
+        self.assertIn('512.0 MiB / 2.0 GiB', text)
 
-    def test_similar_mount_names_remain_distinguishable(self):
-        (self.data / 'df').write_text('Filesystem Type 1024-blocks Used Available Capacity Mounted on\n/dev/a ext4 1048576 524288 524288 50% /mnt/disk-one\n/dev/b ext4 1048576 524288 524288 50% /mnt/disk-two\n')
+    def test_similar_whole_device_names_remain_distinguishable(self):
+        for name in ('nvme100n1', 'nvme100n2'):
+            path = self.data / 'sys/class/block' / name
+            (path / 'device').mkdir(parents=True)
+            (path / 'size').write_text('2097152\n')
         text = self.run_motd().stdout
-        self.assertIn('Disk /mnt/disk-one', text)
-        self.assertIn('Disk /mnt/disk-two', text)
-        self.assertNotIn('Disk /mnt...', text)
+        self.assertIn('/dev/nvme100n1', text)
+        self.assertIn('/dev/nvme100n2', text)
+        self.assertNotIn('/dev/nvme100...', text)
 
     def test_numeric_configuration_accepts_decimal_leading_zeros(self):
         script = Path(self.temp.name) / 'configured.sh'
@@ -152,9 +163,10 @@ class RuntimeTests(unittest.TestCase):
 
     def test_missing_services_are_not_marked_up(self):
         (self.data / 'services').unlink()
-        text = self.run_motd().stdout
-        self.assertIn('service state unavailable', text)
-        self.assertNotIn('SSH:up', text)
+        result = self.run_motd('--profile')
+        self.assertIn('service state unavailable', result.stderr)
+        self.assertNotIn('service state unavailable', result.stdout)
+        self.assertNotIn('SSH:up', result.stdout)
 
     def test_service_alias_uses_canonical_state(self):
         (self.data / 'services').write_text('Id=canonical-ssh.service\nNames=canonical-ssh.service ssh.service sshd.service\nLoadState=loaded\nActiveState=active\n\n')
@@ -184,9 +196,13 @@ class RuntimeTests(unittest.TestCase):
 
     def test_missing_process_snapshot_remains_unavailable(self):
         (self.data / 'ps').unlink()
-        text = self.run_motd().stdout
-        self.assertIn('Process snapshot unavailable', text)
-        self.assertNotIn('0.0 codex', text)
+        result = self.run_motd('--profile')
+        self.assertIn('Process snapshot unavailable', result.stderr)
+        self.assertNotIn('Process snapshot unavailable', result.stdout)
+        self.assertNotIn('CPU % (lifetime avg)', result.stdout)
+        self.assertNotIn('RAM (RSS MiB)', result.stdout)
+        self.assertNotIn('Top disk I/O', result.stdout)
+        self.assertNotIn('0.0 codex', result.stdout)
 
     def test_profile_timings_separate_from_terminal_output(self):
         result = self.run_motd('--profile')

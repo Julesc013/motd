@@ -1,0 +1,31 @@
+test_all_30_session_rows_retained (__main__.RuntimeTests.test_all_30_session_rows_retained) ... ok
+test_ascii_fallback_and_plain_transcript (__main__.RuntimeTests.test_ascii_fallback_and_plain_transcript) ... ok
+test_bounded_command_timeout_and_status (__main__.RuntimeTests.test_bounded_command_timeout_and_status) ... ok
+test_dumb_terminal_is_ascii_and_uncoloured (__main__.RuntimeTests.test_dumb_terminal_is_ascii_and_uncoloured) ... ok
+test_failed_service_distinct_from_inactive (__main__.RuntimeTests.test_failed_service_distinct_from_inactive) ... ok
+test_fixture_full_width_boundaries_and_screen_budget (__main__.RuntimeTests.test_fixture_full_width_boundaries_and_screen_budget) ... ok
+test_invalid_cli_is_rejected (__main__.RuntimeTests.test_invalid_cli_is_rejected) ... ok
+test_large_ram_value_keeps_mib_units (__main__.RuntimeTests.test_large_ram_value_keeps_mib_units) ... ok
+test_logind_only_graphical_session_is_kept (__main__.RuntimeTests.test_logind_only_graphical_session_is_kept) ... ok
+test_long_nonroot_mount_name_is_excluded_without_breaking_width (__main__.RuntimeTests.test_long_nonroot_mount_name_is_excluded_without_breaking_width) ... ok
+test_missing_available_memory_does_not_report_full_usage (__main__.RuntimeTests.test_missing_available_memory_does_not_report_full_usage) ... ok
+test_missing_memory_is_hidden_without_invented_usage (__main__.RuntimeTests.test_missing_memory_is_hidden_without_invented_usage) ... ok
+test_missing_process_snapshot_remains_unavailable (__main__.RuntimeTests.test_missing_process_snapshot_remains_unavailable) ... ok
+test_missing_root_filesystem_is_hidden_and_diagnosable (__main__.RuntimeTests.test_missing_root_filesystem_is_hidden_and_diagnosable) ... ok
+test_missing_services_are_not_marked_up (__main__.RuntimeTests.test_missing_services_are_not_marked_up) ... ok
+test_missing_session_sources_not_claimed_complete (__main__.RuntimeTests.test_missing_session_sources_not_claimed_complete) ... ok
+test_missing_update_cache_is_unknown (__main__.RuntimeTests.test_missing_update_cache_is_unknown) ... ok
+test_numeric_configuration_accepts_decimal_leading_zeros (__main__.RuntimeTests.test_numeric_configuration_accepts_decimal_leading_zeros) ... ok
+test_profile_timings_separate_from_terminal_output (__main__.RuntimeTests.test_profile_timings_separate_from_terminal_output) ... ok
+test_root_filesystem_kept_even_when_tmpfs (__main__.RuntimeTests.test_root_filesystem_kept_even_when_tmpfs) ... ok
+test_service_alias_uses_canonical_state (__main__.RuntimeTests.test_service_alias_uses_canonical_state) ... ok
+test_sessions_deduplicate_but_keep_shared_account_logins (__main__.RuntimeTests.test_sessions_deduplicate_but_keep_shared_account_logins) ... ok
+test_similar_whole_device_names_remain_distinguishable (__main__.RuntimeTests.test_similar_whole_device_names_remain_distinguishable) ... ok
+test_untrusted_text_cannot_emit_terminal_controls (__main__.RuntimeTests.test_untrusted_text_cannot_emit_terminal_controls) ... ok
+test_width_matrix_preserves_all_sections (__main__.RuntimeTests.test_width_matrix_preserves_all_sections) ... ok
+test_zero_updates_is_a_real_known_zero (__main__.RuntimeTests.test_zero_updates_is_a_real_known_zero) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 1.772s
+
+OK

@@ -1,0 +1,22 @@
+test_comment_only_profile_reference_does_not_disable_fallback (__main__.StartupTests.test_comment_only_profile_reference_does_not_disable_fallback) ... ok
+test_debian13_run_parts_profile_is_recognised_without_trailing_slash (__main__.StartupTests.test_debian13_run_parts_profile_is_recognised_without_trailing_slash) ... ok
+test_doctor_reads_references_without_executing_or_printing_file_text (__main__.StartupTests.test_doctor_reads_references_without_executing_or_printing_file_text) ... ok
+test_duplicate_owned_block_is_refused_without_publication (__main__.StartupTests.test_duplicate_owned_block_is_refused_without_publication) ... ok
+test_explicit_fastfetch_opt_in_persists_then_can_be_undone (__main__.StartupTests.test_explicit_fastfetch_opt_in_persists_then_can_be_undone) ... ok
+test_explicit_previous_local_hook_is_preserved (__main__.StartupTests.test_explicit_previous_local_hook_is_preserved) ... ok
+test_failed_profile_publication_reports_partial_change_and_keeps_backup (__main__.StartupTests.test_failed_profile_publication_reports_partial_change_and_keeps_backup) ... ok
+test_fallback_is_idempotent_and_uninstall_preserves_no_final_newline (__main__.StartupTests.test_fallback_is_idempotent_and_uninstall_preserves_no_final_newline) ... ok
+test_invalid_profile_syntax_prevents_runtime_publication (__main__.StartupTests.test_invalid_profile_syntax_prevents_runtime_publication) ... ok
+test_local_login_retains_fastfetch_and_has_no_dashboard (__main__.StartupTests.test_local_login_retains_fastfetch_and_has_no_dashboard) ... ok
+test_modified_owned_block_refuses_install_and_uninstall (__main__.StartupTests.test_modified_owned_block_refuses_install_and_uninstall) ... ok
+test_nonlogin_child_shell_does_not_inherit_wrapper (__main__.StartupTests.test_nonlogin_child_shell_does_not_inherit_wrapper) ... ok
+test_opt_in_uninstall_restores_original_profile_exactly (__main__.StartupTests.test_opt_in_uninstall_restores_original_profile_exactly) ... ok
+test_ssh_login_suppresses_plain_call_and_allows_manual_command_bypass (__main__.StartupTests.test_ssh_login_suppresses_plain_call_and_allows_manual_command_bypass) ... ok
+test_ssh_noninteractive_command_is_not_suppressed (__main__.StartupTests.test_ssh_noninteractive_command_is_not_suppressed) ... ok
+test_symlink_profile_needing_change_is_refused (__main__.StartupTests.test_symlink_profile_needing_change_is_refused) ... ok
+test_upgrade_and_profile_changes_have_restorable_backups (__main__.StartupTests.test_upgrade_and_profile_changes_have_restorable_backups) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 2.040s
+
+OK

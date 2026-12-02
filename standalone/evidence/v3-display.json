@@ -1,0 +1,29 @@
+{
+  "runtime_sha256": "2b0e0c5722c0ce720ef56e8218d82a5ca158b45f06008d62b96595b95ffc2860",
+  "source_unchanged": true,
+  "tests_run": 12,
+  "failures": 0,
+  "errors": 0,
+  "passed": true,
+  "scope": "Executed production-runtime regression suite",
+  "command": "python3 tests/test-v3-display.py",
+  "tests_passed": 12,
+  "test_names": [
+    "test_guest_whole_disks_and_mmc_main_device_remain_visible",
+    "test_invalid_or_vanished_device_attributes_fail_quietly",
+    "test_known_zero_updates_retained",
+    "test_malformed_optional_service_state_cannot_emit_terminal_controls",
+    "test_mountpoint_noise_removed_and_root_filesystem_kept",
+    "test_one_observed_process_does_not_add_placeholder_rows",
+    "test_physical_inventory_keeps_width_and_all_whole_device_names",
+    "test_required_missing_and_known_load_errors_remain_explicit",
+    "test_unknown_optional_observations_do_not_create_empty_sections",
+    "test_unknown_optional_services_are_hidden_but_required_unknown_is_kept",
+    "test_virtual_stacks_partitions_hidden_paths_and_empty_media_excluded",
+    "test_whole_devices_include_unmounted_disks_without_invented_usage"
+  ],
+  "test_source_sha256": "8f99b2ff88e24ba6677ae06185c3025491b25c245ba5477fcf82bd68c5623a6c",
+  "recorded_utc": "2026-12-02T07:37:06.198289+00:00",
+  "wall_seconds": 0.874807,
+  "evidence_basis": "Actual unittest runner exit 0, expected test count and OK; see final-test-v3-display.log"
+}

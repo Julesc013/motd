@@ -6,10 +6,12 @@
   "upstream_git_blob": "11f74a32bc7ab0dfb212e30dd07b4807aa88d3f5",
   "licence": "Apache-2.0",
   "runtime": "workshop-motd.sh",
-  "runtime_version": "2.0.0",
-  "runtime_sha256": "9f0ff94ca6942a8ced9860c537c7544f2b792197a17ef5c756cfc8a4542527c9",
-  "runtime_bytes": 61984,
+  "runtime_version": "3.0.0-rc.1",
+  "runtime_sha256": "2b0e0c5722c0ce720ef56e8218d82a5ca158b45f06008d62b96595b95ffc2860",
+  "runtime_bytes": 82169,
   "production_dependencies": "Bash and standard Linux command-line tools; no Python",
-  "history": "history.bundle contains baseline and qualified implementation Git checkpoints",
-  "qualification": "verification-report.md and evidence/"
+  "history": "https://github.com/Julesc013/motd/commits/new/standalone",
+  "qualification": "verification-report.md and evidence/",
+  "previous_release": "workshop-v2.0.0-rc.1",
+  "previous_commit": "69bdacd1b770468c71e4dbfac50c8884d9973f41"
 }

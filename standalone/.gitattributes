@@ -1,0 +1,7 @@
+# PTY evidence preserves CRLF and terminal-cell padding byte for byte.
+*.ansi -text -whitespace
+*.screen.txt -text -whitespace
+*.full.txt -text -whitespace
+*.png binary
+*.bin.zlib binary
+*.tar.gz binary

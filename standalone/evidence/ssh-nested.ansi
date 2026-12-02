@@ -1,29 +1,18 @@
   [36m+--------------------------------------------------------------------------+[0m
   [36m|                          [1mInteractive | Workshop                          |[0m
   [36m+--------------------------------------------------------------------------+[0m
-  Logged as:   agent@1a424da176ed[0m
+  Logged as:   agent@4ea618426a2b[0m
   System:      Debian GNU/Linux 13 (trixie) | x86_64 | container-other[0m
   Kernel:      6.18.64[0m
-  CPU:         AMD EPYC 9V45 96-Core Processor (9 logical)[0m
-  Uptime:      0d 01h 35m[0m
+  CPU:         Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz (9 logical)[0m
+  Uptime:      0d 01h 07m[0m
   Network:     unavailable or no relevant address[0m
-  Load:        0.08, 0.26, 0.18[0m
+  Load:        0.16, 0.08, 0.03[0m
 
   [36m--- Resources --------------------------------------------------------------[0m
-  RAM          1.1 GiB / 9.7 GiB         [32m###[2m.............................[0m  11%[0m
+  RAM          819.3 MiB / 9.7 GiB       [32m##[2m..............................[0m   8%[0m
   Swap:        none configured[0m
-  Disk /       0 B / 4.8 GiB             [32m[2m................................[0m   0%[0m
-  Disk /usr    9.1 MiB / 62.9 GiB        [32m[2m................................[0m   0%[0m
-  Disk /workspace[0m
-               2.1 GiB / 19.5 GiB        [32m###[2m.............................[0m  11%[0m
-  Disk /home/agent/.codex/skills[0m
-               47.1 MiB / 19.5 GiB       [32m[2m................................[0m   0%[0m
-  Disk /workspace/library-files[0m
-               24.0 KiB / 19.5 GiB       [32m[2m................................[0m   0%[0m
-
-  [36m--- Services ---------------------------------------------------------------[0m
-  [2mservice state unavailable[0m
-  Updates:     unknown (no readable local cache)[0m
+  Root /       0 B / 4.8 GiB             [32m[2m................................[0m   0%[0m
 
   [36m--- CPU % (lifetime avg) ------------  --- RAM (RSS MiB) -------------------[0m
   [2m    PID USER        CPU% COMMAND           PID USER         MiB COMMAND     [0m
@@ -41,9 +30,6 @@
   [36m--- Current sessions (1; who; logind unavailable + current SSH) ------------[0m
   [2mUSER         TTY          LOGIN              SOURCE[0m
   agent        pts/0        current SSH        127.0.0.1                      [0m
-
-  [36m--- Recent logins (agent) --------------------------------------------------[0m
-  [2mNo readable recent history.[0m
 WM_TEST_PROMPT> bash -lic 'printf "__NESTED_LOGIN_OK__\n"'; bash -ic 'printf "__SSUBSHELL_OK__\n"'; exit
 __NESTED_LOGIN_OK__
 __SUBSHELL_OK__

@@ -1,0 +1,126 @@
+name: Publish workshop prerelease
+
+# A release is requested by a deliberate change to the reviewed metadata.
+# Ordinary runtime commits do not publish. Existing tags/releases are retained.
+on:
+  push:
+    branches: [new]
+    paths: ['standalone/release.json']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: workshop-release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == 'Julesc013/motd' && github.ref == 'refs/heads/new'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - name: Verify runtime and deterministic regressions
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib, json
+          from pathlib import Path
+          r = json.loads(Path('standalone/release.json').read_text())
+          assert hashlib.sha256(Path('standalone/workshop-motd.sh').read_bytes()).hexdigest() == r['runtime_sha256']
+          assert r['prerelease'] is True
+          PY
+          bash -n standalone/workshop-motd.sh
+          python3 standalone/tests/test-runtime.py
+          python3 standalone/tests/test-processes.py
+          python3 standalone/tests/test-v3-collectors.py
+          python3 standalone/tests/test-v3-display.py
+
+      - name: Reproduce the reviewed terminal fixture
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 standalone/tools/capture.py --fixture standalone/tests/fixtures/workshop \
+            --out "$RUNNER_TEMP/workshop-preview" --size 80x50
+          cmp standalone/examples/workshop-80x50.ansi "$RUNNER_TEMP/workshop-preview/workshop-80x50.ansi"
+          cmp standalone/examples/workshop-80x50.screen.txt "$RUNNER_TEMP/workshop-preview/workshop-80x50.screen.txt"
+          # Compression bytes may differ between zlib versions; verify every
+          # decoded pixel from this renderer's unfiltered RGB scanlines.
+          python3 - <<'PY'
+          import os, struct, zlib
+          from pathlib import Path
+          def pixels(path):
+              data = Path(path).read_bytes()
+              assert data[:8] == b'\x89PNG\r\n\x1a\n'
+              at, header, image = 8, None, b''
+              while at < len(data):
+                  length = struct.unpack('>I', data[at:at+4])[0]
+                  kind, body = data[at+4:at+8], data[at+8:at+8+length]
+                  assert zlib.crc32(kind + body) & 0xffffffff == struct.unpack('>I', data[at+8+length:at+12+length])[0]
+                  if kind == b'IHDR': header = body
+                  if kind == b'IDAT': image += body
+                  at += 12 + length
+              return header, zlib.decompress(image)
+          assert pixels('standalone/examples/workshop-80x50.png') == pixels(Path(os.environ['RUNNER_TEMP']) / 'workshop-preview/workshop-80x50.png')
+          print('ANSI bytes, terminal cells and PNG pixels match the reviewed preview.')
+          PY
+
+      - name: Build assets from the committed source
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 standalone/tools/package.py --ref "$GITHUB_SHA" --out "$RUNNER_TEMP/workshop-assets"
+          python3 - <<'PY'
+          import json, os, subprocess
+          from pathlib import Path
+          r = json.loads(Path('standalone/release.json').read_text())
+          with open(os.environ['GITHUB_ENV'], 'a') as env:
+              env.write('TAG=' + r['tag'] + '\n')
+              env.write('VERSION=' + r['version'] + '\n')
+          base = f"https://github.com/{os.environ['GITHUB_REPOSITORY']}/blob/{os.environ['GITHUB_SHA']}/standalone/"
+          notes = subprocess.check_output(['git', 'show', 'HEAD:standalone/RELEASE.md'], text=True)
+          for filename in ('verification-report.md', 'benchmark-results.md', 'README.md'):
+              notes = notes.replace(f']({filename})', f']({base}{filename})')
+          preview = f"https://raw.githubusercontent.com/{os.environ['GITHUB_REPOSITORY']}/{os.environ['GITHUB_SHA']}/standalone/examples/workshop-80x50.png"
+          notes += f'\n## 80×50 preview\n\nActual program output using the included, visibly labelled simulated workshop fixture.\n\n![Workshop fixture at 80×50]({preview})\n'
+          (Path(os.environ['RUNNER_TEMP']) / 'workshop-release-notes.md').write_text(notes)
+          PY
+
+      - name: Upload, verify and publish the prerelease
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          if gh release view "$TAG" --json tagName >/dev/null 2>&1; then
+            printf 'Refusing to overwrite an existing release: %s\n' "$TAG" >&2
+            exit 1
+          fi
+          tag_sha=$(gh api "repos/$GH_REPO/git/ref/tags/$TAG" --jq '.object.sha' 2>/dev/null) || tag_sha=''
+          if [[ -n $tag_sha ]]; then
+            [[ $tag_sha == "$GITHUB_SHA" ]] || { printf 'Existing tag points elsewhere.\n' >&2; exit 1; }
+          else
+            gh api --method POST "repos/$GH_REPO/git/refs" -f "ref=refs/tags/$TAG" -f "sha=$GITHUB_SHA" >/dev/null
+          fi
+          assets="$RUNNER_TEMP/workshop-assets"
+          gh release create "$TAG" "$assets"/* --target "$GITHUB_SHA" \
+            --title "Interactive Workshop MOTD $VERSION" \
+            --notes-file "$RUNNER_TEMP/workshop-release-notes.md" --verify-tag \
+            --draft --prerelease --latest=false
+          verify="$RUNNER_TEMP/workshop-downloaded"
+          mkdir -p "$verify"
+          gh release download "$TAG" --dir "$verify"
+          (cd "$verify" && sha256sum --check SHA256SUMS-release.txt)
+          cmp "$assets/SHA256SUMS-release.txt" "$verify/SHA256SUMS-release.txt"
+          [[ $(gh api "repos/$GH_REPO/git/ref/tags/$TAG" --jq '.object.sha') == "$GITHUB_SHA" ]]
+          gh release edit "$TAG" --draft=false --prerelease --latest=false
+          gh release view "$TAG" --json url,isDraft,isPrerelease,targetCommitish,assets

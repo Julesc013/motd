@@ -1,7 +1,7 @@
 {
-  "captured_utc": "2026-12-01T13:15:01.420653+00:00",
+  "captured_utc": "2026-12-02T07:38:32.098031+00:00",
   "data_origin": "LIVE preparation Linux environment with bounded real CPU/RAM and scratch-write children; not Interactive's machine",
-  "runtime_sha256": "9f0ff94ca6942a8ced9860c537c7544f2b792197a17ef5c756cfc8a4542527c9",
+  "runtime_sha256": "2b0e0c5722c0ce720ef56e8218d82a5ca158b45f06008d62b96595b95ffc2860",
   "runtime": "workshop-motd.sh; only Bash and standard Linux utilities in production",
   "capture": "real pseudo-terminal, original stdout/stderr bytes retained",
   "viewport": "final terminal screen after the MOTD completes, without an added prompt",
@@ -11,14 +11,14 @@
       "columns": 80,
       "rows": 50,
       "exit_code": 0,
-      "elapsed_seconds": 0.069713,
+      "elapsed_seconds": 0.118438,
       "ansi": "live-80x50.ansi",
-      "ansi_sha256": "627ddb8b70f05956eb3211ff3fb7cf87d611f5f15fca24f46babd9627d00f8fc",
+      "ansi_sha256": "ec1a7ab1e25f9f99b6207a37e986d71eabb87948039285f2a889a0b1ba703b0f",
       "max_logical_line_cells": 78,
       "plain": false,
       "ascii": false,
       "renderer": {
-        "source_sha256": "627ddb8b70f05956eb3211ff3fb7cf87d611f5f15fca24f46babd9627d00f8fc",
+        "source_sha256": "ec1a7ab1e25f9f99b6207a37e986d71eabb87948039285f2a889a0b1ba703b0f",
         "columns": 80,
         "terminal_rows": 50,
         "image_rows": 50,
@@ -28,14 +28,14 @@
         "image_height_px": 1200,
         "full_scrollback": false,
         "scrolled_rows": 0,
-        "total_rows_including_cursor": 47,
+        "total_rows_including_cursor": 33,
         "cursor_column_0_based": 0,
-        "cursor_row_0_based": 46,
+        "cursor_row_0_based": 32,
         "palette": "fixed bundled dark ANSI palette; terminal theme may differ",
         "font": "DejaVu Sans Mono 20px, normal/bold",
         "unsupported_glyphs": [],
         "png": "live-80x50.png",
-        "png_sha256": "6b0585e97285c8af884a313c56288bed76b1335dd11155d2fd84cf85471e03f5",
+        "png_sha256": "cdabef3e5e19b3d8d6fdd0a1e80afe941bd94dbef73fea4cb7a462f4f3ddaaa7",
         "screen_text": "live-80x50.screen.txt"
       },
       "geometry": {
@@ -58,29 +58,19 @@
             "cells": 76
           },
           {
-            "row": 24,
+            "row": 23,
             "left_margin": 2,
             "cells": 76
           },
           {
-            "row": 34,
-            "left_margin": 2,
-            "cells": 76
-          },
-          {
-            "row": 41,
-            "left_margin": 2,
-            "cells": 76
-          },
-          {
-            "row": 45,
+            "row": 30,
             "left_margin": 2,
             "cells": 76
           }
         ]
       },
       "light_theme": {
-        "source_sha256": "627ddb8b70f05956eb3211ff3fb7cf87d611f5f15fca24f46babd9627d00f8fc",
+        "source_sha256": "ec1a7ab1e25f9f99b6207a37e986d71eabb87948039285f2a889a0b1ba703b0f",
         "columns": 80,
         "terminal_rows": 50,
         "image_rows": 50,
@@ -90,24 +80,24 @@
         "image_height_px": 1200,
         "full_scrollback": false,
         "scrolled_rows": 0,
-        "total_rows_including_cursor": 47,
+        "total_rows_including_cursor": 33,
         "cursor_column_0_based": 0,
-        "cursor_row_0_based": 46,
+        "cursor_row_0_based": 32,
         "palette": "fixed bundled light ANSI palette; terminal theme may differ",
         "font": "DejaVu Sans Mono 20px, normal/bold",
         "unsupported_glyphs": [],
         "png": "live-80x50-light.png",
-        "png_sha256": "17bee5158ac54eacdbd7bafec01d619558b65bf0e596966ae812ff210177954c",
+        "png_sha256": "b744fa06ca36f75bbb6d518fd3fc5158da02a21c77e238c5d4264856e6f8c82f",
         "screen_text": "live-80x50-light.screen.txt"
       }
     }
   ],
   "live_workload": {
-    "cpu_pid": 5,
-    "write_pid": 6,
+    "cpu_pid": 6191,
+    "write_pid": 6192,
     "scratch_bytes": 16777216,
     "resident_allocation_bytes": 16777216,
-    "scratch_path": "/workspace/scratch/a8ab9726ca3f/workshop-motd/.motd-live-load-0ku9nanl/scratch.bin",
+    "scratch_path": "/workspace/scratch/a8ab9726ca3f/motd-v3/standalone/.motd-live-load-hx6uyron/scratch.bin",
     "description": "CPU loop with 16 MiB resident allocation; one 16 MiB regular-file write followed by an idle hold; lifetime averages",
     "warmup_seconds": 0.5,
     "scratch_cleaned": true,

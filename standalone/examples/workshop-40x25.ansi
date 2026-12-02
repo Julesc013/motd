@@ -15,8 +15,9 @@
  [36m─── Resources ────────────────────────[0m
  RAM: 20.0 GiB / 32.0 GiB (62%)[0m
  Swap: 128.0 MiB / 8.0 GiB (1%)[0m
- Disk /: 64.0 GiB / 500.0 GiB (12%)[0m
- Disk /tests: 3.0 TiB / 4.0 TiB (75%)[0m
+ Root /: 64.0 GiB / 500.0 GiB (12%)[0m
+ Disk:        /dev/nvme0n1 4.0 TiB[0m
+ Disk:        /dev/sda 512.0 GiB[0m
 
  [36m─── Services ─────────────────────────[0m
  [32mSSH:up[0m  [32mFTP:up[0m  [32mTFTP:up[0m  [33mRDP:inactive[0m
@@ -46,7 +47,7 @@
  [2m6/6; CPU 100%=1 logical CPU[0m
 
  [36m─── Current sessions (3; who + logind)[0m
- workshop pts/0 2026-12-01 08:15[0m
+ workshop pts/0 Dec 1 08:15[0m
    192.0.2.11[0m
  workshop pts/1 2026-12-01 09:05[0m
    192.0.2.12[0m

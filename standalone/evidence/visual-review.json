@@ -1,137 +1,22 @@
 {
-  "runtime_sha256": "9f0ff94ca6942a8ced9860c537c7544f2b792197a17ef5c756cfc8a4542527c9",
-  "fixture_capture_utc": "2026-12-01T13:15:01.421774+00:00",
-  "live_capture_utc": "2026-12-01T13:15:01.420653+00:00",
-  "method": "Real pseudo-terminal captures of the final Bash runtime, parsed by the bundled terminal renderer. Source ANSI bytes and full text retained. No hand-drawn or AI-generated terminal contents.",
-  "data_origins": {
-    "workshop": "Deterministic synthetic raw command/proc fixture through production collectors, explicitly labelled SIMULATED in the output; not Interactive machine measurements.",
-    "live": "Preparation Linux container with bounded real CPU/RAM and scratch-file children; not Interactive machine measurements."
+  "runtime_sha256": "2b0e0c5722c0ce720ef56e8218d82a5ca158b45f06008d62b96595b95ffc2860",
+  "reviewed_utc": "2026-12-02T07:39:32.003606+00:00",
+  "method": "Direct visual inspection of the terminal-cell rasterizations produced from actual PTY output",
+  "images": {
+    "examples/workshop-80x50.png": "946e4d676ba6507f7d020f11f9d7c439c76f328f16500b05a907f808bbaa2105",
+    "examples/workshop-80x50-light.png": "bca93ac717de76f63588e4f9891500314a3d00085d0f26f83e543dd6725e6533",
+    "examples/live/live-80x50.png": "cdabef3e5e19b3d8d6fdd0a1e80afe941bd94dbef73fea4cb7a462f4f3ddaaa7"
   },
-  "capture_checks": [
-    "Every run exited 0.",
-    "No output line exceeded its terminal column count.",
-    "All full section dividers and header borders shared left/right cell boundaries.",
-    "No unsupported rendered glyphs.",
-    "No escape sequences except SGR styling.",
-    "NO_COLOR variant contained no ANSI escapes.",
-    "ASCII variant contained only ASCII text after styling removal.",
-    "Runtime and fixture SHA256 values remained unchanged during captures."
+  "observations": [
+    "Header and full dividers share margins and width",
+    "CPU/RAM tables align; unavailable panels omitted in live output",
+    "Whole devices are capacity rows; root usage is separate",
+    "Main fixture uses45 rows including final cursor; live capture33; neither scrolls at80x50",
+    "Fixture disclaimer visible; colours legible in both dark and light palettes"
   ],
-  "visual_inspection": {
-    "files": [
-      "examples/workshop-80x50.png",
-      "examples/live/live-80x50.png",
-      "examples/workshop-80x50-light.png"
-    ],
-    "findings": [
-      "Centred title and consistent header/divider cell boundaries.",
-      "Separated CPU/RAM panels; numeric units and columns align.",
-      "Fixture all three current sessions are visible.",
-      "Main, live and light 80x50 previews fit without scrolling.",
-      "Narrow terminal captures preserve overflow in normal scrollback, rather than discarding rows.",
-      "Long mount labels are fully visible on preceding lines in the live image, distinguishing its similar mount paths.",
-      "Process owner and command labels are explicitly abbreviated where the fixed column budget requires."
-    ]
-  },
-  "runs": [
-    {
-      "name": "workshop-40x25",
-      "terminal_columns": 40,
-      "terminal_rows": 25,
-      "rows_including_cursor": 61,
-      "scrolled_rows": 36,
-      "maximum_logical_line_cells": 39,
-      "border_and_full_divider_geometry_consistent": true,
-      "unsupported_glyphs": []
-    },
-    {
-      "name": "workshop-80x25",
-      "terminal_columns": 80,
-      "terminal_rows": 25,
-      "rows_including_cursor": 44,
-      "scrolled_rows": 19,
-      "maximum_logical_line_cells": 78,
-      "border_and_full_divider_geometry_consistent": true,
-      "unsupported_glyphs": []
-    },
-    {
-      "name": "workshop-80x50",
-      "terminal_columns": 80,
-      "terminal_rows": 50,
-      "rows_including_cursor": 44,
-      "scrolled_rows": 0,
-      "maximum_logical_line_cells": 78,
-      "border_and_full_divider_geometry_consistent": true,
-      "unsupported_glyphs": []
-    },
-    {
-      "name": "workshop-120x50",
-      "terminal_columns": 120,
-      "terminal_rows": 50,
-      "rows_including_cursor": 44,
-      "scrolled_rows": 0,
-      "maximum_logical_line_cells": 118,
-      "border_and_full_divider_geometry_consistent": true,
-      "unsupported_glyphs": []
-    },
-    {
-      "name": "workshop-160x50",
-      "terminal_columns": 160,
-      "terminal_rows": 50,
-      "rows_including_cursor": 44,
-      "scrolled_rows": 0,
-      "maximum_logical_line_cells": 158,
-      "border_and_full_divider_geometry_consistent": true,
-      "unsupported_glyphs": []
-    },
-    {
-      "name": "workshop-80x50-ascii",
-      "terminal_columns": 80,
-      "terminal_rows": 50,
-      "rows_including_cursor": 44,
-      "scrolled_rows": 0,
-      "maximum_logical_line_cells": 78,
-      "border_and_full_divider_geometry_consistent": true,
-      "unsupported_glyphs": []
-    },
-    {
-      "name": "workshop-80x50-plain",
-      "terminal_columns": 80,
-      "terminal_rows": 50,
-      "rows_including_cursor": 44,
-      "scrolled_rows": 0,
-      "maximum_logical_line_cells": 78,
-      "border_and_full_divider_geometry_consistent": true,
-      "unsupported_glyphs": []
-    },
-    {
-      "name": "live-80x50",
-      "terminal_columns": 80,
-      "terminal_rows": 50,
-      "rows_including_cursor": 47,
-      "scrolled_rows": 0,
-      "maximum_logical_line_cells": 78,
-      "border_and_full_divider_geometry_consistent": true,
-      "unsupported_glyphs": []
-    }
-  ],
-  "live_workload": {
-    "cpu_pid": 5,
-    "write_pid": 6,
-    "scratch_bytes": 16777216,
-    "resident_allocation_bytes": 16777216,
-    "scratch_path": "/workspace/scratch/a8ab9726ca3f/workshop-motd/.motd-live-load-0ku9nanl/scratch.bin",
-    "description": "CPU loop with 16 MiB resident allocation; one 16 MiB regular-file write followed by an idle hold; lifetime averages",
-    "warmup_seconds": 0.5,
-    "scratch_cleaned": true,
-    "children_cleaned": true
-  },
-  "live_capture_elapsed_seconds": 0.069713,
   "limitations": [
-    "A single capture wall time is not a hardware-independent performance guarantee.",
-    "Synthetic scratch writer performs one 16 MiB write, then holds idle; displayed I/O is its lifetime average, not a sustained dd benchmark.",
-    "The 0.5-second live-load warm-up belongs to the development harness; production contains no sampling wait.",
-    "Actual terminal font and ANSI palette depend on the SSH client; light-theme image reuses identical ANSI data with an alternate renderer palette.",
-    "All rows are retained, so larger real session/filesystem lists may exceed 50 terminal rows."
+    "PNG uses fixed bundled palette; actual terminal theme can differ",
+    "Live capture is execution environment, not workshophost",
+    "Narrow25rowmatrices intentionally scroll; fulltranscriptsretained"
   ]
 }

@@ -1,13 +1,21 @@
-# Interactive Workshop MOTD 2.0.0 — RC 1
+# Interactive Workshop MOTD 3.0.0 — RC 1
 
-GitHub prerelease tag: `workshop-v2.0.0-rc.1`. Source branch: `new`.
+Prerelease tag: `workshop-v3.0.0-rc.1`. Source branch: `new`.
+The runtime reports `3.0.0-rc.1`.
 
-This is the separately qualified single-file EXT-IT derivative under `standalone/`.
-The existing configurator remains at its existing version and is not part of this
-component's version numbering. The runtime's `--version` reports `2.0.0`; this
-first GitHub publication is marked as a prerelease.
+This release improves the single-file EXT-IT derivative in `standalone/` using the supplied Debian workshop terminal captures and notes. The existing Python configurator has its own version and is unchanged by this component release.
 
-## Install
+## Fixes in V3
+
+- **Process tables get priority.** One bounded `ps` snapshot runs before optional probes, with a 200 ms process allowance inside the 400 ms collection budget. Slow session/service probes no longer consume that opportunity first. No sampling delay was added.
+- **Storage presentation is cleaner.** Keep the root filesystem usage bar; list whole-disk device names and capacities separately. Partition, firmware-variable and additional mountpoint rows are removed. Filesystem usage is not misrepresented as physical-disk usage.
+- **Session columns and duplicates are corrected.** Parse service-prefixed `who` rows and both ISO/month-date formats, then reconcile logind records conservatively while retaining separate sessions across accounts.
+- **Empty optional sections disappear.** Unavailable process tables, unknown optional services, missing update-cache data and empty history no longer fill the dashboard with placeholders. Known zeros, observed failures and required-service unknown/missing states remain meaningful data. `--profile` retains diagnostic reasons.
+- **Startup inspection is available.** `--doctor` reports known Fastfetch startup references without executing or printing their source and includes live timing/provider diagnostics.
+- **Fastfetch suppression is optional.** `--install --suppress-fastfetch-ssh` suppresses ordinary Fastfetch calls in interactive SSH Bash logins while preserving local terminals. `--install --keep-fastfetch-ssh` undoes it. Normal installation preserves an earlier explicit choice and otherwise leaves Fastfetch unchanged.
+- **Installation handles the observed profile issue.** Recognise Debian 13's profile dispatch without a trailing slash; preserve the previous explicit hook; add a guarded owned fallback only when needed. Back up changed runtime/profile files and refuse modified or duplicate owned blocks.
+
+## Install or upgrade
 
 Download the attached `workshop-motd.sh` and run:
 
@@ -15,58 +23,28 @@ Download the attached `workshop-motd.sh` and run:
 sudo bash ./workshop-motd.sh --install
 ```
 
-From this repository branch, use `sudo bash ./standalone/workshop-motd.sh --install`.
-Open a new interactive SSH connection. Only the Bash file is installed; Python,
-tests and preview tools are development dependencies only.
+From the repository's `new` branch:
 
-## Included
-
-- One installed file with inline company defaults, install/uninstall and guarded
-  migration of the earlier managed packages.
-- Hardware, resources, relevant services, all reported current sessions and
-  top-three CPU, RSS RAM and combined read/write storage process tables.
-- Shared terminal geometry; narrow, ASCII, plain and coloured output.
-- Deterministic fixtures, bounded live workloads, real SSH/protocol tests,
-  original ANSI captures, PNG previews and per-stage/end-to-end timing evidence.
-- EXT-IT Apache-2.0 provenance and licence.
-
-## Qualification
-
-89 automated checks passed, with no recorded failures. Five integration checks
-were explicitly blocked. Tested on Debian 13, Bash 5.2, x86_64 and OpenSSH 10.0p2.
-The tested runtime bytes are unchanged in this publication:
-
-```text
-9f0ff94ca6942a8ced9860c537c7544f2b792197a17ef5c756cfc8a4542527c9  workshop-motd.sh
+```bash
+sudo bash ./standalone/workshop-motd.sh --install
 ```
 
-CPU and I/O are lifetime averages; readable cross-user I/O depends on permissions.
-SSH tests used `UsePAM=no`. ControlMaster was blocked; real rsync/tmux/screen and
-ShellCheck were unavailable. Other platforms and the actual workshop machine
-remain unverified. The 400 ms collection budget is cooperative, not a hard total
-runtime ceiling. See [verification-report.md](verification-report.md) and
-[benchmark-results.md](benchmark-results.md) for exact observations and limits.
+Open a new interactive SSH connection. Only the Bash runtime is installed; Python, tests and preview tools are development dependencies. Inspect startup configuration as the normal login account with:
 
-## Complete package and source archives
-
-Download the attached **`workshop-motd-2.0.0.zip`** for the exact reviewed package,
-including `SHA256SUMS` and `provenance/history.bundle`. Those two generated
-packaging files are deliberately not committed. The README's history-bundle
-cloning command applies to the attached ZIP. GitHub's automatically generated
-source archives contain the repository, including the older configurator, with
-this component under `standalone/`.
-
-Reviewed ZIP SHA-256:
-
-```text
-efef4fe2fae8ee1e1af80c1b82da80e949b58038f77ce5b19d7401c99d2329b3  workshop-motd-2.0.0.zip
+```bash
+bash /etc/profile.d/workshop-motd.sh --doctor
 ```
 
-The release's `SHA256SUMS-release.txt` verifies downloaded release assets. The
-ZIP's internal `SHA256SUMS` verifies files after extraction. The two manifests
-serve different purposes.
+Suppression is not automatic: absolute-path calls, `command`/`env` bypasses, later aliases/functions and pre-shell/PAM calls are outside the wrapper. See [installation and Fastfetch instructions](https://github.com/Julesc013/motd/blob/workshop-v3.0.0-rc.1/standalone/README.md).
 
-The workshop PNG uses visibly labelled simulated data; the live PNG uses actual
-preparation-container data with bounded workloads. Neither depicts the user's
-actual workshop host. All 80×50 source ANSI and additional size variants remain
-in the complete package and tracked source.
+## Verification and limits
+
+The complete package includes regression tests, deterministic fixtures, bounded live workloads, raw PTY ANSI captures, PNG previews and per-stage/end-to-end timing evidence. See the attached `verification-report.md` and `benchmark-results.md`, or their [tracked verification](https://github.com/Julesc013/motd/blob/workshop-v3.0.0-rc.1/standalone/verification-report.md) and [benchmark](https://github.com/Julesc013/motd/blob/workshop-v3.0.0-rc.1/standalone/benchmark-results.md) versions, for the final runtime hash, exact check results and unverified environments.
+
+CPU and I/O are lifetime averages; cross-user I/O visibility depends on permissions. The 400 ms budget is cooperative, not a hard runtime deadline. Existing update data is only a local cache. Debian 13 replaced the old `last` provider; this release has no `wtmpdb` history provider, so missing history is omitted.[^history] Installer file replacements are individually staged, but a runtime/profile update is not an atomic multi-file transaction; partial failure is reported and backups retained.
+
+The workshop PNG is visibly labelled simulated fixture data. The live PNG shows the preparation environment with bounded workloads. Neither is a new capture from the actual workshop host. The supplied evidence informed regression tests; production-host behaviour remains to be confirmed locally.
+
+`SHA256SUMS-release.txt` verifies downloaded release assets. The complete component package's internal `SHA256SUMS` verifies extracted contents. GitHub's automatic source archives contain the broader repository with this component under `standalone/`; tracked Git history and this release tag provide implementation provenance. EXT-IT attribution and the complete Apache-2.0 licence remain included.
+
+[^history]: [Debian 13 release notes: the login-history commands were replaced](https://www.debian.org/releases/trixie/release-notes/issues.en.html#the-last-lastb-and-lastlog-commands-have-been-replaced). The service-prefixed session format is documented in [Debian bug #1080330](https://bugs.debian.org/1080330). Sources consulted 2026-12-02.

@@ -1,11 +1,12 @@
 # motd
 
-## Standalone workshop prerelease on `new`
+## Standalone Workshop MOTD V3 prerelease on `new`
 
 The `new` branch adds **[Interactive Workshop MOTD](standalone/README.md)**, a
 single installed Bash file derived from pinned EXT-IT source. It includes inline
 configuration, SSH-only login display, current sessions, top-three process
-rankings, actual terminal previews and qualification evidence.
+rankings, whole-disk capacity inventory, Debian 13 session handling, startup
+diagnostics, actual terminal previews and qualification evidence.
 
 From a checkout of this branch:
 
@@ -14,7 +15,7 @@ sudo bash ./standalone/workshop-motd.sh --install
 ```
 
 Download the standalone script or complete reviewed ZIP from the
-[workshop-v2.0.0-rc.1 prerelease](https://github.com/Julesc013/motd/releases/tag/workshop-v2.0.0-rc.1).
+[workshop-v3.0.0-rc.1 prerelease](https://github.com/Julesc013/motd/releases/tag/workshop-v3.0.0-rc.1).
 See the [release notes](standalone/RELEASE.md), [verification report](standalone/verification-report.md)
 and [80×50 preview](standalone/examples/workshop-80x50.png).
 

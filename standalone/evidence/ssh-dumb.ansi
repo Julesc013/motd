@@ -1,29 +1,18 @@
   +--------------------------------------------------------------------------+
   |                          Interactive | Workshop                          |
   +--------------------------------------------------------------------------+
-  Logged as:   agent@1a424da176ed
+  Logged as:   agent@4ea618426a2b
   System:      Debian GNU/Linux 13 (trixie) | x86_64 | container-other
   Kernel:      6.18.64
-  CPU:         AMD EPYC 9V45 96-Core Processor (9 logical)
-  Uptime:      0d 01h 35m
+  CPU:         Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz (9 logical)
+  Uptime:      0d 01h 07m
   Network:     unavailable or no relevant address
-  Load:        0.08, 0.26, 0.18
+  Load:        0.16, 0.08, 0.03
 
   --- Resources --------------------------------------------------------------
-  RAM          1.1 GiB / 9.7 GiB         ###.............................  11%
+  RAM          818.8 MiB / 9.7 GiB       ##..............................   8%
   Swap:        none configured
-  Disk /       0 B / 4.8 GiB             ................................   0%
-  Disk /usr    9.1 MiB / 62.9 GiB        ................................   0%
-  Disk /workspace
-               2.1 GiB / 19.5 GiB        ###.............................  11%
-  Disk /home/agent/.codex/skills
-               47.1 MiB / 19.5 GiB       ................................   0%
-  Disk /workspace/library-files
-               24.0 KiB / 19.5 GiB       ................................   0%
-
-  --- Services ---------------------------------------------------------------
-  service state unavailable
-  Updates:     unknown (no readable local cache)
+  Root /       0 B / 4.8 GiB             ................................   0%
 
   --- CPU % (lifetime avg) ------------  --- RAM (RSS MiB) -------------------
       PID USER        CPU% COMMAND           PID USER         MiB COMMAND     
@@ -41,8 +30,5 @@
   --- Current sessions (1; who; logind unavailable + current SSH) ------------
   USER         TTY          LOGIN              SOURCE
   agent        pts/0        current SSH        127.0.0.1                      
-
-  --- Recent logins (agent) --------------------------------------------------
-  No readable recent history.
 WM_TEST_PROMPT> exit
 logout

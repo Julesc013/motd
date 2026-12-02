@@ -1,39 +1,39 @@
 {
-  "runtime_sha256": "9f0ff94ca6942a8ced9860c537c7544f2b792197a17ef5c756cfc8a4542527c9",
+  "runtime_sha256": "2b0e0c5722c0ce720ef56e8218d82a5ca158b45f06008d62b96595b95ffc2860",
   "platform": "Linux 6.18.64 x86_64",
   "ssh_version": "OpenSSH_10.0p2 Debian-7+deb13u4, OpenSSL 3.5.9 29 Sep 2026",
-  "elapsed_seconds": 5.852,
+  "elapsed_seconds": 8.246,
   "isolation": "bwrap private writable system directories; read-only host root; user/PID/UTS namespaces; ephemeral loopback sshd; all test directories/private keys removed",
   "systemctl": "Mocked only for legacy service retirement in installer qualification; real SSH protocol was exercised",
   "ssh_latency_benchmark": {
     "method": "10 paired alternating fresh authenticated interactive SSH connections per variant; starts at client launch, ends at session exit after first prompt; no PAM; isolated small PID namespace",
     "with_motd_ms": [
-      124.43219200031308,
-      128.57001300017146,
-      141.7257149996658,
-      134.69446999988577,
-      135.49078100004408,
-      130.08991599963338,
-      127.2353939993991,
-      129.30752299962478,
-      124.13932799972827,
-      160.8256480003547
+      251.72378999968714,
+      196.85228700018342,
+      204.37320699966222,
+      194.93538799997623,
+      217.84778199980792,
+      202.86618999989514,
+      207.1718810002494,
+      198.58560800003033,
+      256.50538300033077,
+      189.4608270004028
     ],
     "without_motd_ms": [
-      81.39695299996674,
-      80.66195700030221,
-      85.42161999957898,
-      83.24045799963642,
-      82.15943700088246,
-      78.66745599949354,
-      79.30392100024619,
-      83.80454999951326,
-      82.10344899998745,
-      80.77932000014698
+      125.46563000023525,
+      170.36428099982004,
+      104.5163409999077,
+      100.66299199979767,
+      199.94457700022394,
+      144.44757699993716,
+      146.60407700012001,
+      97.25079800000458,
+      100.89207200007877,
+      100.09826200030147
     ],
-    "median_with_motd_ms": 129.69871949962908,
-    "median_without_motd_ms": 81.7502009999771,
-    "median_paired_difference_ms": 49.67696649964637
+    "median_with_motd_ms": 203.61969849977868,
+    "median_without_motd_ms": 114.99098550007147,
+    "median_paired_difference_ms": 91.81748050013994
   },
   "limitations": [
     "Test sshd used UsePAM=no; no actual host PAM session integration was exercised.",
@@ -114,7 +114,7 @@
     {
       "name": "managed_verbose_migration",
       "passed": true,
-      "detail": "Previous managed MOTD retired; backup: /var/backups/workshop-motd/migration-9kxsHJNq\nInstalled /etc/profile.d/workshop-motd.sh (root:root, 0644). Open a new interactive SSH login.\n"
+      "detail": "Previous managed MOTD retired; backup: /var/backups/workshop-motd/migration-TvsoBnPK\nInstalled /etc/profile.d/workshop-motd.sh (root:root, 0644). Open a new interactive SSH login.\n"
     },
     {
       "name": "legacy_runtime_removed",

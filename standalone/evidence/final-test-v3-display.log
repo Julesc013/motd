@@ -1,0 +1,17 @@
+test_guest_whole_disks_and_mmc_main_device_remain_visible (__main__.DisplayV3Tests.test_guest_whole_disks_and_mmc_main_device_remain_visible) ... ok
+test_invalid_or_vanished_device_attributes_fail_quietly (__main__.DisplayV3Tests.test_invalid_or_vanished_device_attributes_fail_quietly) ... ok
+test_known_zero_updates_retained (__main__.DisplayV3Tests.test_known_zero_updates_retained) ... ok
+test_malformed_optional_service_state_cannot_emit_terminal_controls (__main__.DisplayV3Tests.test_malformed_optional_service_state_cannot_emit_terminal_controls) ... ok
+test_mountpoint_noise_removed_and_root_filesystem_kept (__main__.DisplayV3Tests.test_mountpoint_noise_removed_and_root_filesystem_kept) ... ok
+test_one_observed_process_does_not_add_placeholder_rows (__main__.DisplayV3Tests.test_one_observed_process_does_not_add_placeholder_rows) ... ok
+test_physical_inventory_keeps_width_and_all_whole_device_names (__main__.DisplayV3Tests.test_physical_inventory_keeps_width_and_all_whole_device_names) ... ok
+test_required_missing_and_known_load_errors_remain_explicit (__main__.DisplayV3Tests.test_required_missing_and_known_load_errors_remain_explicit) ... ok
+test_unknown_optional_observations_do_not_create_empty_sections (__main__.DisplayV3Tests.test_unknown_optional_observations_do_not_create_empty_sections) ... ok
+test_unknown_optional_services_are_hidden_but_required_unknown_is_kept (__main__.DisplayV3Tests.test_unknown_optional_services_are_hidden_but_required_unknown_is_kept) ... ok
+test_virtual_stacks_partitions_hidden_paths_and_empty_media_excluded (__main__.DisplayV3Tests.test_virtual_stacks_partitions_hidden_paths_and_empty_media_excluded) ... ok
+test_whole_devices_include_unmounted_disks_without_invented_usage (__main__.DisplayV3Tests.test_whole_devices_include_unmounted_disks_without_invented_usage) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.775s
+
+OK

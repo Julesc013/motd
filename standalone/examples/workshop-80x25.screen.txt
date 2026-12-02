@@ -15,7 +15,7 @@
                                                                                 
   ─── Current sessions (3; who + logind) ─────────────────────────────────────  
   USER         TTY          LOGIN              SOURCE                           
-  workshop     pts/0        2026-12-01 08:15   192.0.2.11                       
+  workshop     pts/0        Dec 1 08:15        192.0.2.11                       
   workshop     pts/1        2026-12-01 09:05   192.0.2.12                       
   technician   pts/2        2026-12-01 10:30   192.0.2.13                       
                                                                                 

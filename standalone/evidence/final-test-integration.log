@@ -1,0 +1,43 @@
+PASS malformed_source_refused_in_or_context
+PASS fresh_install
+PASS installed_bytes_match
+PASS installed_root_0644
+PASS repeat_install
+PASS uninstall
+PASS repeat_uninstall
+PASS notices_and_ssh_preserved
+PASS foreign_target_refused
+PASS symlink_target_refused
+PASS modified_native_refused_before_changes
+PASS unowned_legacy_extension_refused
+PASS modified_legacy_refused_before_changes
+PASS failed_timer_stop_prevents_publication
+PASS managed_verbose_migration
+PASS legacy_runtime_removed
+PASS migration_backup_complete
+PASS owned_timer_retirement_requested
+PASS post_migration_reinstall
+PASS post_migration_uninstall_preserves_backup
+PASS real_ssh_command_no_motd
+PASS real_ssh_forced_tty_command_no_motd
+PASS real_ssh_login_1_exactly_once
+PASS real_ssh_login_1_shell_state_preserved
+PASS real_ssh_login_1_current_session_fallback
+PASS real_ssh_login_2_exactly_once
+PASS real_ssh_login_2_shell_state_preserved
+PASS real_ssh_login_2_current_session_fallback
+PASS real_ssh_nested_shells_no_repeat
+PASS real_ssh_dumb_terminal_plain
+PASS real_ssh_no_color
+BLOCKED real_ssh_multiplexed_login_1_once: Execution environment denied OpenSSH's Unix control socket before the remote session could start
+BLOCKED real_ssh_multiplexed_login_2_once: Execution environment denied OpenSSH's Unix control socket before the remote session could start
+PASS real_ssh_benchmark_completed
+PASS real_sftp_byte_exact_roundtrip
+PASS real_legacy_scp_byte_exact_roundtrip
+PASS local_login_terminal_silent
+PASS non_bash_source_safe
+BLOCKED real_rsync_integration: rsync is not installed in this execution environment
+BLOCKED real_tmux_integration: tmux is not installed in this execution environment
+BLOCKED real_screen_integration: screen is not installed in this execution environment
+PASS runtime_source_unchanged_during_tests
+{"passed": true, "checks": 42, "elapsed": 8.246}

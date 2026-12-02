@@ -10,7 +10,7 @@
  6/6; CPU 100%=1 logical CPU            
                                         
  ─── Current sessions (3; who + logind) 
- workshop pts/0 2026-12-01 08:15        
+ workshop pts/0 Dec 1 08:15             
    192.0.2.11                           
  workshop pts/1 2026-12-01 09:05        
    192.0.2.12                           

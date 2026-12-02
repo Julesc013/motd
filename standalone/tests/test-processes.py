@@ -110,6 +110,16 @@ def stat_record(pid, name="test", start=None):
 
 
 class ProcessTests(unittest.TestCase):
+    def test_fixture_process_with_current_shell_pid_is_not_dropped(self):
+        prefix = r'''
+mv "$2/proc/2140" "$2/proc/$$"
+sed -i "s/^2140 /$$ /" "$2/ps" "$2/proc/$$/stat"
+'''
+        data = invoke(self.fixture, prefix=prefix)
+        self.assertEqual(data['meta']['processes'], 6)
+        self.assertEqual(data['IO'][0][5], 'fio')
+        self.assertTrue(any(row[3] == 'fio' for row in data['CPU']))
+
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory(prefix="motd-process-test-")
         self.fixture = Path(self.temp.name) / "fixture"

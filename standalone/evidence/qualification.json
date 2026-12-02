@@ -1,0 +1,50 @@
+{
+  "runtime_sha256": "2b0e0c5722c0ce720ef56e8218d82a5ca158b45f06008d62b96595b95ffc2860",
+  "qualified_utc": "2026-12-02T07:39:32.004322+00:00",
+  "passed_checks": 139,
+  "blocked_checks": 5,
+  "failed_checks": 0,
+  "groups": [
+    {
+      "name": "Runtime contracts",
+      "passed": 26,
+      "evidence": "runtime.json"
+    },
+    {
+      "name": "Process collector fixtures",
+      "passed": 19,
+      "evidence": "processes.json"
+    },
+    {
+      "name": "V3 collector/session regressions",
+      "passed": 20,
+      "evidence": "v3-collectors.json"
+    },
+    {
+      "name": "V3 display/storage/service regressions",
+      "passed": 12,
+      "evidence": "v3-display.json"
+    },
+    {
+      "name": "V3 isolated startup/installer regressions",
+      "passed": 17,
+      "evidence": "v3-startup.json"
+    },
+    {
+      "name": "Real same-user CPU/RAM/I/O workload checks",
+      "passed": 8,
+      "evidence": "processes-live.json"
+    },
+    {
+      "name": "Installation and real SSH integration",
+      "passed": 37,
+      "evidence": "integration.json"
+    }
+  ],
+  "source_frozen": true,
+  "actual_workshop_host_accessed": false,
+  "preview_reports": [
+    "examples/capture-report.json",
+    "examples/live/capture-report.json"
+  ]
+}
