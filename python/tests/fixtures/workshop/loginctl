@@ -1,0 +1,26 @@
+Id=3
+Name=workshop
+TTY=pts/0
+RemoteHost=192.0.2.11
+Timestamp=Tue 2026-12-01 08:15:00 AEDT
+Type=tty
+Class=user
+State=active
+
+Id=4
+Name=workshop
+TTY=pts/1
+RemoteHost=192.0.2.12
+Timestamp=Tue 2026-12-01 09:05:00 AEDT
+Type=tty
+Class=user
+State=active
+
+Id=5
+Name=technician
+TTY=pts/2
+RemoteHost=192.0.2.13
+Timestamp=Tue 2026-12-01 10:30:00 AEDT
+Type=tty
+Class=user
+State=active

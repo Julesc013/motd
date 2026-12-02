@@ -1,0 +1,25 @@
+{
+  "runtime_sha256": "a9a56c9461607c8c578c829e07555e766f2de611c6ab5b26144bf8a71e1bc1cd",
+  "method": "Private bwrap root; compare all regular-file hashes before and after real CLI install, reinstall and uninstall; namespace Python copy is pre-existing test infrastructure.",
+  "fresh_install_created_files": {
+    "/etc/profile.d/workshop-motd.sh": {
+      "mode": "0o644",
+      "sha256": "07b6604d522915247e70442e62e698fe05d844d2a3fcedd8834b24aad65fa487"
+    },
+    "/usr/local/bin/workshop-motd.py": {
+      "mode": "0o755",
+      "sha256": "72856f5c93a7624e093429a465098cf56656090779ad4de8fc5d63b8302e8b79"
+    }
+  },
+  "active_installed_file_count": 2,
+  "changed_preexisting_files": [],
+  "repeat_install_byte_identical": true,
+  "uninstall_active_files_remaining": 0,
+  "inactive_recovery_backup_files_after_uninstall": [
+    "var/backups/workshop-motd/change-k5_3p06z/README.txt",
+    "var/backups/workshop-motd/change-k5_3p06z/etc/profile.d/workshop-motd.sh",
+    "var/backups/workshop-motd/change-k5_3p06z/usr/local/bin/workshop-motd.py"
+  ],
+  "backup_scope": "Inactive originals and recovery README under /var/backups/workshop-motd; not sourced or executed during login.",
+  "passed": true
+}

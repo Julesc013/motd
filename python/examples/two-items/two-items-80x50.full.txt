@@ -1,0 +1,41 @@
+  ╭──────────────────────────────────────────────────────────────────────────╮
+  │                          Interactive | Workshop                          │
+  ╰──────────────────────────────────────────────────────────────────────────╯
+  Logged as:   workshop@workshop-demo
+  System:      Debian GNU/Linux 13 (trixie) | x86_64 | Bare metal
+  Kernel:      6.12.0-workshop-fixture
+  CPU:         Workshop CPU fixture (16 logical)
+  Uptime:      3d 14h 02m
+  Network:     eno1 192.0.2.40; eno1 2001:db8::40
+  Load:        12.80, 10.40, 9.20
+
+  ─── Resources ──────────────────────────────────────────────────────────────
+  RAM          20.0 GiB / 32.0 GiB       ███████████████████░░░░░░░░░░░░░  62%
+  Swap         128.0 MiB / 8.0 GiB       ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░   1%
+  Root /       64.0 GiB / 500.0 GiB      ███░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  12%
+  Disk:        /dev/nvme0n1 4.0 TiB
+  Disk:        /dev/sda 512.0 GiB
+
+  ─── Services ───────────────────────────────────────────────────────────────
+  SSH:up  FTP:up  TFTP:up  RDP:inactive  SMART:up  Samba:up  UFW:up
+  Updates:     14 available (3 security); local cache
+
+  ─── CPU % (lifetime avg) ────────────  ─── RAM (RSS MiB) ───────────────────
+      PID USER        CPU% COMMAND           PID USER         MiB COMMAND     
+     2140 workshop   245.0 fio              2140 workshop  1024.0 fio         
+     2510 workshop    12.0 dd               2510 workshop    16.0 dd          
+
+  ─── Top disk I/O (lifetime avg MiB/s) ──────────────────────────────────────
+      PID USER        READ/s   WRITE/s     R+W/s COMMAND
+     2140 workshop     180.0     120.0     300.0 fio                          
+     2510 workshop       0.0     150.0     150.0 dd                           
+  CPU/I/O: lifetime avg; I/O coverage 2/2; CPU 100%=1 logical CPU
+
+  ─── Current sessions (2; who + logind) ─────────────────────────────────────
+  USER         TTY          LOGIN              SOURCE
+  workshop     pts/0        Dec 1 08:15        192.0.2.11                     
+  workshop     pts/1        2026-12-01 09:05   192.0.2.12                     
+
+  ─── Recent logins (workshop) ───────────────────────────────────────────────
+  workshop pts/3 192.0.2.14 Mon Nov 30 16:20 - 17:10 (00:50)
+  SIMULATED fixture; not measurements from your machine.

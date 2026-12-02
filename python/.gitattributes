@@ -1,0 +1,6 @@
+# Real PTY observations contain significant CRLF, escape sequences and padding.
+*.ansi binary
+*.screen.txt -text
+*.full.txt -text
+*.png binary
+*.gz binary

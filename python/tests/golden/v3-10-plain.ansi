@@ -1,0 +1,204 @@
+ ╭──────╮
+ │Int...│
+ ╰──────╯
+ Logged
+ as:  
+ workshop
+ @worksho
+ p-demo
+ System:
+     
+ Debian
+ GNU/Linu
+ x 13
+ (trixie)
+  |
+ x86_64
+ | Bare
+ metal
+ Kernel:
+     
+ 6.12.0-w
+ orkshop-
+ fixture
+ CPU:   
+     
+ Workshop
+  CPU
+ fixture
+ (16
+ logical)
+ Uptime:
+      3d
+ 14h 02m
+ Network:
+     
+ eno1
+ 192.0.2.
+ 40;
+ eno1
+ 2001:db8
+ ::40
+ Load:  
+     
+ 12.80,
+ 10.40,
+ 9.20
+
+ ─── Reso
+ RAM:
+ 20.0
+ GiB /
+ 32.0
+ GiB
+ (62%)
+ Swap:
+ 128.0
+ MiB /
+ 8.0 GiB
+ (1%)
+ Root /:
+ 64.0
+ GiB /
+ 500.0
+ GiB
+ (12%)
+ Disk:  
+     
+ /dev/nvm
+ e0n1
+ 4.0 TiB
+ Disk:  
+     
+ /dev/sda
+  512.0
+ GiB
+
+ ─── Serv
+ SSH:up
+ FTP:up
+ TFTP:up
+ RDP:i...
+ SMART:up
+ Samba:up
+ UFW:up
+ Updates:
+      14
+ availabl
+ e (3
+ security
+ );
+ local
+ cache
+
+ ─── Top 
+ 2520
+ workshop
+  790.0%
+ stress-n
+ g
+ 2140
+ workshop
+  245.0%
+ fio
+ 2261
+ workshop
+  95.0%
+ memteste
+ r
+
+ ─── Top 
+ 2261
+ workshop
+  8192.0
+ MiB
+ memteste
+ r
+ 2457
+ technici
+ an
+ 6144.0
+ MiB
+ qemu-sys
+ tem-x86
+ 2140
+ workshop
+  1024.0
+ MiB fio
+
+ ─── Top 
+ 2140
+ workshop
+  fio
+   R
+ 180.0 W
+ 120.0
+ R+W
+ 300.0
+ MiB/s
+ 2510
+ workshop
+  dd
+   R 0.0
+ W 150.0
+ R+W
+ 150.0
+ MiB/s
+ 2308
+ workshop
+  badbloc
+ ks
+   R
+ 95.0 W
+ 0.0 R+W
+ 95.0
+ MiB/s
+ CPU/I/O:
+  lifetim
+ e avg;
+ I/O
+ coverage
+  6/6;
+ CPU
+ 100%=1
+ logical
+ CPU
+
+ ─── Curr
+ workshop
+  pts/0
+ Dec 1
+ 08:15
+   192.0.
+ 2.11
+ workshop
+  pts/1
+ 2026-12-
+ 01 09:05
+   192.0.
+ 2.12
+ technici
+ an
+ pts/2
+ 2026-12-
+ 01 10:30
+   192.0.
+ 2.13
+
+ ─── Rece
+ workshop
+  pts/3
+ 192.0.2.
+ 14 Mon
+ Nov 30
+ 16:20 -
+ 17:10
+ (00:50)
+ SIMULATE
+ D fixtur
+ e; not
+ measurem
+ ents
+ from
+ your
+ machine.

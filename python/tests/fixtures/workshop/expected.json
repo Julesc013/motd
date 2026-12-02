@@ -1,0 +1,81 @@
+{
+  "fixture": "simulated workshop; 100 CLK_TCK",
+  "processes": [
+    {
+      "pid": 2140,
+      "uid": 1000,
+      "cpu_percent": 245.0,
+      "rss_MiB": 1024,
+      "age_seconds": 120,
+      "read_MiB_s": 180,
+      "write_MiB_s": 120,
+      "total_MiB_s": 300
+    },
+    {
+      "pid": 2261,
+      "uid": 1000,
+      "cpu_percent": 95.0,
+      "rss_MiB": 8192,
+      "age_seconds": 120,
+      "read_MiB_s": 0,
+      "write_MiB_s": 0,
+      "total_MiB_s": 0
+    },
+    {
+      "pid": 2308,
+      "uid": 1000,
+      "cpu_percent": 6.0,
+      "rss_MiB": 8,
+      "age_seconds": 120,
+      "read_MiB_s": 95,
+      "write_MiB_s": 0,
+      "total_MiB_s": 95
+    },
+    {
+      "pid": 2457,
+      "uid": 1001,
+      "cpu_percent": 18.0,
+      "rss_MiB": 6144,
+      "age_seconds": 120,
+      "read_MiB_s": 6,
+      "write_MiB_s": 4,
+      "total_MiB_s": 10
+    },
+    {
+      "pid": 2510,
+      "uid": 1000,
+      "cpu_percent": 12.0,
+      "rss_MiB": 16,
+      "age_seconds": 120,
+      "read_MiB_s": 0,
+      "write_MiB_s": 150,
+      "total_MiB_s": 150
+    },
+    {
+      "pid": 2520,
+      "uid": 1000,
+      "cpu_percent": 790.0,
+      "rss_MiB": 64,
+      "age_seconds": 120,
+      "read_MiB_s": 0,
+      "write_MiB_s": 0,
+      "total_MiB_s": 0
+    }
+  ],
+  "top_cpu": [
+    2520,
+    2140,
+    2261
+  ],
+  "top_ram": [
+    2261,
+    2457,
+    2140
+  ],
+  "top_io": [
+    2140,
+    2510,
+    2308
+  ],
+  "current_session_count": 3
+}

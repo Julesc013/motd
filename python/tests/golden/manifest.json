@@ -1,0 +1,216 @@
+{
+  "reference_commit": "66fd1b86cf2bc0bda28cdae70966322ef9058cd9",
+  "reference_runtime_sha256": "b87765dbc846ed8e38dcf957c247635a889d7e64c787660becb0662fe52cef76",
+  "cases": [
+    {
+      "file": "v3-10-colour.ansi",
+      "width": 10,
+      "plain": false,
+      "ascii": false,
+      "sha256": "3ee3bb2adb756bbc114f6ce8b5145cefa8f038e8bb18423c63692a358128d109"
+    },
+    {
+      "file": "v3-10-plain.ansi",
+      "width": 10,
+      "plain": true,
+      "ascii": false,
+      "sha256": "7001f55e6832909ae4d22432b8d55867f92232ea9bdf1f3bb9a503cafff3a3f1"
+    },
+    {
+      "file": "v3-10-ascii.ansi",
+      "width": 10,
+      "plain": false,
+      "ascii": true,
+      "sha256": "385d48fdfa3b82647c7b6e60fa4e6b428e069ab51324404b2112de3f52906aea"
+    },
+    {
+      "file": "v3-20-colour.ansi",
+      "width": 20,
+      "plain": false,
+      "ascii": false,
+      "sha256": "1d07d1f830647aada72d9e39e9bf8aba0c7d7960b9f5c136a9117ed2c22a93d1"
+    },
+    {
+      "file": "v3-20-plain.ansi",
+      "width": 20,
+      "plain": true,
+      "ascii": false,
+      "sha256": "ea148cc5dfd0f867756a467cb2f82b2d849125390aa2306f60e8796d0fb323db"
+    },
+    {
+      "file": "v3-20-ascii.ansi",
+      "width": 20,
+      "plain": false,
+      "ascii": true,
+      "sha256": "64c1f633d12f6513169474f82c00a8791c060dc2092e239d0f715ca6c16e0072"
+    },
+    {
+      "file": "v3-40-colour.ansi",
+      "width": 40,
+      "plain": false,
+      "ascii": false,
+      "sha256": "36e7c934dbbc4d6e92920e3c5dbee3670880c5547a30fa71204fe633cee89e8c"
+    },
+    {
+      "file": "v3-40-plain.ansi",
+      "width": 40,
+      "plain": true,
+      "ascii": false,
+      "sha256": "93d9f5d6d82b5e88756a130fa051159e1f509a4b518618624e4351b49e8d1486"
+    },
+    {
+      "file": "v3-40-ascii.ansi",
+      "width": 40,
+      "plain": false,
+      "ascii": true,
+      "sha256": "180c617148e1eb2e9baf6727ff153474175665145f0b8d75249c2b73529735e5"
+    },
+    {
+      "file": "v3-60-colour.ansi",
+      "width": 60,
+      "plain": false,
+      "ascii": false,
+      "sha256": "6b7b9b12c36a1124610fae85dc03b0fcbd421267c2118097b2e3ad1b1a2d796c"
+    },
+    {
+      "file": "v3-60-plain.ansi",
+      "width": 60,
+      "plain": true,
+      "ascii": false,
+      "sha256": "0d012d51696a8770dd49c0d82ed662fd7aefaf883443ea37e24e8479d98ff655"
+    },
+    {
+      "file": "v3-60-ascii.ansi",
+      "width": 60,
+      "plain": false,
+      "ascii": true,
+      "sha256": "73998e06ae45a33c2043dc669b303bf3c0d41c90a84eab0e14ef4269f8eb3ec5"
+    },
+    {
+      "file": "v3-79-colour.ansi",
+      "width": 79,
+      "plain": false,
+      "ascii": false,
+      "sha256": "ca9cb683cbcce485c6369c9f3540bafcc1bb00fff7b4f7fa55336835a256b8f1"
+    },
+    {
+      "file": "v3-79-plain.ansi",
+      "width": 79,
+      "plain": true,
+      "ascii": false,
+      "sha256": "4228350826e1ed65b8359b2447680129589b62ed4b5ddb0521e6080febd53e84"
+    },
+    {
+      "file": "v3-79-ascii.ansi",
+      "width": 79,
+      "plain": false,
+      "ascii": true,
+      "sha256": "7a7a34bc30d2ae2152d84833b49027adbb0ab1512dcce07129dc86d1b7cd869d"
+    },
+    {
+      "file": "v3-80-colour.ansi",
+      "width": 80,
+      "plain": false,
+      "ascii": false,
+      "sha256": "4a44e4fd92eefe93bf3c164e65fbc1bd6d251bda3cb0b222d04c71b00bd1eca9"
+    },
+    {
+      "file": "v3-80-plain.ansi",
+      "width": 80,
+      "plain": true,
+      "ascii": false,
+      "sha256": "9f7c2767a770118aae72485e7bd0c055a4b4f5f3d0fca41d36ce757a180b541c"
+    },
+    {
+      "file": "v3-80-ascii.ansi",
+      "width": 80,
+      "plain": false,
+      "ascii": true,
+      "sha256": "798cdf4e8235cbe580a6607eb32f7222bd45d230464e8edfb64209418460d988"
+    },
+    {
+      "file": "v3-81-colour.ansi",
+      "width": 81,
+      "plain": false,
+      "ascii": false,
+      "sha256": "fe05c743fb1f9053da3fe5964556ee93387854b22ec82ec799f87c12b7c4580b"
+    },
+    {
+      "file": "v3-81-plain.ansi",
+      "width": 81,
+      "plain": true,
+      "ascii": false,
+      "sha256": "3ac52af8186a5cb2fa26d380c90e59be14c85f6c06c1ee1d0f3bcbdf82175e3e"
+    },
+    {
+      "file": "v3-81-ascii.ansi",
+      "width": 81,
+      "plain": false,
+      "ascii": true,
+      "sha256": "0f7c28d6e058b046269d5a5ecacb863acfbdbb2848cd61b02593b42150385546"
+    },
+    {
+      "file": "v3-120-colour.ansi",
+      "width": 120,
+      "plain": false,
+      "ascii": false,
+      "sha256": "8e8978c5678f63abf9925e0a6952d1a8a2434b400a6b620a24a9b3881d16ba10"
+    },
+    {
+      "file": "v3-120-plain.ansi",
+      "width": 120,
+      "plain": true,
+      "ascii": false,
+      "sha256": "143dac4e3e20bc1f5c2abb16832e623122b119f97125caf677329a4735541405"
+    },
+    {
+      "file": "v3-120-ascii.ansi",
+      "width": 120,
+      "plain": false,
+      "ascii": true,
+      "sha256": "0058c026ee52b7e5dc447b0edc62774a15fec58d7b77d1dcfcc1f16058c33175"
+    },
+    {
+      "file": "v3-160-colour.ansi",
+      "width": 160,
+      "plain": false,
+      "ascii": false,
+      "sha256": "ec4d89d72790c013d3f6bca96649fa158b8ecc53cb5098d1d854cfcb90cc274c"
+    },
+    {
+      "file": "v3-160-plain.ansi",
+      "width": 160,
+      "plain": true,
+      "ascii": false,
+      "sha256": "918079ff4873f5fec2ee75c149cf1cf82bc3bd27fcf66a2eadecea4ab65ac419"
+    },
+    {
+      "file": "v3-160-ascii.ansi",
+      "width": 160,
+      "plain": false,
+      "ascii": true,
+      "sha256": "05dfa1cc6c1a2fd6829e600f2a5dc1b04a2a9e58ab313e3d928a4d69e0c50c8c"
+    },
+    {
+      "file": "v3-500-colour.ansi",
+      "width": 500,
+      "plain": false,
+      "ascii": false,
+      "sha256": "ec4d89d72790c013d3f6bca96649fa158b8ecc53cb5098d1d854cfcb90cc274c"
+    },
+    {
+      "file": "v3-500-plain.ansi",
+      "width": 500,
+      "plain": true,
+      "ascii": false,
+      "sha256": "918079ff4873f5fec2ee75c149cf1cf82bc3bd27fcf66a2eadecea4ab65ac419"
+    },
+    {
+      "file": "v3-500-ascii.ansi",
+      "width": 500,
+      "plain": false,
+      "ascii": true,
+      "sha256": "05dfa1cc6c1a2fd6829e600f2a5dc1b04a2a9e58ab313e3d928a4d69e0c50c8c"
+    }
+  ]
+}

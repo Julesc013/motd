@@ -1,0 +1,848 @@
+{
+  "schema": 1,
+  "runtime_sha256": "a9a56c9461607c8c578c829e07555e766f2de611c6ab5b26144bf8a71e1bc1cd",
+  "sources": {
+    "stress-final.json": "42f491453e42e52711babbd495f2496964bff509a23ef8ba366f9490df8613f0",
+    "stress-versions-final.json": "dcf6d896f392eab5a518bc4eecec2b9de4202dc9a3ee1f0f00b82dd19312e2bb",
+    "stress-contention-final.json": "a60a3f0c822c23803273c06cc7ec0ca4a93c8099bc11a2bc35de880b6745aa56"
+  },
+  "scope": "Final frozen runtime; live Linux test environment, not the Interactive workshop machine. Pipe measurements include process creation, interpreter startup, collection, formatting, output capture and exit. Color PTY measurements include terminal drain. No profile flag in primary timings.",
+  "counts": {
+    "python_pipe": 1700,
+    "python_color_pty": 100,
+    "bash_pipe": 120,
+    "python_nonzero_exits": 0,
+    "python_collection_cutoffs": 0,
+    "python_max_ms": 267.410092
+  },
+  "quantiles": "Nearest rank P95/P99; P99 is the sample maximum for n=50 and P95/P99 are the sample maximum for n=10. These are sample summaries, not confidence bounds.",
+  "results": [
+    {
+      "source": "stress-final.json",
+      "requested": 0,
+      "visible": 3,
+      "loaded": false,
+      "affinity_cpus": 9,
+      "candidate": "Python 3.13.5 K=1",
+      "n": 100,
+      "p50_ms": 45.8829515,
+      "p95_ms": 65.965656,
+      "p99_ms": 73.722599,
+      "min_ms": 36.749835,
+      "max_ms": 125.115026,
+      "exits": [
+        0
+      ],
+      "partial_runs": 0,
+      "complete_io_runs": 100
+    },
+    {
+      "source": "stress-final.json",
+      "requested": 0,
+      "visible": 3,
+      "loaded": false,
+      "affinity_cpus": 9,
+      "candidate": "Python 3.13.5 K=3",
+      "n": 100,
+      "p50_ms": 44.641507000000004,
+      "p95_ms": 67.681273,
+      "p99_ms": 97.258429,
+      "min_ms": 37.750908,
+      "max_ms": 112.99514,
+      "exits": [
+        0
+      ],
+      "partial_runs": 0,
+      "complete_io_runs": 100
+    },
+    {
+      "source": "stress-final.json",
+      "requested": 0,
+      "visible": 3,
+      "loaded": false,
+      "affinity_cpus": 9,
+      "candidate": "RC2 Bash original budgets",
+      "n": 10,
+      "p50_ms": 39.167354,
+      "p95_ms": 85.929752,
+      "p99_ms": 85.929752,
+      "min_ms": 33.414416,
+      "max_ms": 85.929752,
+      "exits": [
+        0
+      ],
+      "partial_runs": 0,
+      "complete_io_runs": 10
+    },
+    {
+      "source": "stress-final.json",
+      "requested": 0,
+      "visible": 3,
+      "loaded": false,
+      "affinity_cpus": 9,
+      "candidate": "RC2 Bash 2s budgets",
+      "n": 10,
+      "p50_ms": 39.352655999999996,
+      "p95_ms": 50.515936,
+      "p99_ms": 50.515936,
+      "min_ms": 35.127538,
+      "max_ms": 50.515936,
+      "exits": [
+        0
+      ],
+      "partial_runs": 0,
+      "complete_io_runs": 10
+    },
+    {
+      "source": "stress-final.json",
+      "requested": 100,
+      "visible": 103,
+      "loaded": false,
+      "affinity_cpus": 9,
+      "candidate": "Python 3.13.5 K=1",
+      "n": 100,
+      "p50_ms": 43.099609,
+      "p95_ms": 57.4628,
+      "p99_ms": 64.987504,
+      "min_ms": 37.434334,
+      "max_ms": 75.325763,
+      "exits": [
+        0
+      ],
+      "partial_runs": 0,
+      "complete_io_runs": 100
+    },
+    {
+      "source": "stress-final.json",
+      "requested": 100,
+      "visible": 103,
+      "loaded": false,
+      "affinity_cpus": 9,
+      "candidate": "Python 3.13.5 K=3",
+      "n": 100,
+      "p50_ms": 41.811497,
+      "p95_ms": 57.02353,
+      "p99_ms": 64.456613,
+      "min_ms": 37.482353,
+      "max_ms": 68.560707,
+      "exits": [
+        0
+      ],
+      "partial_runs": 0,
+      "complete_io_runs": 100
+    },
+    {
+      "source": "stress-final.json",
+      "requested": 100,
+      "visible": 103,
+      "loaded": false,
+      "affinity_cpus": 9,
+      "candidate": "RC2 Bash original budgets",
+      "n": 10,
+      "p50_ms": 91.77966599999999,
+      "p95_ms": 101.780416,
+      "p99_ms": 101.780416,
+      "min_ms": 84.029826,
+      "max_ms": 101.780416,
+      "exits": [
+        0
+      ],
+      "partial_runs": 0,
+      "complete_io_runs": 10
+    },
+    {
+      "source": "stress-final.json",
+      "requested": 100,
+      "visible": 103,
+      "loaded": false,
+      "affinity_cpus": 9,
+      "candidate": "RC2 Bash 2s budgets",
+      "n": 10,
+      "p50_ms": 89.63318849999999,
+      "p95_ms": 115.368342,
+      "p99_ms": 115.368342,
+      "min_ms": 82.560694,
+      "max_ms": 115.368342,
+      "exits": [
+        0
+      ],
+      "partial_runs": 0,
+      "complete_io_runs": 10
+    },
+    {
+      "source": "stress-final.json",
+      "requested": 1000,
+      "visible": 1003,
+      "loaded": false,
+      "affinity_cpus": 9,
+      "candidate": "Python 3.13.5 K=1",
+      "n": 100,
+      "p50_ms": 52.707749,
+      "p95_ms": 71.241055,
+      "p99_ms": 109.521274,
+      "min_ms": 47.272022,
+      "max_ms": 140.939076,
+      "exits": [
+        0
+      ],
+      "partial_runs": 0,
+      "complete_io_runs": 100
+    },
+    {
+      "source": "stress-final.json",
+      "requested": 1000,
+      "visible": 1003,
+      "loaded": false,
+      "affinity_cpus": 9,
+      "candidate": "Python 3.13.5 K=3",
+      "n": 100,
+      "p50_ms": 53.207198,
+      "p95_ms": 70.933887,
+      "p99_ms": 76.957333,
+      "min_ms": 48.091013,
+      "max_ms": 79.995057,
+      "exits": [
+        0
+      ],
+      "partial_runs": 0,
+      "complete_io_runs": 100
+    },
+    {
+      "source": "stress-final.json",
+      "requested": 1000,
+      "visible": 1003,
+      "loaded": false,
+      "affinity_cpus": 9,
+      "candidate": "RC2 Bash original budgets",
+      "n": 10,
+      "p50_ms": 257.0722125,
+      "p95_ms": 271.600931,
+      "p99_ms": 271.600931,
+      "min_ms": 248.135595,
+      "max_ms": 271.600931,
+      "exits": [
+        0
+      ],
+      "partial_runs": 10,
+      "complete_io_runs": 0
+    },
+    {
+      "source": "stress-final.json",
+      "requested": 1000,
+      "visible": 1003,
+      "loaded": false,
+      "affinity_cpus": 9,
+      "candidate": "RC2 Bash 2s budgets",
+      "n": 10,
+      "p50_ms": 504.96831,
+      "p95_ms": 534.54481,
+      "p99_ms": 534.54481,
+      "min_ms": 491.365417,
+      "max_ms": 534.54481,
+      "exits": [
+        0
+      ],
+      "partial_runs": 0,
+      "complete_io_runs": 10
+    },
+    {
+      "source": "stress-final.json",
+      "requested": 4000,
+      "visible": 4003,
+      "loaded": false,
+      "affinity_cpus": 9,
+      "candidate": "Python 3.13.5 K=1",
+      "n": 100,
+      "p50_ms": 80.26406800000001,
+      "p95_ms": 99.791028,
+      "p99_ms": 125.433814,
+      "min_ms": 74.79502,
+      "max_ms": 131.825807,
+      "exits": [
+        0
+      ],
+      "partial_runs": 0,
+      "complete_io_runs": 100
+    },
+    {
+      "source": "stress-final.json",
+      "requested": 4000,
+      "visible": 4003,
+      "loaded": false,
+      "affinity_cpus": 9,
+      "candidate": "Python 3.13.5 K=3",
+      "n": 100,
+      "p50_ms": 79.8810375,
+      "p95_ms": 109.634117,
+      "p99_ms": 126.284573,
+      "min_ms": 74.160284,
+      "max_ms": 140.795459,
+      "exits": [
+        0
+      ],
+      "partial_runs": 0,
+      "complete_io_runs": 100
+    },
+    {
+      "source": "stress-final.json",
+      "requested": 4000,
+      "visible": 4003,
+      "loaded": false,
+      "affinity_cpus": 9,
+      "candidate": "RC2 Bash original budgets",
+      "n": 10,
+      "p50_ms": 393.5726265,
+      "p95_ms": 410.255456,
+      "p99_ms": 410.255456,
+      "min_ms": 387.042829,
+      "max_ms": 410.255456,
+      "exits": [
+        0
+      ],
+      "partial_runs": 10,
+      "complete_io_runs": 0
+    },
+    {
+      "source": "stress-final.json",
+      "requested": 4000,
+      "visible": 4003,
+      "loaded": false,
+      "affinity_cpus": 9,
+      "candidate": "RC2 Bash 2s budgets",
+      "n": 10,
+      "p50_ms": 1964.5895930000001,
+      "p95_ms": 2020.248264,
+      "p99_ms": 2020.248264,
+      "min_ms": 1838.046431,
+      "max_ms": 2020.248264,
+      "exits": [
+        0
+      ],
+      "partial_runs": 1,
+      "complete_io_runs": 9
+    },
+    {
+      "source": "stress-final.json",
+      "requested": 1000,
+      "visible": 1003,
+      "loaded": true,
+      "affinity_cpus": 9,
+      "candidate": "Python 3.13.5 K=1",
+      "n": 100,
+      "p50_ms": 52.348698999999996,
+      "p95_ms": 64.534622,
+      "p99_ms": 90.495917,
+      "min_ms": 47.403702,
+      "max_ms": 120.782963,
+      "exits": [
+        0
+      ],
+      "partial_runs": 0,
+      "complete_io_runs": 100
+    },
+    {
+      "source": "stress-final.json",
+      "requested": 1000,
+      "visible": 1003,
+      "loaded": true,
+      "affinity_cpus": 9,
+      "candidate": "Python 3.13.5 K=3",
+      "n": 100,
+      "p50_ms": 52.4769185,
+      "p95_ms": 75.000448,
+      "p99_ms": 92.592814,
+      "min_ms": 46.942108,
+      "max_ms": 109.598743,
+      "exits": [
+        0
+      ],
+      "partial_runs": 0,
+      "complete_io_runs": 100
+    },
+    {
+      "source": "stress-final.json",
+      "requested": 1000,
+      "visible": 1003,
+      "loaded": true,
+      "affinity_cpus": 9,
+      "candidate": "RC2 Bash original budgets",
+      "n": 10,
+      "p50_ms": 261.376387,
+      "p95_ms": 289.448375,
+      "p99_ms": 289.448375,
+      "min_ms": 251.554168,
+      "max_ms": 289.448375,
+      "exits": [
+        0
+      ],
+      "partial_runs": 10,
+      "complete_io_runs": 0
+    },
+    {
+      "source": "stress-final.json",
+      "requested": 1000,
+      "visible": 1003,
+      "loaded": true,
+      "affinity_cpus": 9,
+      "candidate": "RC2 Bash 2s budgets",
+      "n": 10,
+      "p50_ms": 537.3034104999999,
+      "p95_ms": 604.983596,
+      "p99_ms": 604.983596,
+      "min_ms": 507.825401,
+      "max_ms": 604.983596,
+      "exits": [
+        0
+      ],
+      "partial_runs": 0,
+      "complete_io_runs": 10
+    },
+    {
+      "source": "stress-final.json",
+      "requested": 4000,
+      "visible": 4003,
+      "loaded": true,
+      "affinity_cpus": 9,
+      "candidate": "Python 3.13.5 K=1",
+      "n": 100,
+      "p50_ms": 85.969038,
+      "p95_ms": 120.071236,
+      "p99_ms": 141.695318,
+      "min_ms": 75.494925,
+      "max_ms": 208.573725,
+      "exits": [
+        0
+      ],
+      "partial_runs": 0,
+      "complete_io_runs": 100
+    },
+    {
+      "source": "stress-final.json",
+      "requested": 4000,
+      "visible": 4003,
+      "loaded": true,
+      "affinity_cpus": 9,
+      "candidate": "Python 3.13.5 K=3",
+      "n": 100,
+      "p50_ms": 85.453766,
+      "p95_ms": 109.753464,
+      "p99_ms": 114.916765,
+      "min_ms": 74.49886,
+      "max_ms": 123.586298,
+      "exits": [
+        0
+      ],
+      "partial_runs": 0,
+      "complete_io_runs": 100
+    },
+    {
+      "source": "stress-final.json",
+      "requested": 4000,
+      "visible": 4003,
+      "loaded": true,
+      "affinity_cpus": 9,
+      "candidate": "RC2 Bash original budgets",
+      "n": 10,
+      "p50_ms": 400.565926,
+      "p95_ms": 421.435465,
+      "p99_ms": 421.435465,
+      "min_ms": 389.8751,
+      "max_ms": 421.435465,
+      "exits": [
+        0
+      ],
+      "partial_runs": 10,
+      "complete_io_runs": 0
+    },
+    {
+      "source": "stress-final.json",
+      "requested": 4000,
+      "visible": 4003,
+      "loaded": true,
+      "affinity_cpus": 9,
+      "candidate": "RC2 Bash 2s budgets",
+      "n": 10,
+      "p50_ms": 1978.0384445,
+      "p95_ms": 2022.72456,
+      "p99_ms": 2022.72456,
+      "min_ms": 1876.924068,
+      "max_ms": 2022.72456,
+      "exits": [
+        0
+      ],
+      "partial_runs": 3,
+      "complete_io_runs": 7
+    },
+    {
+      "source": "stress-versions-final.json",
+      "requested": 1000,
+      "visible": 1003,
+      "loaded": false,
+      "affinity_cpus": 9,
+      "candidate": "Python 3.8.20 K=1",
+      "n": 50,
+      "p50_ms": 51.425521,
+      "p95_ms": 67.892821,
+      "p99_ms": 91.146915,
+      "min_ms": 45.405795,
+      "max_ms": 91.146915,
+      "exits": [
+        0
+      ],
+      "partial_runs": 0,
+      "complete_io_runs": 50
+    },
+    {
+      "source": "stress-versions-final.json",
+      "requested": 1000,
+      "visible": 1003,
+      "loaded": false,
+      "affinity_cpus": 9,
+      "candidate": "Python 3.8.20 K=3",
+      "n": 50,
+      "p50_ms": 51.417782,
+      "p95_ms": 77.866048,
+      "p99_ms": 85.863101,
+      "min_ms": 46.630633,
+      "max_ms": 85.863101,
+      "exits": [
+        0
+      ],
+      "partial_runs": 0,
+      "complete_io_runs": 50
+    },
+    {
+      "source": "stress-versions-final.json",
+      "requested": 1000,
+      "visible": 1003,
+      "loaded": false,
+      "affinity_cpus": 9,
+      "candidate": "Python 3.12.16 K=1",
+      "n": 50,
+      "p50_ms": 53.146086,
+      "p95_ms": 68.734123,
+      "p99_ms": 79.658618,
+      "min_ms": 47.368162,
+      "max_ms": 79.658618,
+      "exits": [
+        0
+      ],
+      "partial_runs": 0,
+      "complete_io_runs": 50
+    },
+    {
+      "source": "stress-versions-final.json",
+      "requested": 1000,
+      "visible": 1003,
+      "loaded": false,
+      "affinity_cpus": 9,
+      "candidate": "Python 3.12.16 K=3",
+      "n": 50,
+      "p50_ms": 53.0513545,
+      "p95_ms": 71.400538,
+      "p99_ms": 80.455097,
+      "min_ms": 48.417296,
+      "max_ms": 80.455097,
+      "exits": [
+        0
+      ],
+      "partial_runs": 0,
+      "complete_io_runs": 50
+    },
+    {
+      "source": "stress-versions-final.json",
+      "requested": 4000,
+      "visible": 4003,
+      "loaded": false,
+      "affinity_cpus": 9,
+      "candidate": "Python 3.8.20 K=1",
+      "n": 50,
+      "p50_ms": 87.32917599999999,
+      "p95_ms": 109.329972,
+      "p99_ms": 125.518089,
+      "min_ms": 80.082083,
+      "max_ms": 125.518089,
+      "exits": [
+        0
+      ],
+      "partial_runs": 0,
+      "complete_io_runs": 50
+    },
+    {
+      "source": "stress-versions-final.json",
+      "requested": 4000,
+      "visible": 4003,
+      "loaded": false,
+      "affinity_cpus": 9,
+      "candidate": "Python 3.8.20 K=3",
+      "n": 50,
+      "p50_ms": 87.582112,
+      "p95_ms": 115.952868,
+      "p99_ms": 130.418166,
+      "min_ms": 79.68107,
+      "max_ms": 130.418166,
+      "exits": [
+        0
+      ],
+      "partial_runs": 0,
+      "complete_io_runs": 50
+    },
+    {
+      "source": "stress-versions-final.json",
+      "requested": 4000,
+      "visible": 4003,
+      "loaded": false,
+      "affinity_cpus": 9,
+      "candidate": "Python 3.12.16 K=1",
+      "n": 50,
+      "p50_ms": 83.6894315,
+      "p95_ms": 98.155478,
+      "p99_ms": 122.867158,
+      "min_ms": 76.042479,
+      "max_ms": 122.867158,
+      "exits": [
+        0
+      ],
+      "partial_runs": 0,
+      "complete_io_runs": 50
+    },
+    {
+      "source": "stress-versions-final.json",
+      "requested": 4000,
+      "visible": 4003,
+      "loaded": false,
+      "affinity_cpus": 9,
+      "candidate": "Python 3.12.16 K=3",
+      "n": 50,
+      "p50_ms": 84.79425,
+      "p95_ms": 118.812303,
+      "p99_ms": 149.242869,
+      "min_ms": 76.167224,
+      "max_ms": 149.242869,
+      "exits": [
+        0
+      ],
+      "partial_runs": 0,
+      "complete_io_runs": 50
+    },
+    {
+      "source": "stress-contention-final.json",
+      "requested": 1000,
+      "visible": 1003,
+      "loaded": true,
+      "affinity_cpus": 1,
+      "candidate": "Python 3.13.5 K=1",
+      "n": 50,
+      "p50_ms": 160.4426,
+      "p95_ms": 221.208658,
+      "p99_ms": 239.989662,
+      "min_ms": 133.69379,
+      "max_ms": 239.989662,
+      "exits": [
+        0
+      ],
+      "partial_runs": 0,
+      "complete_io_runs": 50
+    },
+    {
+      "source": "stress-contention-final.json",
+      "requested": 1000,
+      "visible": 1003,
+      "loaded": true,
+      "affinity_cpus": 1,
+      "candidate": "Python 3.13.5 K=3",
+      "n": 50,
+      "p50_ms": 165.09470649999997,
+      "p95_ms": 244.940846,
+      "p99_ms": 267.410092,
+      "min_ms": 137.398224,
+      "max_ms": 267.410092,
+      "exits": [
+        0
+      ],
+      "partial_runs": 0,
+      "complete_io_runs": 50
+    }
+  ],
+  "pty": [
+    {
+      "visible": 1003,
+      "loaded": true,
+      "n": 100,
+      "p50_ms": 53.711806499904924,
+      "p95_ms": 69.9194559992975,
+      "p99_ms": 74.03849000002083,
+      "min_ms": 49.223517999962496,
+      "max_ms": 77.97038999979122,
+      "exits": [
+        0
+      ],
+      "partial_runs": 0,
+      "complete_io_runs": 100
+    }
+  ],
+  "phase_samples": [
+    {
+      "visible": 3,
+      "loaded": false,
+      "stages_us": {
+        "processes": 387,
+        "capabilities": 5,
+        "system": 10171,
+        "network": 1147,
+        "filesystems": 35,
+        "sessions": 4782,
+        "services": 2824,
+        "history_updates": 26,
+        "render": 89,
+        "total": 20681
+      }
+    },
+    {
+      "visible": 103,
+      "loaded": false,
+      "stages_us": {
+        "processes": 1759,
+        "capabilities": 5,
+        "system": 11178,
+        "network": 1313,
+        "filesystems": 20,
+        "sessions": 5870,
+        "services": 5644,
+        "history_updates": 34,
+        "render": 94,
+        "total": 26898
+      }
+    },
+    {
+      "visible": 1003,
+      "loaded": false,
+      "stages_us": {
+        "processes": 9423,
+        "capabilities": 4,
+        "system": 8759,
+        "network": 1105,
+        "filesystems": 15,
+        "sessions": 4577,
+        "services": 2757,
+        "history_updates": 33,
+        "render": 86,
+        "total": 27659
+      }
+    },
+    {
+      "visible": 4003,
+      "loaded": false,
+      "stages_us": {
+        "processes": 37093,
+        "capabilities": 8,
+        "system": 15021,
+        "network": 1506,
+        "filesystems": 22,
+        "sessions": 5334,
+        "services": 6500,
+        "history_updates": 32,
+        "render": 101,
+        "total": 66963
+      }
+    },
+    {
+      "visible": 1003,
+      "loaded": true,
+      "stages_us": {
+        "processes": 11967,
+        "capabilities": 5,
+        "system": 9952,
+        "network": 1423,
+        "filesystems": 18,
+        "sessions": 5524,
+        "services": 3073,
+        "history_updates": 30,
+        "render": 88,
+        "total": 33312
+      }
+    },
+    {
+      "visible": 4003,
+      "loaded": true,
+      "stages_us": {
+        "processes": 37439,
+        "capabilities": 9,
+        "system": 13134,
+        "network": 1418,
+        "filesystems": 20,
+        "sessions": 5055,
+        "services": 6598,
+        "history_updates": 43,
+        "render": 111,
+        "total": 65074
+      }
+    }
+  ],
+  "empirical_model": {
+    "form": "T_ms = intercept_ms + slope_ms_per_process * P",
+    "intercept_ms": 43.08776532517131,
+    "slope_ms_per_process": 0.009231255516297884,
+    "r_squared": 0.9910847487462209,
+    "points": [
+      [
+        3,
+        44.641507000000004
+      ],
+      [
+        103,
+        41.811497
+      ],
+      [
+        1003,
+        53.207198
+      ],
+      [
+        4003,
+        79.8810375
+      ]
+    ],
+    "scope": "Least-squares fit to four idle-population median elapsed times on this environment only; observed P=3..4003. Not a cross-machine prediction or deadline guarantee."
+  },
+  "complete_baseline_median_ratios": [
+    {
+      "visible": 3,
+      "loaded": false,
+      "bash_p50_ms": 39.352655999999996,
+      "python_p50_ms": 44.641507000000004,
+      "median_speed_ratio": 0.8815261545717977
+    },
+    {
+      "visible": 103,
+      "loaded": false,
+      "bash_p50_ms": 89.63318849999999,
+      "python_p50_ms": 41.811497,
+      "median_speed_ratio": 2.1437450206578346
+    },
+    {
+      "visible": 1003,
+      "loaded": false,
+      "bash_p50_ms": 504.96831,
+      "python_p50_ms": 53.207198,
+      "median_speed_ratio": 9.490601440805058
+    },
+    {
+      "visible": 1003,
+      "loaded": true,
+      "bash_p50_ms": 537.3034104999999,
+      "python_p50_ms": 52.4769185,
+      "median_speed_ratio": 10.238852163165792
+    }
+  ],
+  "cleanup": {
+    "stress-final.json": 2,
+    "stress-versions-final.json": 2,
+    "stress-contention-final.json": 2
+  },
+  "limitations": [
+    "Kernel storage read_bytes/write_bytes remained zero for the live I/O worker despite increasing rchar/wchar. Physical-block I/O ranking/throughput is not qualified by this environment; deterministic fixtures test nonzero storage accounting.",
+    "Services/session providers run in a container without a full systemd login environment. This benchmark does not measure network SSH handshake latency or the workshop host.",
+    "Most synthetic processes sleep; loaded cases add two busy CPU workers,64MiB touched memory, and bounded scratch-file reads/writes. The contention case pins all workers and the MOTD to one CPU.",
+    "CPU and I/O retain lifetime-average semantics; RSS remains the kernel approximate resident count. A process scan is sequential, not atomic."
+  ]
+}

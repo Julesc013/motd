@@ -1,0 +1,151 @@
+name: Verify and release Python Workshop MOTD
+
+on:
+  push:
+    branches: [new]
+    paths: ['python/**', '.github/workflows/release-workshop-python.yml']
+  pull_request:
+    paths: ['python/**', '.github/workflows/release-workshop-python.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: workshop-python-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  request:
+    runs-on: ubuntu-latest
+    outputs:
+      requested: ${{ steps.request.outputs.requested }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - id: request
+        shell: bash
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]] || ! git diff --quiet HEAD^ HEAD -- python/release.json; then
+            echo 'requested=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'requested=false' >> "$GITHUB_OUTPUT"
+          fi
+
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.8', '3.11', '3.12', '3.13', '3.14']
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Test the actual interpreter and all deterministic regressions
+        run: |
+          python -VV
+          python -I -S -B -m unittest discover -s python/tests -v
+
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.13'
+      - name: Reproduce the exact V3-compatible terminal output and pixels
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -I -S python/tools/capture.py --fixture python/tests/fixtures/workshop --out "$RUNNER_TEMP/preview" --size 80x50
+          cmp python/examples/workshop-80x50.ansi "$RUNNER_TEMP/preview/workshop-80x50.ansi"
+          cmp python/examples/workshop-80x50.screen.txt "$RUNNER_TEMP/preview/workshop-80x50.screen.txt"
+          python - <<'PY'
+          import os, struct, zlib
+          from pathlib import Path
+          def pixels(path):
+              raw = Path(path).read_bytes()
+              assert raw[:8] == b'\x89PNG\r\n\x1a\n'
+              at, header, image = 8, None, b''
+              while at < len(raw):
+                  n = struct.unpack('>I', raw[at:at+4])[0]
+                  kind, body = raw[at+4:at+8], raw[at+8:at+8+n]
+                  assert zlib.crc32(kind + body) & 0xffffffff == struct.unpack('>I', raw[at+8+n:at+12+n])[0]
+                  if kind == b'IHDR': header = body
+                  if kind == b'IDAT': image += body
+                  at += n + 12
+              return header, zlib.decompress(image)
+          assert pixels('python/examples/workshop-80x50.png') == pixels(Path(os.environ['RUNNER_TEMP']) / 'preview/workshop-80x50.png')
+          print('ANSI bytes, terminal cells and PNG pixels match the released V3 reference.')
+          PY
+
+  publish:
+    needs: [request, verify, preview]
+    if: github.repository == 'Julesc013/motd' && github.ref == 'refs/heads/new' && needs.request.outputs.requested == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Validate qualification evidence and build committed assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 python/tools/package.py --ref "$GITHUB_SHA" --out "$RUNNER_TEMP/workshop-assets"
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          r = json.loads(Path('python/release.json').read_text())
+          with open(os.environ['GITHUB_ENV'], 'a') as env:
+              env.write('TAG=' + r['tag'] + '\n')
+              env.write('VERSION=' + r['version'] + '\n')
+          base = 'https://github.com/%s/blob/%s/python/' % (os.environ['GITHUB_REPOSITORY'], os.environ['GITHUB_SHA'])
+          notes = Path('python/RELEASE.md').read_text()
+          for filename in ('README.md', 'VERIFICATION.md', 'BENCHMARKS.md', 'POSTMORTEM.md', 'V5-PREMORTEM.md'):
+              notes = notes.replace('](' + filename + ')', '](' + base + filename + ')')
+          preview = 'https://raw.githubusercontent.com/%s/%s/python/examples/workshop-80x50.png' % (os.environ['GITHUB_REPOSITORY'], os.environ['GITHUB_SHA'])
+          notes += '\n## Exact 80×50 presentation\n\nActual Python output using the explicitly simulated workshop fixture.\n\n![Workshop fixture](' + preview + ')\n'
+          (Path(os.environ['RUNNER_TEMP']) / 'release-notes.md').write_text(notes)
+          PY
+      - name: Upload, verify and publish the prerelease
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          if gh release view "$TAG" --json tagName >/dev/null 2>&1; then
+            printf 'Refusing to overwrite existing release %s\n' "$TAG" >&2
+            exit 1
+          fi
+          tag_sha=$(gh api "repos/$GH_REPO/git/ref/tags/$TAG" --jq '.object.sha' 2>/dev/null) || tag_sha=''
+          if [[ -n $tag_sha ]]; then
+            [[ "$tag_sha" == "$GITHUB_SHA" ]] || { printf 'Existing tag points elsewhere.\n' >&2; exit 1; }
+          else
+            gh api --method POST "repos/$GH_REPO/git/refs" -f "ref=refs/tags/$TAG" -f "sha=$GITHUB_SHA" >/dev/null
+          fi
+          assets="$RUNNER_TEMP/workshop-assets"
+          gh release create "$TAG" "$assets"/* --target "$GITHUB_SHA" --verify-tag \
+            --title "Interactive Workshop MOTD $VERSION — Python" \
+            --notes-file "$RUNNER_TEMP/release-notes.md" --draft --prerelease --latest=false
+          verify="$RUNNER_TEMP/workshop-downloaded"
+          mkdir -p "$verify"
+          gh release download "$TAG" --dir "$verify"
+          (cd "$verify" && sha256sum --check SHA256SUMS-release.txt)
+          cmp "$assets/SHA256SUMS-release.txt" "$verify/SHA256SUMS-release.txt"
+          [[ $(gh api "repos/$GH_REPO/git/ref/tags/$TAG" --jq '.object.sha') == "$GITHUB_SHA" ]]
+          gh release edit "$TAG" --draft=false --prerelease --latest=false
+          gh release view "$TAG" --json url,isDraft,isPrerelease,targetCommitish,assets

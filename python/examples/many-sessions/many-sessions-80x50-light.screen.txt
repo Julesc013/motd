@@ -1,0 +1,50 @@
+  user105      pts/105      Dec 2 17:43        192.0.2.15                       
+  user106      pts/106      Dec 2 17:43        192.0.2.15                       
+  user107      pts/107      Dec 2 17:43        192.0.2.15                       
+  user108      pts/108      Dec 2 17:43        192.0.2.15                       
+  user109      pts/109      Dec 2 17:43        192.0.2.15                       
+  user110      pts/110      Dec 2 17:43        192.0.2.15                       
+  user111      pts/111      Dec 2 17:43        192.0.2.15                       
+  user112      pts/112      Dec 2 17:43        192.0.2.15                       
+  user113      pts/113      Dec 2 17:43        192.0.2.15                       
+  user114      pts/114      Dec 2 17:43        192.0.2.15                       
+  user115      pts/115      Dec 2 17:43        192.0.2.15                       
+  user116      pts/116      Dec 2 17:43        192.0.2.15                       
+  user117      pts/117      Dec 2 17:43        192.0.2.15                       
+  user118      pts/118      Dec 2 17:43        192.0.2.15                       
+  user119      pts/119      Dec 2 17:43        192.0.2.15                       
+  user120      pts/120      Dec 2 17:43        192.0.2.15                       
+  user121      pts/121      Dec 2 17:43        192.0.2.15                       
+  user122      pts/122      Dec 2 17:43        192.0.2.15                       
+  user123      pts/123      Dec 2 17:43        192.0.2.15                       
+  user124      pts/124      Dec 2 17:43        192.0.2.15                       
+  user125      pts/125      Dec 2 17:43        192.0.2.15                       
+  user126      pts/126      Dec 2 17:43        192.0.2.15                       
+  user127      pts/127      Dec 2 17:43        192.0.2.15                       
+  user128      pts/128      Dec 2 17:43        192.0.2.15                       
+  user129      pts/129      Dec 2 17:43        192.0.2.15                       
+  user130      pts/130      Dec 2 17:43        192.0.2.15                       
+  user131      pts/131      Dec 2 17:43        192.0.2.15                       
+  user132      pts/132      Dec 2 17:43        192.0.2.15                       
+  user133      pts/133      Dec 2 17:43        192.0.2.15                       
+  user134      pts/134      Dec 2 17:43        192.0.2.15                       
+  user135      pts/135      Dec 2 17:43        192.0.2.15                       
+  user136      pts/136      Dec 2 17:43        192.0.2.15                       
+  user137      pts/137      Dec 2 17:43        192.0.2.15                       
+  user138      pts/138      Dec 2 17:43        192.0.2.15                       
+  user139      pts/139      Dec 2 17:43        192.0.2.15                       
+  user140      pts/140      Dec 2 17:43        192.0.2.15                       
+  user141      pts/141      Dec 2 17:43        192.0.2.15                       
+  user142      pts/142      Dec 2 17:43        192.0.2.15                       
+  user143      pts/143      Dec 2 17:43        192.0.2.15                       
+  user144      pts/144      Dec 2 17:43        192.0.2.15                       
+  user145      pts/145      Dec 2 17:43        192.0.2.15                       
+  user146      pts/146      Dec 2 17:43        192.0.2.15                       
+  user147      pts/147      Dec 2 17:43        192.0.2.15                       
+  user148      pts/148      Dec 2 17:43        192.0.2.15                       
+  user149      pts/149      Dec 2 17:43        192.0.2.15                       
+                                                                                
+  ─── Recent logins (workshop) ───────────────────────────────────────────────  
+  workshop pts/3 192.0.2.14 Mon Nov 30 16:20 - 17:10 (00:50)                    
+  SIMULATED fixture; not measurements from your machine.                        
+                                                                                

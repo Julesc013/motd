@@ -1,0 +1,180 @@
+{
+  "runtime_sha256": "a9a56c9461607c8c578c829e07555e766f2de611c6ab5b26144bf8a71e1bc1cd",
+  "python": "3.13.5 (main, Aug 10 2026, 12:06:59) [GCC 14.2.0]",
+  "platform": "Linux 6.18.64 x86_64",
+  "ssh_version": "OpenSSH_10.0p2 Debian-7+deb13u4, OpenSSL 3.5.9 29 Sep 2026",
+  "elapsed_seconds": 5.889,
+  "isolation": "bwrap private tmpfs root and writable system directories; read-only host content binds; user/PID/UTS namespaces; ephemeral loopback sshd; private keys and test roots removed",
+  "installed_environment": {
+    "interpreter": "/usr/local/bin/workshop-test-python",
+    "python_version": "3.13.5 (main, Aug 10 2026, 12:06:59) [GCC 14.2.0]",
+    "interpreter_origin": "private copy of /usr/bin/python3 for namespace ownership checks"
+  },
+  "ssh_latency_benchmark": {
+    "method": "10 paired alternating fresh authenticated interactive SSH connections per variant; starts at client launch, ends at session exit after first prompt; no PAM; isolated small PID namespace",
+    "with_motd_ms": [
+      172.09178400025849,
+      139.8091299997759,
+      133.84843899984844,
+      154.65364100055012,
+      164.18289199918945,
+      133.39486099994247,
+      128.38946300053067,
+      127.32635800057324,
+      140.96413100014615,
+      143.55231799981993
+    ],
+    "without_motd_ms": [
+      100.56592000000819,
+      101.06883099979314,
+      83.50665899979504,
+      83.06599200022902,
+      85.44945399989956,
+      89.00958999947761,
+      90.66774100028852,
+      90.41218099991966,
+      85.3184509996936,
+      87.24060299937264
+    ],
+    "median_with_motd_ms": 140.38663049996103,
+    "median_without_motd_ms": 88.12509649942513,
+    "median_paired_difference_ms": 52.99373000025298
+  },
+  "limitations": [
+    "UsePAM=no; this does not exercise the workshop's PAM stack.",
+    "The rootless namespace maps only the invoking host UID.",
+    "Small isolated process population; use stress_benchmark.py for process-load qualification.",
+    "Bash/OpenSSH on this Debian environment does not establish other OS or shell support."
+  ],
+  "checks": [
+    {
+      "name": "real_private_root_install",
+      "passed": true,
+      "detail": "Installed /usr/local/bin/workshop-motd.py and /etc/profile.d/workshop-motd.sh. Open a new interactive SSH login.\nInterpreter: /usr/local/bin/workshop-test-python -I -S; edit COMPANY DEFAULTS in the installed Python file.\n"
+    },
+    {
+      "name": "real_ssh_command_no_motd",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "real_ssh_forced_tty_command_no_motd",
+      "passed": true,
+      "detail": "__TTY_COMMAND_OK__"
+    },
+    {
+      "name": "real_ssh_login_1_exactly_once",
+      "passed": true,
+      "detail": {
+        "exit": 0,
+        "headers": 1
+      }
+    },
+    {
+      "name": "real_ssh_login_1_shell_state_preserved",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "real_ssh_login_1_current_session_fallback",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "real_ssh_login_2_exactly_once",
+      "passed": true,
+      "detail": {
+        "exit": 0,
+        "headers": 1
+      }
+    },
+    {
+      "name": "real_ssh_login_2_shell_state_preserved",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "real_ssh_login_2_current_session_fallback",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "real_ssh_nested_shells_no_repeat",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "real_ssh_dumb_terminal_plain",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "real_ssh_no_color",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "real_ssh_multiplexed_login_1_once",
+      "passed": null,
+      "status": "blocked",
+      "detail": "Execution environment denied OpenSSH's Unix control socket before the remote session could start"
+    },
+    {
+      "name": "real_ssh_multiplexed_login_2_once",
+      "passed": null,
+      "status": "blocked",
+      "detail": "Execution environment denied OpenSSH's Unix control socket before the remote session could start"
+    },
+    {
+      "name": "real_ssh_benchmark_completed",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "real_sftp_byte_exact_roundtrip",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "real_legacy_scp_byte_exact_roundtrip",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "local_login_terminal_silent",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "non_bash_source_safe",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "real_rsync_integration",
+      "passed": null,
+      "status": "blocked",
+      "detail": "rsync is not installed in this execution environment"
+    },
+    {
+      "name": "real_tmux_integration",
+      "passed": null,
+      "status": "blocked",
+      "detail": "tmux is not installed in this execution environment"
+    },
+    {
+      "name": "real_screen_integration",
+      "passed": null,
+      "status": "blocked",
+      "detail": "screen is not installed in this execution environment"
+    },
+    {
+      "name": "runtime_source_unchanged_during_tests",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "passed": true,
+  "passed_checks": 18,
+  "blocked_checks": 5
+}

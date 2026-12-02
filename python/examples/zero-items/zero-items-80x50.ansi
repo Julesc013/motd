@@ -1,0 +1,27 @@
+  [36m╭──────────────────────────────────────────────────────────────────────────╮[0m
+  [36m│                          [1mInteractive | Workshop                          │[0m
+  [36m╰──────────────────────────────────────────────────────────────────────────╯[0m
+  Logged as:   workshop@workshop-demo[0m
+  System:      Debian GNU/Linux 13 (trixie) | x86_64 | Bare metal[0m
+  Kernel:      6.12.0-workshop-fixture[0m
+  CPU:         Workshop CPU fixture (16 logical)[0m
+  Uptime:      3d 14h 02m[0m
+  Network:     eno1 192.0.2.40; eno1 2001:db8::40[0m
+  Load:        12.80, 10.40, 9.20[0m
+
+  [36m─── Resources ──────────────────────────────────────────────────────────────[0m
+  RAM          20.0 GiB / 32.0 GiB       [32m███████████████████[2m░░░░░░░░░░░░░[0m  62%[0m
+  Swap         128.0 MiB / 8.0 GiB       [32m[2m░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░[0m   1%[0m
+  Root /       64.0 GiB / 500.0 GiB      [32m███[2m░░░░░░░░░░░░░░░░░░░░░░░░░░░░░[0m  12%[0m
+  Disk:        /dev/nvme0n1 4.0 TiB[0m
+  Disk:        /dev/sda 512.0 GiB[0m
+
+  [36m─── Services ───────────────────────────────────────────────────────────────[0m
+  [32mSSH:up[0m  [32mFTP:up[0m  [32mTFTP:up[0m  [33mRDP:inactive[0m  [32mSMART:up[0m  [32mSamba:up[0m  [32mUFW:up[0m
+  Updates:     14 available (3 security); local cache[0m
+  [2mTop processes: run htop[0m
+  Sessions:    none reported (who + logind)[0m
+
+  [36m─── Recent logins (workshop) ───────────────────────────────────────────────[0m
+  [2mworkshop pts/3 192.0.2.14 Mon Nov 30 16:20 - 17:10 (00:50)[0m
+  [33mSIMULATED fixture; not measurements from your machine.[0m

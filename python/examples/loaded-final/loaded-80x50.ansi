@@ -1,0 +1,29 @@
+  [36m╭──────────────────────────────────────────────────────────────────────────╮[0m
+  [36m│                          [1mInteractive | Workshop                          │[0m
+  [36m╰──────────────────────────────────────────────────────────────────────────╯[0m
+  Logged as:   agent@3363b9243ab4[0m
+  System:      Debian GNU/Linux 13 (trixie) | x86_64 | container-other[0m
+  Kernel:      6.18.64[0m
+  CPU:         AMD EPYC 9V45 96-Core Processor (9 logical)[0m
+  Uptime:      0d 01h 30m[0m
+  Network:     unavailable or no relevant address[0m
+  Load:        1.68, 1.43, 1.66[0m
+
+  [36m─── Resources ──────────────────────────────────────────────────────────────[0m
+  RAM          1.4 GiB / 9.7 GiB         [32m████[2m░░░░░░░░░░░░░░░░░░░░░░░░░░░░[0m  14%[0m
+  Swap:        none configured[0m
+  Root /       0 B / 4.8 GiB             [32m[2m░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░[0m   0%[0m
+
+  [36m─── CPU % (lifetime avg) ────────────  ─── RAM (RSS MiB) ───────────────────[0m
+  [2m    PID USER        CPU% COMMAND           PID USER         MiB COMMAND     [0m
+    12481 agent       99.8 motd-cpu-b      12479 agent       64.1 motd-mem-...
+    12478 agent       99.7 motd-cpu-a          2 agent       15.1 python3     
+    15926 agent       41.0 python3         15926 agent       12.0 python3     
+
+  [36m─── Top disk I/O (lifetime avg MiB/s) ──────────────────────────────────────[0m
+  [2m    PID USER        READ/s   WRITE/s     R+W/s COMMAND[0m
+    15926 agent          0.0       0.0       0.0 python3                      [0m
+        2 agent          0.0       0.0       0.0 python3                      [0m
+        1 agent          0.0       0.0       0.0 codex                        [0m
+  [2mCPU/I/O: lifetime avg; I/O coverage 1004/1004; CPU 100%=1 logical CPU[0m
+  Sessions:    none reported (who; logind unavailable)[0m

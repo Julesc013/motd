@@ -1,5 +1,17 @@
 # motd
 
+## Python Workshop MOTD V4 prerelease on `new`
+
+**[Interactive Workshop MOTD V4](python/README.md)** keeps the released V3 presentation
+and provides a single-file Python runtime plus a small Bash SSH hook. It includes
+validated inline settings, direct procfs collection, a 2-second default allowance,
+complete stress evidence and an exact 80×50 preview. Python 3.8+ compatibility is
+actually tested; use the maintained Python from your distribution.
+
+[Install and configure](python/README.md) · [Performance](python/BENCHMARKS.md) ·
+[Verification](python/VERIFICATION.md) · [V4 postmortem](python/POSTMORTEM.md) ·
+[Conditional C V5 premortem](python/V5-PREMORTEM.md)
+
 ## Standalone Workshop MOTD V3 prerelease on `new`
 
 The `new` branch adds **[Interactive Workshop MOTD](standalone/README.md)**, a

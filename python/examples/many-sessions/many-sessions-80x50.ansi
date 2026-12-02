@@ -1,0 +1,191 @@
+  [36m╭──────────────────────────────────────────────────────────────────────────╮[0m
+  [36m│                          [1mInteractive | Workshop                          │[0m
+  [36m╰──────────────────────────────────────────────────────────────────────────╯[0m
+  Logged as:   workshop@workshop-demo[0m
+  System:      Debian GNU/Linux 13 (trixie) | x86_64 | Bare metal[0m
+  Kernel:      6.12.0-workshop-fixture[0m
+  CPU:         Workshop CPU fixture (16 logical)[0m
+  Uptime:      3d 14h 02m[0m
+  Network:     eno1 192.0.2.40; eno1 2001:db8::40[0m
+  Load:        12.80, 10.40, 9.20[0m
+
+  [36m─── Resources ──────────────────────────────────────────────────────────────[0m
+  RAM          20.0 GiB / 32.0 GiB       [32m███████████████████[2m░░░░░░░░░░░░░[0m  62%[0m
+  Swap         128.0 MiB / 8.0 GiB       [32m[2m░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░[0m   1%[0m
+  Root /       64.0 GiB / 500.0 GiB      [32m███[2m░░░░░░░░░░░░░░░░░░░░░░░░░░░░░[0m  12%[0m
+  Disk:        /dev/nvme0n1 4.0 TiB[0m
+  Disk:        /dev/sda 512.0 GiB[0m
+
+  [36m─── Services ───────────────────────────────────────────────────────────────[0m
+  [32mSSH:up[0m  [32mFTP:up[0m  [32mTFTP:up[0m  [33mRDP:inactive[0m  [32mSMART:up[0m  [32mSamba:up[0m  [32mUFW:up[0m
+  Updates:     14 available (3 security); local cache[0m
+
+  [36m─── CPU % (lifetime avg) ────────────  ─── RAM (RSS MiB) ───────────────────[0m
+  [2m    PID USER        CPU% COMMAND           PID USER         MiB COMMAND     [0m
+     2520 workshop   790.0 stress-ng        2261 workshop  8192.0 memtester   
+     2140 workshop   245.0 fio              2457 techn...  6144.0 qemu-syst...
+     2261 workshop    95.0 memtester        2140 workshop  1024.0 fio         
+
+  [36m─── Top disk I/O (lifetime avg MiB/s) ──────────────────────────────────────[0m
+  [2m    PID USER        READ/s   WRITE/s     R+W/s COMMAND[0m
+     2140 workshop     180.0     120.0     300.0 fio                          [0m
+     2510 workshop       0.0     150.0     150.0 dd                           [0m
+     2308 workshop      95.0       0.0      95.0 badblocks                    [0m
+  [2mCPU/I/O: lifetime avg; I/O coverage 6/6; CPU 100%=1 logical CPU[0m
+
+  [36m─── Current sessions (150; who + logind) ───────────────────────────────────[0m
+  [2mUSER         TTY          LOGIN              SOURCE[0m
+  user0        pts/0        Dec 2 17:43        192.0.2.15                     [0m
+  user1        pts/1        Dec 2 17:43        192.0.2.15                     [0m
+  user2        pts/2        Dec 2 17:43        192.0.2.15                     [0m
+  user3        pts/3        Dec 2 17:43        192.0.2.15                     [0m
+  user4        pts/4        Dec 2 17:43        192.0.2.15                     [0m
+  user5        pts/5        Dec 2 17:43        192.0.2.15                     [0m
+  user6        pts/6        Dec 2 17:43        192.0.2.15                     [0m
+  user7        pts/7        Dec 2 17:43        192.0.2.15                     [0m
+  user8        pts/8        Dec 2 17:43        192.0.2.15                     [0m
+  user9        pts/9        Dec 2 17:43        192.0.2.15                     [0m
+  user10       pts/10       Dec 2 17:43        192.0.2.15                     [0m
+  user11       pts/11       Dec 2 17:43        192.0.2.15                     [0m
+  user12       pts/12       Dec 2 17:43        192.0.2.15                     [0m
+  user13       pts/13       Dec 2 17:43        192.0.2.15                     [0m
+  user14       pts/14       Dec 2 17:43        192.0.2.15                     [0m
+  user15       pts/15       Dec 2 17:43        192.0.2.15                     [0m
+  user16       pts/16       Dec 2 17:43        192.0.2.15                     [0m
+  user17       pts/17       Dec 2 17:43        192.0.2.15                     [0m
+  user18       pts/18       Dec 2 17:43        192.0.2.15                     [0m
+  user19       pts/19       Dec 2 17:43        192.0.2.15                     [0m
+  user20       pts/20       Dec 2 17:43        192.0.2.15                     [0m
+  user21       pts/21       Dec 2 17:43        192.0.2.15                     [0m
+  user22       pts/22       Dec 2 17:43        192.0.2.15                     [0m
+  user23       pts/23       Dec 2 17:43        192.0.2.15                     [0m
+  user24       pts/24       Dec 2 17:43        192.0.2.15                     [0m
+  user25       pts/25       Dec 2 17:43        192.0.2.15                     [0m
+  user26       pts/26       Dec 2 17:43        192.0.2.15                     [0m
+  user27       pts/27       Dec 2 17:43        192.0.2.15                     [0m
+  user28       pts/28       Dec 2 17:43        192.0.2.15                     [0m
+  user29       pts/29       Dec 2 17:43        192.0.2.15                     [0m
+  user30       pts/30       Dec 2 17:43        192.0.2.15                     [0m
+  user31       pts/31       Dec 2 17:43        192.0.2.15                     [0m
+  user32       pts/32       Dec 2 17:43        192.0.2.15                     [0m
+  user33       pts/33       Dec 2 17:43        192.0.2.15                     [0m
+  user34       pts/34       Dec 2 17:43        192.0.2.15                     [0m
+  user35       pts/35       Dec 2 17:43        192.0.2.15                     [0m
+  user36       pts/36       Dec 2 17:43        192.0.2.15                     [0m
+  user37       pts/37       Dec 2 17:43        192.0.2.15                     [0m
+  user38       pts/38       Dec 2 17:43        192.0.2.15                     [0m
+  user39       pts/39       Dec 2 17:43        192.0.2.15                     [0m
+  user40       pts/40       Dec 2 17:43        192.0.2.15                     [0m
+  user41       pts/41       Dec 2 17:43        192.0.2.15                     [0m
+  user42       pts/42       Dec 2 17:43        192.0.2.15                     [0m
+  user43       pts/43       Dec 2 17:43        192.0.2.15                     [0m
+  user44       pts/44       Dec 2 17:43        192.0.2.15                     [0m
+  user45       pts/45       Dec 2 17:43        192.0.2.15                     [0m
+  user46       pts/46       Dec 2 17:43        192.0.2.15                     [0m
+  user47       pts/47       Dec 2 17:43        192.0.2.15                     [0m
+  user48       pts/48       Dec 2 17:43        192.0.2.15                     [0m
+  user49       pts/49       Dec 2 17:43        192.0.2.15                     [0m
+  user50       pts/50       Dec 2 17:43        192.0.2.15                     [0m
+  user51       pts/51       Dec 2 17:43        192.0.2.15                     [0m
+  user52       pts/52       Dec 2 17:43        192.0.2.15                     [0m
+  user53       pts/53       Dec 2 17:43        192.0.2.15                     [0m
+  user54       pts/54       Dec 2 17:43        192.0.2.15                     [0m
+  user55       pts/55       Dec 2 17:43        192.0.2.15                     [0m
+  user56       pts/56       Dec 2 17:43        192.0.2.15                     [0m
+  user57       pts/57       Dec 2 17:43        192.0.2.15                     [0m
+  user58       pts/58       Dec 2 17:43        192.0.2.15                     [0m
+  user59       pts/59       Dec 2 17:43        192.0.2.15                     [0m
+  user60       pts/60       Dec 2 17:43        192.0.2.15                     [0m
+  user61       pts/61       Dec 2 17:43        192.0.2.15                     [0m
+  user62       pts/62       Dec 2 17:43        192.0.2.15                     [0m
+  user63       pts/63       Dec 2 17:43        192.0.2.15                     [0m
+  user64       pts/64       Dec 2 17:43        192.0.2.15                     [0m
+  user65       pts/65       Dec 2 17:43        192.0.2.15                     [0m
+  user66       pts/66       Dec 2 17:43        192.0.2.15                     [0m
+  user67       pts/67       Dec 2 17:43        192.0.2.15                     [0m
+  user68       pts/68       Dec 2 17:43        192.0.2.15                     [0m
+  user69       pts/69       Dec 2 17:43        192.0.2.15                     [0m
+  user70       pts/70       Dec 2 17:43        192.0.2.15                     [0m
+  user71       pts/71       Dec 2 17:43        192.0.2.15                     [0m
+  user72       pts/72       Dec 2 17:43        192.0.2.15                     [0m
+  user73       pts/73       Dec 2 17:43        192.0.2.15                     [0m
+  user74       pts/74       Dec 2 17:43        192.0.2.15                     [0m
+  user75       pts/75       Dec 2 17:43        192.0.2.15                     [0m
+  user76       pts/76       Dec 2 17:43        192.0.2.15                     [0m
+  user77       pts/77       Dec 2 17:43        192.0.2.15                     [0m
+  user78       pts/78       Dec 2 17:43        192.0.2.15                     [0m
+  user79       pts/79       Dec 2 17:43        192.0.2.15                     [0m
+  user80       pts/80       Dec 2 17:43        192.0.2.15                     [0m
+  user81       pts/81       Dec 2 17:43        192.0.2.15                     [0m
+  user82       pts/82       Dec 2 17:43        192.0.2.15                     [0m
+  user83       pts/83       Dec 2 17:43        192.0.2.15                     [0m
+  user84       pts/84       Dec 2 17:43        192.0.2.15                     [0m
+  user85       pts/85       Dec 2 17:43        192.0.2.15                     [0m
+  user86       pts/86       Dec 2 17:43        192.0.2.15                     [0m
+  user87       pts/87       Dec 2 17:43        192.0.2.15                     [0m
+  user88       pts/88       Dec 2 17:43        192.0.2.15                     [0m
+  user89       pts/89       Dec 2 17:43        192.0.2.15                     [0m
+  user90       pts/90       Dec 2 17:43        192.0.2.15                     [0m
+  user91       pts/91       Dec 2 17:43        192.0.2.15                     [0m
+  user92       pts/92       Dec 2 17:43        192.0.2.15                     [0m
+  user93       pts/93       Dec 2 17:43        192.0.2.15                     [0m
+  user94       pts/94       Dec 2 17:43        192.0.2.15                     [0m
+  user95       pts/95       Dec 2 17:43        192.0.2.15                     [0m
+  user96       pts/96       Dec 2 17:43        192.0.2.15                     [0m
+  user97       pts/97       Dec 2 17:43        192.0.2.15                     [0m
+  user98       pts/98       Dec 2 17:43        192.0.2.15                     [0m
+  user99       pts/99       Dec 2 17:43        192.0.2.15                     [0m
+  user100      pts/100      Dec 2 17:43        192.0.2.15                     [0m
+  user101      pts/101      Dec 2 17:43        192.0.2.15                     [0m
+  user102      pts/102      Dec 2 17:43        192.0.2.15                     [0m
+  user103      pts/103      Dec 2 17:43        192.0.2.15                     [0m
+  user104      pts/104      Dec 2 17:43        192.0.2.15                     [0m
+  user105      pts/105      Dec 2 17:43        192.0.2.15                     [0m
+  user106      pts/106      Dec 2 17:43        192.0.2.15                     [0m
+  user107      pts/107      Dec 2 17:43        192.0.2.15                     [0m
+  user108      pts/108      Dec 2 17:43        192.0.2.15                     [0m
+  user109      pts/109      Dec 2 17:43        192.0.2.15                     [0m
+  user110      pts/110      Dec 2 17:43        192.0.2.15                     [0m
+  user111      pts/111      Dec 2 17:43        192.0.2.15                     [0m
+  user112      pts/112      Dec 2 17:43        192.0.2.15                     [0m
+  user113      pts/113      Dec 2 17:43        192.0.2.15                     [0m
+  user114      pts/114      Dec 2 17:43        192.0.2.15                     [0m
+  user115      pts/115      Dec 2 17:43        192.0.2.15                     [0m
+  user116      pts/116      Dec 2 17:43        192.0.2.15                     [0m
+  user117      pts/117      Dec 2 17:43        192.0.2.15                     [0m
+  user118      pts/118      Dec 2 17:43        192.0.2.15                     [0m
+  user119      pts/119      Dec 2 17:43        192.0.2.15                     [0m
+  user120      pts/120      Dec 2 17:43        192.0.2.15                     [0m
+  user121      pts/121      Dec 2 17:43        192.0.2.15                     [0m
+  user122      pts/122      Dec 2 17:43        192.0.2.15                     [0m
+  user123      pts/123      Dec 2 17:43        192.0.2.15                     [0m
+  user124      pts/124      Dec 2 17:43        192.0.2.15                     [0m
+  user125      pts/125      Dec 2 17:43        192.0.2.15                     [0m
+  user126      pts/126      Dec 2 17:43        192.0.2.15                     [0m
+  user127      pts/127      Dec 2 17:43        192.0.2.15                     [0m
+  user128      pts/128      Dec 2 17:43        192.0.2.15                     [0m
+  user129      pts/129      Dec 2 17:43        192.0.2.15                     [0m
+  user130      pts/130      Dec 2 17:43        192.0.2.15                     [0m
+  user131      pts/131      Dec 2 17:43        192.0.2.15                     [0m
+  user132      pts/132      Dec 2 17:43        192.0.2.15                     [0m
+  user133      pts/133      Dec 2 17:43        192.0.2.15                     [0m
+  user134      pts/134      Dec 2 17:43        192.0.2.15                     [0m
+  user135      pts/135      Dec 2 17:43        192.0.2.15                     [0m
+  user136      pts/136      Dec 2 17:43        192.0.2.15                     [0m
+  user137      pts/137      Dec 2 17:43        192.0.2.15                     [0m
+  user138      pts/138      Dec 2 17:43        192.0.2.15                     [0m
+  user139      pts/139      Dec 2 17:43        192.0.2.15                     [0m
+  user140      pts/140      Dec 2 17:43        192.0.2.15                     [0m
+  user141      pts/141      Dec 2 17:43        192.0.2.15                     [0m
+  user142      pts/142      Dec 2 17:43        192.0.2.15                     [0m
+  user143      pts/143      Dec 2 17:43        192.0.2.15                     [0m
+  user144      pts/144      Dec 2 17:43        192.0.2.15                     [0m
+  user145      pts/145      Dec 2 17:43        192.0.2.15                     [0m
+  user146      pts/146      Dec 2 17:43        192.0.2.15                     [0m
+  user147      pts/147      Dec 2 17:43        192.0.2.15                     [0m
+  user148      pts/148      Dec 2 17:43        192.0.2.15                     [0m
+  user149      pts/149      Dec 2 17:43        192.0.2.15                     [0m
+
+  [36m─── Recent logins (workshop) ───────────────────────────────────────────────[0m
+  [2mworkshop pts/3 192.0.2.14 Mon Nov 30 16:20 - 17:10 (00:50)[0m
+  [33mSIMULATED fixture; not measurements from your machine.[0m

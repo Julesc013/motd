@@ -1,0 +1,4717 @@
+{
+  "schema": 1,
+  "started_utc": "2026-12-02T13:16:07Z",
+  "runtime_sha256": "a9a56c9461607c8c578c829e07555e766f2de611c6ab5b26144bf8a71e1bc1cd",
+  "environment": {
+    "uname": [
+      "Linux",
+      "3363b9243ab4",
+      "6.18.64",
+      "#1 SMP Fri Nov 20 00:21:14 UTC 2026",
+      "x86_64"
+    ],
+    "uid": 1000,
+    "affinity_cpus": 9,
+    "cpu_model": "AMD EPYC 9V45 96-Core Processor",
+    "meminfo": "MemTotal:       10206448 kB\nMemFree:         8936568 kB\nMemAvailable:    8875380 kB\nBuffers:            3384 kB\nCached:           174292 kB\nSwapCached:            0 kB\nActive:           134828 kB\nInactive:         546276 kB\nActive(anon):      97120 kB\nInactive(anon):   534984 kB\nActive(file):      37708 kB\nInactive(file):    11292 kB\nUnevictable:       29944 kB\nMlocked:               0 kB\nSwapTotal:             0 kB\nSwapFree:              0 kB\nDirty:               552 kB\nWriteback:             0 kB\nAnonPages:        533776 kB\nMapped:            89604 kB\nShmem:             98780 kB\nKReclaimable:     117620 kB\nSlab:             188544 kB\nSReclaimable:     117620 kB\nSUnreclaim:        70924 kB\nKernelStack:        5984 kB\nPageTables:        19776 kB\nSecPageTables:         0 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:     5103224 kB\nCommitted_AS:    2005540 kB\nVmallocTotal:   34359738367 kB\nVmallocUsed:        7272 kB\nVmallocChunk:          0 kB\nPercpu:             4608 kB\nAnonHugePages:         0 kB\nShmemHugePages:        0 kB\nShmemPmdMapped:        0 kB\nFileHugePages:         0 kB\nFilePmdMapped:         0 kB\nBalloon:               0 kB\nHugePages_Total:       0\nHugePages_Free:        0\nHugePages_Rsvd:        0\nHugePages_Surp:        0\nHugepagesize:       2048 kB\nHugetlb:               0 kB\nDirectMap4k:      348160 kB\nDirectMap2M:     7110656 kB\nDirectMap1G:    19922944 kB",
+    "cgroup": "0::/",
+    "cgroup_pids_max": null,
+    "cgroup_cpu_max": null,
+    "loadavg": "1.44 1.53 1.68 1/367 5"
+  },
+  "candidates": {
+    "Python 3.8.20 K=1": {
+      "command": [
+        "/home/agent/.local/share/uv/python/cpython-3.8-linux-x86_64-gnu/bin/python3.8",
+        "-I",
+        "-S",
+        "/tmp/motd-stress-eixkku6q/workshop-motd.py",
+        "--show",
+        "--plain",
+        "--ascii",
+        "--width",
+        "80",
+        "--top",
+        "1"
+      ],
+      "repetitions": 50,
+      "kind": "python",
+      "executable": "/home/agent/.local/share/uv/python/cpython-3.8.20-linux-x86_64-gnu/bin/python3.8"
+    },
+    "Python 3.8.20 K=3": {
+      "command": [
+        "/home/agent/.local/share/uv/python/cpython-3.8-linux-x86_64-gnu/bin/python3.8",
+        "-I",
+        "-S",
+        "/tmp/motd-stress-eixkku6q/workshop-motd.py",
+        "--show",
+        "--plain",
+        "--ascii",
+        "--width",
+        "80",
+        "--top",
+        "3"
+      ],
+      "repetitions": 50,
+      "kind": "python",
+      "executable": "/home/agent/.local/share/uv/python/cpython-3.8.20-linux-x86_64-gnu/bin/python3.8"
+    },
+    "Python 3.12.16 K=1": {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-I",
+        "-S",
+        "/tmp/motd-stress-eixkku6q/workshop-motd.py",
+        "--show",
+        "--plain",
+        "--ascii",
+        "--width",
+        "80",
+        "--top",
+        "1"
+      ],
+      "repetitions": 50,
+      "kind": "python",
+      "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12"
+    },
+    "Python 3.12.16 K=3": {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-I",
+        "-S",
+        "/tmp/motd-stress-eixkku6q/workshop-motd.py",
+        "--show",
+        "--plain",
+        "--ascii",
+        "--width",
+        "80",
+        "--top",
+        "3"
+      ],
+      "repetitions": 50,
+      "kind": "python",
+      "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12"
+    }
+  },
+  "cases": [
+    {
+      "created": 1000,
+      "fork_errno": 0,
+      "leaders": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "requested": 1000,
+      "loaded": false,
+      "supervisor_pid": 13,
+      "visible_before": 1003,
+      "measurements": {
+        "Python 3.8.20 K=1": [
+          {
+            "ms": 52.146191,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 51.396274,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 59.738378,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 63.348389,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 50.568424,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 51.737845,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 62.046609,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 57.816074,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 47.193074,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 46.734609,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 48.553168,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 61.882402,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 50.337057,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 51.559298,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 54.353382,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 51.454768,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 52.679844,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 48.510595,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 51.0301,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 58.272688,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 50.784604,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 50.008072,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 48.281744,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 48.474932,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 53.926881,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 48.97716,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 52.968829,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 56.158322,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 91.146915,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 50.41969,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 53.968298,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 55.17661,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 47.953315,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 53.396196,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 50.581551,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 61.41695,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 48.931281,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 49.086804,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 47.643182,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 54.687525,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 67.892821,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 52.16156,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 69.569378,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 50.004476,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 47.618636,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 50.29932,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 46.470843,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 50.791427,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 45.405795,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 56.158872,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          }
+        ],
+        "Python 3.8.20 K=3": [
+          {
+            "ms": 48.859674,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 48.549106,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 50.784185,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 51.935111,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 70.738982,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 50.889804,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 50.726549,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 48.80108,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 52.6469,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 48.50619,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 52.170244,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 66.093583,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 57.763204,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 85.863101,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 53.293293,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 49.43387,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 48.375208,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 53.304509,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 51.650524,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 52.656378,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 46.630633,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 81.631775,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 46.837362,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 51.12415,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 50.816861,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 57.251237,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 51.18504,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 65.175175,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 56.056357,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 77.866048,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 49.29232,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 57.932328,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 59.9642,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 49.443254,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 50.212692,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 50.077544,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 51.774509,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 46.899273,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 50.565752,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 55.690024,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 54.645588,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 62.733592,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 47.771504,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 52.029444,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 48.095937,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 52.365474,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 53.27903,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 49.462372,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 50.244842,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 50.943168,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          }
+        ],
+        "Python 3.12.16 K=1": [
+          {
+            "ms": 50.456885,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 52.721522,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 57.724929,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 57.227928,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 59.834082,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 60.216151,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 50.206674,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 61.933902,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 50.891845,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 55.485761,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 51.712636,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 51.702262,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 50.007285,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 52.286604,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 52.155847,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 54.245942,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 47.960405,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 48.940225,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 54.762121,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 64.488176,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 49.332675,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 49.539879,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 52.325209,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 49.687018,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 53.047817,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 53.994162,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 53.675762,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 53.113941,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 54.899416,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 68.734123,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 58.32824,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 55.498378,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 52.258356,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 56.604547,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 50.280202,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 67.511582,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 50.633959,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 47.368162,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 79.658618,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 75.235358,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 57.576325,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 53.178231,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 51.59356,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 51.149057,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 51.642007,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 54.673494,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 59.235389,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 54.582508,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 62.103849,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 51.063848,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          }
+        ],
+        "Python 3.12.16 K=3": [
+          {
+            "ms": 50.495651,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 58.979728,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 53.987887,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 51.896381,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 67.441839,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 55.812829,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 54.996572,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 51.367643,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 51.041358,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 51.52016,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 60.08161,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 52.632989,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 52.675542,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 54.639409,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 51.012639,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 58.918054,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 55.695548,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 50.359937,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 55.270314,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 54.590831,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 49.534706,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 48.794353,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 50.207474,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 52.000977,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 48.417296,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 49.45033,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 53.120004,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 55.597287,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 64.578991,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 54.5398,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 72.723232,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 53.764334,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 57.748667,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 49.94971,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 49.145451,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 53.888078,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 54.212048,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 50.891764,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 55.183319,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 52.982705,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 80.455097,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 71.400538,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 56.078674,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 51.883561,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 50.998723,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 50.707013,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 52.644699,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 59.631828,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 51.818122,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 51.159721,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          }
+        ]
+      },
+      "samples": {
+        "Python 3.8.20 K=1": {
+          "stdout": "  +--------------------------------------------------------------------------+\n  |                          Interactive | Workshop                          |\n  +--------------------------------------------------------------------------+\n  Logged as:   agent@3363b9243ab4\n  System:      Debian GNU/Linux 13 (trixie) | x86_64 | container-other\n  Kernel:      6.18.64\n  CPU:         AMD EPYC 9V45 96-Core Processor (9 logical)\n  Uptime:      0d 01h 32m\n  Network:     unavailable or no relevant address\n  Load:        1.49, 1.54, 1.69\n\n  --- Resources --------------------------------------------------------------\n  RAM          1.3 GiB / 9.7 GiB         ####............................  14%\n  Swap:        none configured\n  Root /       0 B / 4.8 GiB             ................................   0%\n\n  --- CPU % (lifetime avg) ------------  --- RAM (RSS MiB) -------------------\n      PID USER        CPU% COMMAND           PID USER         MiB COMMAND     \n       13 agent       27.7 load                2 agent       13.8 python3     \n\n  --- Top disk I/O (lifetime avg MiB/s) --------------------------------------\n      PID USER        READ/s   WRITE/s     R+W/s COMMAND\n        2 agent          0.0       0.0       0.0 python3                      \n  CPU/I/O: lifetime avg; I/O coverage 1003/1003; CPU 100%=1 logical CPU\n  Sessions:    none reported (who; logind unavailable)\n",
+          "stderr": ""
+        },
+        "Python 3.12.16 K=3": {
+          "stdout": "  +--------------------------------------------------------------------------+\n  |                          Interactive | Workshop                          |\n  +--------------------------------------------------------------------------+\n  Logged as:   agent@3363b9243ab4\n  System:      Debian GNU/Linux 13 (trixie) | x86_64 | container-other\n  Kernel:      6.18.64\n  CPU:         AMD EPYC 9V45 96-Core Processor (9 logical)\n  Uptime:      0d 01h 32m\n  Network:     unavailable or no relevant address\n  Load:        1.49, 1.54, 1.69\n\n  --- Resources --------------------------------------------------------------\n  RAM          1.3 GiB / 9.7 GiB         ####............................  14%\n  Swap:        none configured\n  Root /       0 B / 4.8 GiB             ................................   0%\n\n  --- CPU % (lifetime avg) ------------  --- RAM (RSS MiB) -------------------\n      PID USER        CPU% COMMAND           PID USER         MiB COMMAND     \n       13 agent       25.9 load                2 agent       13.8 python3     \n        2 agent        3.3 python3             1 agent        5.6 codex       \n        1 agent        0.0 codex              13 agent        0.6 load        \n\n  --- Top disk I/O (lifetime avg MiB/s) --------------------------------------\n      PID USER        READ/s   WRITE/s     R+W/s COMMAND\n        2 agent          0.0       0.0       0.0 python3                      \n        1 agent          0.0       0.0       0.0 codex                        \n       13 agent          0.0       0.0       0.0 load                         \n  CPU/I/O: lifetime avg; I/O coverage 1003/1003; CPU 100%=1 logical CPU\n  Sessions:    none reported (who; logind unavailable)\n",
+          "stderr": ""
+        },
+        "Python 3.12.16 K=1": {
+          "stdout": "  +--------------------------------------------------------------------------+\n  |                          Interactive | Workshop                          |\n  +--------------------------------------------------------------------------+\n  Logged as:   agent@3363b9243ab4\n  System:      Debian GNU/Linux 13 (trixie) | x86_64 | container-other\n  Kernel:      6.18.64\n  CPU:         AMD EPYC 9V45 96-Core Processor (9 logical)\n  Uptime:      0d 01h 32m\n  Network:     unavailable or no relevant address\n  Load:        1.49, 1.54, 1.69\n\n  --- Resources --------------------------------------------------------------\n  RAM          1.3 GiB / 9.7 GiB         ####............................  14%\n  Swap:        none configured\n  Root /       0 B / 4.8 GiB             ................................   0%\n\n  --- CPU % (lifetime avg) ------------  --- RAM (RSS MiB) -------------------\n      PID USER        CPU% COMMAND           PID USER         MiB COMMAND     \n       13 agent       24.2 load                2 agent       13.8 python3     \n\n  --- Top disk I/O (lifetime avg MiB/s) --------------------------------------\n      PID USER        READ/s   WRITE/s     R+W/s COMMAND\n        2 agent          0.0       0.0       0.0 python3                      \n  CPU/I/O: lifetime avg; I/O coverage 1003/1003; CPU 100%=1 logical CPU\n  Sessions:    none reported (who; logind unavailable)\n",
+          "stderr": ""
+        },
+        "Python 3.8.20 K=3": {
+          "stdout": "  +--------------------------------------------------------------------------+\n  |                          Interactive | Workshop                          |\n  +--------------------------------------------------------------------------+\n  Logged as:   agent@3363b9243ab4\n  System:      Debian GNU/Linux 13 (trixie) | x86_64 | container-other\n  Kernel:      6.18.64\n  CPU:         AMD EPYC 9V45 96-Core Processor (9 logical)\n  Uptime:      0d 01h 32m\n  Network:     unavailable or no relevant address\n  Load:        1.49, 1.54, 1.69\n\n  --- Resources --------------------------------------------------------------\n  RAM          1.3 GiB / 9.7 GiB         ####............................  14%\n  Swap:        none configured\n  Root /       0 B / 4.8 GiB             ................................   0%\n\n  --- CPU % (lifetime avg) ------------  --- RAM (RSS MiB) -------------------\n      PID USER        CPU% COMMAND           PID USER         MiB COMMAND     \n       13 agent       22.9 load                2 agent       13.8 python3     \n        2 agent        3.0 python3             1 agent        5.6 codex       \n        1 agent        0.0 codex              13 agent        0.6 load        \n\n  --- Top disk I/O (lifetime avg MiB/s) --------------------------------------\n      PID USER        READ/s   WRITE/s     R+W/s COMMAND\n        2 agent          0.0       0.0       0.0 python3                      \n        1 agent          0.0       0.0       0.0 codex                        \n       13 agent          0.0       0.0       0.0 load                         \n  CPU/I/O: lifetime avg; I/O coverage 1003/1003; CPU 100%=1 logical CPU\n  Sessions:    none reported (who; logind unavailable)\n",
+          "stderr": ""
+        }
+      },
+      "profiles": {
+        "Python 3.8.20 K=1": {
+          "measurement": {
+            "ms": 63.233983,
+            "exit": 0,
+            "stages_us": {
+              "processes": 17101,
+              "capabilities": 5,
+              "system": 8761,
+              "network": 1712,
+              "filesystems": 20,
+              "sessions": 5865,
+              "services": 3757,
+              "history_updates": 1058,
+              "render": 65,
+              "total": 39356
+            },
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 820
+          },
+          "output": {
+            "stdout": "  +--------------------------------------------------------------------------+\n  |                          Interactive | Workshop                          |\n  +--------------------------------------------------------------------------+\n  Logged as:   agent@3363b9243ab4\n  System:      Debian GNU/Linux 13 (trixie) | x86_64 | container-other\n  Kernel:      6.18.64\n  CPU:         AMD EPYC 9V45 96-Core Processor (9 logical)\n  Uptime:      0d 01h 32m\n  Network:     unavailable or no relevant address\n  Load:        1.49, 1.54, 1.69\n\n  --- Resources --------------------------------------------------------------\n  RAM          1.3 GiB / 9.7 GiB         ####............................  14%\n  Swap:        none configured\n  Root /       0 B / 4.8 GiB             ................................   0%\n\n  --- CPU % (lifetime avg) ------------  --- RAM (RSS MiB) -------------------\n      PID USER        CPU% COMMAND           PID USER         MiB COMMAND     \n       13 agent       69.9 load                2 agent       13.8 python3     \n\n  --- Top disk I/O (lifetime avg MiB/s) --------------------------------------\n      PID USER        READ/s   WRITE/s     R+W/s COMMAND\n        2 agent          0.0       0.0       0.0 python3                      \n  CPU/I/O: lifetime avg; I/O coverage 1003/1003; CPU 100%=1 logical CPU\n  Sessions:    none reported (who; logind unavailable)\n",
+            "stderr": "stage\tmicroseconds\nprocesses\t17101\ncapabilities\t5\nsystem\t8761\nnetwork\t1712\nfilesystems\t20\nsessions\t5865\nservices\t3757\nhistory_updates\t1058\nrender\t65\ntotal\t39356\n# diagnostic\tip: exit 1\n# diagnostic\tloginctl-list: exit 1\n# diagnostic\tservices: exit 1\n# diagnostic\tlast: command not installed\n# process_note\tCPU/I/O: lifetime avg; I/O coverage 1003/1003\n# sessions_note\twho; logind unavailable\n# services_note\tservice state unavailable; 2 optional unit states unavailable\n# updates\tunknown (no readable local cache)\n# process_stats\t{\"enumerated\": 1003, \"io_denied\": 0, \"io_invalid\": 0, \"io_readable\": 1003, \"owner_unknown\": 0, \"owners_us\": 128, \"partial\": 0, \"raced\": 0, \"scan_us\": 16845, \"seen\": 1003, \"stat_invalid\": 0, \"stat_unreadable\": 0, \"timed_out\": 0}\n# budget\tFalse; overall 2000 ms, processes 0 ms (0=inherited)\n"
+          }
+        },
+        "Python 3.8.20 K=3": {
+          "measurement": {
+            "ms": 59.035957,
+            "exit": 0,
+            "stages_us": {
+              "processes": 11399,
+              "capabilities": 4,
+              "system": 7733,
+              "network": 1355,
+              "filesystems": 17,
+              "sessions": 5507,
+              "services": 3191,
+              "history_updates": 1046,
+              "render": 78,
+              "total": 31216
+            },
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 819
+          },
+          "output": {
+            "stdout": "  +--------------------------------------------------------------------------+\n  |                          Interactive | Workshop                          |\n  +--------------------------------------------------------------------------+\n  Logged as:   agent@3363b9243ab4\n  System:      Debian GNU/Linux 13 (trixie) | x86_64 | container-other\n  Kernel:      6.18.64\n  CPU:         AMD EPYC 9V45 96-Core Processor (9 logical)\n  Uptime:      0d 01h 32m\n  Network:     unavailable or no relevant address\n  Load:        1.49, 1.54, 1.69\n\n  --- Resources --------------------------------------------------------------\n  RAM          1.3 GiB / 9.7 GiB         ####............................  14%\n  Swap:        none configured\n  Root /       0 B / 4.8 GiB             ................................   0%\n\n  --- CPU % (lifetime avg) ------------  --- RAM (RSS MiB) -------------------\n      PID USER        CPU% COMMAND           PID USER         MiB COMMAND     \n       13 agent       48.7 load                2 agent       13.8 python3     \n        2 agent        5.6 python3             1 agent        5.6 codex       \n        1 agent        0.0 codex              13 agent        0.6 load        \n\n  --- Top disk I/O (lifetime avg MiB/s) --------------------------------------\n      PID USER        READ/s   WRITE/s     R+W/s COMMAND\n        2 agent          0.0       0.0       0.0 python3                      \n        1 agent          0.0       0.0       0.0 codex                        \n       13 agent          0.0       0.0       0.0 load                         \n  CPU/I/O: lifetime avg; I/O coverage 1003/1003; CPU 100%=1 logical CPU\n  Sessions:    none reported (who; logind unavailable)\n",
+            "stderr": "stage\tmicroseconds\nprocesses\t11399\ncapabilities\t4\nsystem\t7733\nnetwork\t1355\nfilesystems\t17\nsessions\t5507\nservices\t3191\nhistory_updates\t1046\nrender\t78\ntotal\t31216\n# diagnostic\tip: exit 1\n# diagnostic\tloginctl-list: exit 1\n# diagnostic\tservices: exit 1\n# diagnostic\tlast: command not installed\n# process_note\tCPU/I/O: lifetime avg; I/O coverage 1003/1003\n# sessions_note\twho; logind unavailable\n# services_note\tservice state unavailable; 2 optional unit states unavailable\n# updates\tunknown (no readable local cache)\n# process_stats\t{\"enumerated\": 1003, \"io_denied\": 0, \"io_invalid\": 0, \"io_readable\": 1003, \"owner_unknown\": 0, \"owners_us\": 71, \"partial\": 0, \"raced\": 0, \"scan_us\": 11203, \"seen\": 1003, \"stat_invalid\": 0, \"stat_unreadable\": 0, \"timed_out\": 0}\n# budget\tFalse; overall 2000 ms, processes 0 ms (0=inherited)\n"
+          }
+        },
+        "Python 3.12.16 K=1": {
+          "measurement": {
+            "ms": 50.368462,
+            "exit": 0,
+            "stages_us": {
+              "processes": 9770,
+              "capabilities": 3,
+              "system": 9498,
+              "network": 1176,
+              "filesystems": 14,
+              "sessions": 4974,
+              "services": 2701,
+              "history_updates": 22,
+              "render": 65,
+              "total": 29013
+            },
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 815
+          },
+          "output": {
+            "stdout": "  +--------------------------------------------------------------------------+\n  |                          Interactive | Workshop                          |\n  +--------------------------------------------------------------------------+\n  Logged as:   agent@3363b9243ab4\n  System:      Debian GNU/Linux 13 (trixie) | x86_64 | container-other\n  Kernel:      6.18.64\n  CPU:         AMD EPYC 9V45 96-Core Processor (9 logical)\n  Uptime:      0d 01h 32m\n  Network:     unavailable or no relevant address\n  Load:        1.49, 1.54, 1.69\n\n  --- Resources --------------------------------------------------------------\n  RAM          1.3 GiB / 9.7 GiB         ####............................  14%\n  Swap:        none configured\n  Root /       0 B / 4.8 GiB             ................................   0%\n\n  --- CPU % (lifetime avg) ------------  --- RAM (RSS MiB) -------------------\n      PID USER        CPU% COMMAND           PID USER         MiB COMMAND     \n       13 agent       38.9 load                2 agent       13.8 python3     \n\n  --- Top disk I/O (lifetime avg MiB/s) --------------------------------------\n      PID USER        READ/s   WRITE/s     R+W/s COMMAND\n        2 agent          0.0       0.0       0.0 python3                      \n  CPU/I/O: lifetime avg; I/O coverage 1003/1003; CPU 100%=1 logical CPU\n  Sessions:    none reported (who; logind unavailable)\n",
+            "stderr": "stage\tmicroseconds\nprocesses\t9770\ncapabilities\t3\nsystem\t9498\nnetwork\t1176\nfilesystems\t14\nsessions\t4974\nservices\t2701\nhistory_updates\t22\nrender\t65\ntotal\t29013\n# diagnostic\tip: exit 1\n# diagnostic\tloginctl-list: exit 1\n# diagnostic\tservices: exit 1\n# diagnostic\tlast: command not installed\n# process_note\tCPU/I/O: lifetime avg; I/O coverage 1003/1003\n# sessions_note\twho; logind unavailable\n# services_note\tservice state unavailable; 2 optional unit states unavailable\n# updates\tunknown (no readable local cache)\n# process_stats\t{\"enumerated\": 1003, \"io_denied\": 0, \"io_invalid\": 0, \"io_readable\": 1003, \"owner_unknown\": 0, \"owners_us\": 51, \"partial\": 0, \"raced\": 0, \"scan_us\": 9613, \"seen\": 1003, \"stat_invalid\": 0, \"stat_unreadable\": 0, \"timed_out\": 0}\n# budget\tFalse; overall 2000 ms, processes 0 ms (0=inherited)\n"
+          }
+        },
+        "Python 3.12.16 K=3": {
+          "measurement": {
+            "ms": 56.590703,
+            "exit": 0,
+            "stages_us": {
+              "processes": 10283,
+              "capabilities": 4,
+              "system": 11019,
+              "network": 1372,
+              "filesystems": 21,
+              "sessions": 5224,
+              "services": 2990,
+              "history_updates": 26,
+              "render": 93,
+              "total": 31916
+            },
+            "partial": false,
+            "io_readable": 1003,
+            "io_seen": 1003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 818
+          },
+          "output": {
+            "stdout": "  +--------------------------------------------------------------------------+\n  |                          Interactive | Workshop                          |\n  +--------------------------------------------------------------------------+\n  Logged as:   agent@3363b9243ab4\n  System:      Debian GNU/Linux 13 (trixie) | x86_64 | container-other\n  Kernel:      6.18.64\n  CPU:         AMD EPYC 9V45 96-Core Processor (9 logical)\n  Uptime:      0d 01h 32m\n  Network:     unavailable or no relevant address\n  Load:        1.49, 1.54, 1.69\n\n  --- Resources --------------------------------------------------------------\n  RAM          1.3 GiB / 9.7 GiB         ####............................  14%\n  Swap:        none configured\n  Root /       0 B / 4.8 GiB             ................................   0%\n\n  --- CPU % (lifetime avg) ------------  --- RAM (RSS MiB) -------------------\n      PID USER        CPU% COMMAND           PID USER         MiB COMMAND     \n       13 agent       32.4 load                2 agent       13.8 python3     \n        2 agent        4.0 python3             1 agent        5.6 codex       \n        1 agent        0.0 codex              13 agent        0.6 load        \n\n  --- Top disk I/O (lifetime avg MiB/s) --------------------------------------\n      PID USER        READ/s   WRITE/s     R+W/s COMMAND\n        2 agent          0.0       0.0       0.0 python3                      \n        1 agent          0.0       0.0       0.0 codex                        \n       13 agent          0.0       0.0       0.0 load                         \n  CPU/I/O: lifetime avg; I/O coverage 1003/1003; CPU 100%=1 logical CPU\n  Sessions:    none reported (who; logind unavailable)\n",
+            "stderr": "stage\tmicroseconds\nprocesses\t10283\ncapabilities\t4\nsystem\t11019\nnetwork\t1372\nfilesystems\t21\nsessions\t5224\nservices\t2990\nhistory_updates\t26\nrender\t93\ntotal\t31916\n# diagnostic\tip: exit 1\n# diagnostic\tloginctl-list: exit 1\n# diagnostic\tservices: exit 1\n# diagnostic\tlast: command not installed\n# process_note\tCPU/I/O: lifetime avg; I/O coverage 1003/1003\n# sessions_note\twho; logind unavailable\n# services_note\tservice state unavailable; 2 optional unit states unavailable\n# updates\tunknown (no readable local cache)\n# process_stats\t{\"enumerated\": 1003, \"io_denied\": 0, \"io_invalid\": 0, \"io_readable\": 1003, \"owner_unknown\": 0, \"owners_us\": 70, \"partial\": 0, \"raced\": 0, \"scan_us\": 10063, \"seen\": 1003, \"stat_invalid\": 0, \"stat_unreadable\": 0, \"timed_out\": 0}\n# budget\tFalse; overall 2000 ms, processes 0 ms (0=inherited)\n"
+          }
+        }
+      },
+      "workload_before": {
+        "14": {
+          "stat": "14 (motd-sleeper) S 13 1 1 0 -1 4194368 36 0 0 0 0 0 0 0 20 0 1 0 554482 2490368 0 18446744073709551615 93960190140416 93960190142533 140733919859504 0 0 0 0 0 0 1 0 0 17 0 0 0 0 0 0 93960190152144 93960190152936 93960689651712 140733919865609 140733919865647 140733919865647 140733919870937 0",
+          "io": {
+            "rchar": 0,
+            "wchar": 0,
+            "syscr": 0,
+            "syscw": 0,
+            "read_bytes": 0,
+            "write_bytes": 0,
+            "cancelled_write_bytes": 0
+          }
+        },
+        "15": {
+          "stat": "15 (motd-sleeper) S 13 1 1 0 -1 4194368 36 0 0 0 0 0 0 0 20 0 1 0 554482 2490368 0 18446744073709551615 93960190140416 93960190142533 140733919859504 0 0 0 0 0 0 1 0 0 17 8 0 0 0 0 0 93960190152144 93960190152936 93960689651712 140733919865609 140733919865647 140733919865647 140733919870937 0",
+          "io": {
+            "rchar": 0,
+            "wchar": 0,
+            "syscr": 0,
+            "syscw": 0,
+            "read_bytes": 0,
+            "write_bytes": 0,
+            "cancelled_write_bytes": 0
+          }
+        },
+        "16": {
+          "stat": "16 (motd-sleeper) S 13 1 1 0 -1 4194368 36 0 0 0 0 0 0 0 20 0 1 0 554482 2490368 0 18446744073709551615 93960190140416 93960190142533 140733919859504 0 0 0 0 0 0 1 0 0 17 4 0 0 0 0 0 93960190152144 93960190152936 93960689651712 140733919865609 140733919865647 140733919865647 140733919870937 0",
+          "io": {
+            "rchar": 0,
+            "wchar": 0,
+            "syscr": 0,
+            "syscw": 0,
+            "read_bytes": 0,
+            "write_bytes": 0,
+            "cancelled_write_bytes": 0
+          }
+        },
+        "17": {
+          "stat": "17 (motd-sleeper) S 13 1 1 0 -1 4194368 36 0 0 0 0 0 0 0 20 0 1 0 554482 2490368 0 18446744073709551615 93960190140416 93960190142533 140733919859504 0 0 0 0 0 0 1 0 0 17 3 0 0 0 0 0 93960190152144 93960190152936 93960689651712 140733919865609 140733919865647 140733919865647 140733919870937 0",
+          "io": {
+            "rchar": 0,
+            "wchar": 0,
+            "syscr": 0,
+            "syscw": 0,
+            "read_bytes": 0,
+            "write_bytes": 0,
+            "cancelled_write_bytes": 0
+          }
+        }
+      },
+      "visible_after": 1003,
+      "workload_after": {
+        "14": {
+          "stat": "14 (motd-sleeper) S 13 1 1 0 -1 4194368 36 0 0 0 0 0 0 0 20 0 1 0 554482 2490368 0 18446744073709551615 93960190140416 93960190142533 140733919859504 0 0 0 0 0 0 1 0 0 17 0 0 0 0 0 0 93960190152144 93960190152936 93960689651712 140733919865609 140733919865647 140733919865647 140733919870937 0",
+          "io": {
+            "rchar": 0,
+            "wchar": 0,
+            "syscr": 0,
+            "syscw": 0,
+            "read_bytes": 0,
+            "write_bytes": 0,
+            "cancelled_write_bytes": 0
+          }
+        },
+        "15": {
+          "stat": "15 (motd-sleeper) S 13 1 1 0 -1 4194368 36 0 0 0 0 0 0 0 20 0 1 0 554482 2490368 0 18446744073709551615 93960190140416 93960190142533 140733919859504 0 0 0 0 0 0 1 0 0 17 8 0 0 0 0 0 93960190152144 93960190152936 93960689651712 140733919865609 140733919865647 140733919865647 140733919870937 0",
+          "io": {
+            "rchar": 0,
+            "wchar": 0,
+            "syscr": 0,
+            "syscw": 0,
+            "read_bytes": 0,
+            "write_bytes": 0,
+            "cancelled_write_bytes": 0
+          }
+        },
+        "16": {
+          "stat": "16 (motd-sleeper) S 13 1 1 0 -1 4194368 36 0 0 0 0 0 0 0 20 0 1 0 554482 2490368 0 18446744073709551615 93960190140416 93960190142533 140733919859504 0 0 0 0 0 0 1 0 0 17 4 0 0 0 0 0 93960190152144 93960190152936 93960689651712 140733919865609 140733919865647 140733919865647 140733919870937 0",
+          "io": {
+            "rchar": 0,
+            "wchar": 0,
+            "syscr": 0,
+            "syscw": 0,
+            "read_bytes": 0,
+            "write_bytes": 0,
+            "cancelled_write_bytes": 0
+          }
+        },
+        "17": {
+          "stat": "17 (motd-sleeper) S 13 1 1 0 -1 4194368 36 0 0 0 0 0 0 0 20 0 1 0 554482 2490368 0 18446744073709551615 93960190140416 93960190142533 140733919859504 0 0 0 0 0 0 1 0 0 17 3 0 0 0 0 0 93960190152144 93960190152936 93960689651712 140733919865609 140733919865647 140733919865647 140733919870937 0",
+          "io": {
+            "rchar": 0,
+            "wchar": 0,
+            "syscr": 0,
+            "syscw": 0,
+            "read_bytes": 0,
+            "write_bytes": 0,
+            "cancelled_write_bytes": 0
+          }
+        }
+      },
+      "elapsed_seconds": 11.361075486000118,
+      "summary": {
+        "Python 3.8.20 K=1": {
+          "n": 50,
+          "p50_ms": 51.425521,
+          "p95_ms": 67.892821,
+          "p99_ms": 91.146915,
+          "min_ms": 45.405795,
+          "max_ms": 91.146915,
+          "exits": [
+            0
+          ],
+          "partial_runs": 0,
+          "complete_io_runs": 50
+        },
+        "Python 3.8.20 K=3": {
+          "n": 50,
+          "p50_ms": 51.417782,
+          "p95_ms": 77.866048,
+          "p99_ms": 85.863101,
+          "min_ms": 46.630633,
+          "max_ms": 85.863101,
+          "exits": [
+            0
+          ],
+          "partial_runs": 0,
+          "complete_io_runs": 50
+        },
+        "Python 3.12.16 K=1": {
+          "n": 50,
+          "p50_ms": 53.146086,
+          "p95_ms": 68.734123,
+          "p99_ms": 79.658618,
+          "min_ms": 47.368162,
+          "max_ms": 79.658618,
+          "exits": [
+            0
+          ],
+          "partial_runs": 0,
+          "complete_io_runs": 50
+        },
+        "Python 3.12.16 K=3": {
+          "n": 50,
+          "p50_ms": 53.0513545,
+          "p95_ms": 71.400538,
+          "p99_ms": 80.455097,
+          "min_ms": 48.417296,
+          "max_ms": 80.455097,
+          "exits": [
+            0
+          ],
+          "partial_runs": 0,
+          "complete_io_runs": 50
+        }
+      }
+    },
+    {
+      "created": 4000,
+      "fork_errno": 0,
+      "leaders": [
+        2263,
+        2264,
+        2265,
+        2266
+      ],
+      "requested": 4000,
+      "loaded": false,
+      "supervisor_pid": 2262,
+      "visible_before": 4003,
+      "measurements": {
+        "Python 3.8.20 K=1": [
+          {
+            "ms": 80.082083,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 81.840624,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 82.976773,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 84.53203,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 95.280596,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 97.076353,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 92.138518,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 83.687442,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 84.838407,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 84.77014,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 81.669018,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 100.260693,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 90.436937,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 125.518089,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 99.581466,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 91.84473,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 91.567531,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 88.712624,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 97.435068,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 107.866571,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 94.810043,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 96.616985,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 81.048503,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 91.777653,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 83.252548,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 89.83617,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 94.916156,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 99.505845,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 109.329972,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 90.901087,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 86.582705,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 86.842333,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 86.296598,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 85.053628,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 116.227491,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 80.156874,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 81.136087,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 88.741107,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 82.215428,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 89.238423,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 80.94485,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 84.285553,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 82.261536,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 86.007213,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 82.587431,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 82.207686,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 89.335628,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 87.816019,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 82.064017,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 85.037553,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          }
+        ],
+        "Python 3.8.20 K=3": [
+          {
+            "ms": 105.070052,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 87.370731,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 88.26834,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 88.566709,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 81.019656,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 80.538078,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 92.993482,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 82.748493,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 85.777386,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 90.528503,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 80.798871,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 84.383139,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 130.418166,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 118.325403,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 99.743508,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 83.230484,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 81.275752,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 113.123118,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 84.984777,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 82.168336,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 101.135707,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 91.998752,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 84.856303,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 88.084258,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 92.070079,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 91.220893,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 94.680685,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 88.176566,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 89.576782,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 100.930003,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 82.002565,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 90.260447,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 97.601563,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 87.687321,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 87.476903,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 84.505114,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 115.952868,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 91.670373,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 97.802636,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 86.317537,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 79.68107,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 82.14351,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 85.183571,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 81.593371,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 85.339953,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 80.612419,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 100.614517,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 83.599,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 82.091343,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 83.625398,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          }
+        ],
+        "Python 3.12.16 K=1": [
+          {
+            "ms": 90.841454,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 85.2295,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 87.520163,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 94.975587,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 96.748323,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 83.131369,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 85.250101,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 80.668492,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 78.293092,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 80.148597,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 82.025565,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 106.064054,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 90.298886,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 81.231442,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 83.405411,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 77.905392,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 82.1846,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 85.552102,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 93.237937,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 85.739071,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 82.893603,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 84.707916,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 80.114375,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 122.867158,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 79.730348,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 79.251714,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 89.714774,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 83.973452,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 86.526933,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 78.042582,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 78.387186,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 86.136475,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 81.321809,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 98.155478,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 87.900554,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 82.605162,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 81.068502,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 87.131158,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 79.797895,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 82.318451,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 78.540506,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 79.311279,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 89.856535,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 84.904776,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 76.042479,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 80.61371,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 88.930029,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 84.13325,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 84.076416,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 79.279026,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 0
+          }
+        ],
+        "Python 3.12.16 K=3": [
+          {
+            "ms": 95.956358,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 89.888629,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 106.710377,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 90.434993,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 86.565556,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 81.373498,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 94.631553,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 81.537167,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 79.296568,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 80.667441,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 83.082805,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 80.685533,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 149.242869,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 93.590862,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 92.324054,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 92.461534,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 90.504175,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 85.443785,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 97.350758,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 79.795609,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 101.736654,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 79.392509,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 87.879773,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 88.679845,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 87.926773,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 76.496949,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 85.430293,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 86.552396,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 137.659043,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 84.158207,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 85.782808,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 87.603973,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 83.27093,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 81.839101,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 79.556099,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 83.742478,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 92.415023,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 77.910105,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 76.732607,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 83.527798,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 118.812303,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 76.167224,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 85.728392,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 81.167466,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 79.267265,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 83.777175,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 83.652189,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 78.592954,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 81.795202,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          },
+          {
+            "ms": 79.683871,
+            "exit": 0,
+            "stages_us": {},
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 0
+          }
+        ]
+      },
+      "samples": {
+        "Python 3.8.20 K=3": {
+          "stdout": "  +--------------------------------------------------------------------------+\n  |                          Interactive | Workshop                          |\n  +--------------------------------------------------------------------------+\n  Logged as:   agent@3363b9243ab4\n  System:      Debian GNU/Linux 13 (trixie) | x86_64 | container-other\n  Kernel:      6.18.64\n  CPU:         AMD EPYC 9V45 96-Core Processor (9 logical)\n  Uptime:      0d 01h 32m\n  Network:     unavailable or no relevant address\n  Load:        1.41, 1.52, 1.68\n\n  --- Resources --------------------------------------------------------------\n  RAM          1.7 GiB / 9.7 GiB         #####...........................  17%\n  Swap:        none configured\n  Root /       0 B / 4.8 GiB             ................................   0%\n\n  --- CPU % (lifetime avg) ------------  --- RAM (RSS MiB) -------------------\n      PID USER        CPU% COMMAND           PID USER         MiB COMMAND     \n     2262 agent       46.0 load                2 agent       14.2 python3     \n        2 agent        0.9 python3             1 agent        5.6 codex       \n        1 agent        0.0 codex            2262 agent        0.6 load        \n\n  --- Top disk I/O (lifetime avg MiB/s) --------------------------------------\n      PID USER        READ/s   WRITE/s     R+W/s COMMAND\n        2 agent          0.0       0.0       0.0 python3                      \n        1 agent          0.0       0.0       0.0 codex                        \n     2262 agent          0.0       0.0       0.0 load                         \n  CPU/I/O: lifetime avg; I/O coverage 4003/4003; CPU 100%=1 logical CPU\n  Sessions:    none reported (who; logind unavailable)\n",
+          "stderr": ""
+        },
+        "Python 3.12.16 K=1": {
+          "stdout": "  +--------------------------------------------------------------------------+\n  |                          Interactive | Workshop                          |\n  +--------------------------------------------------------------------------+\n  Logged as:   agent@3363b9243ab4\n  System:      Debian GNU/Linux 13 (trixie) | x86_64 | container-other\n  Kernel:      6.18.64\n  CPU:         AMD EPYC 9V45 96-Core Processor (9 logical)\n  Uptime:      0d 01h 32m\n  Network:     unavailable or no relevant address\n  Load:        1.41, 1.52, 1.68\n\n  --- Resources --------------------------------------------------------------\n  RAM          1.7 GiB / 9.7 GiB         #####...........................  17%\n  Swap:        none configured\n  Root /       0 B / 4.8 GiB             ................................   0%\n\n  --- CPU % (lifetime avg) ------------  --- RAM (RSS MiB) -------------------\n      PID USER        CPU% COMMAND           PID USER         MiB COMMAND     \n     2262 agent       43.3 load                2 agent       14.2 python3     \n\n  --- Top disk I/O (lifetime avg MiB/s) --------------------------------------\n      PID USER        READ/s   WRITE/s     R+W/s COMMAND\n        2 agent          0.0       0.0       0.0 python3                      \n  CPU/I/O: lifetime avg; I/O coverage 4003/4003; CPU 100%=1 logical CPU\n  Sessions:    none reported (who; logind unavailable)\n",
+          "stderr": ""
+        },
+        "Python 3.12.16 K=3": {
+          "stdout": "  +--------------------------------------------------------------------------+\n  |                          Interactive | Workshop                          |\n  +--------------------------------------------------------------------------+\n  Logged as:   agent@3363b9243ab4\n  System:      Debian GNU/Linux 13 (trixie) | x86_64 | container-other\n  Kernel:      6.18.64\n  CPU:         AMD EPYC 9V45 96-Core Processor (9 logical)\n  Uptime:      0d 01h 32m\n  Network:     unavailable or no relevant address\n  Load:        1.41, 1.52, 1.68\n\n  --- Resources --------------------------------------------------------------\n  RAM          1.7 GiB / 9.7 GiB         #####...........................  18%\n  Swap:        none configured\n  Root /       0 B / 4.8 GiB             ................................   0%\n\n  --- CPU % (lifetime avg) ------------  --- RAM (RSS MiB) -------------------\n      PID USER        CPU% COMMAND           PID USER         MiB COMMAND     \n     2262 agent       40.7 load                2 agent       14.2 python3     \n        2 agent        0.9 python3             1 agent        5.6 codex       \n        1 agent        0.0 codex            2262 agent        0.6 load        \n\n  --- Top disk I/O (lifetime avg MiB/s) --------------------------------------\n      PID USER        READ/s   WRITE/s     R+W/s COMMAND\n        2 agent          0.0       0.0       0.0 python3                      \n        1 agent          0.0       0.0       0.0 codex                        \n     2262 agent          0.0       0.0       0.0 load                         \n  CPU/I/O: lifetime avg; I/O coverage 4003/4003; CPU 100%=1 logical CPU\n  Sessions:    none reported (who; logind unavailable)\n",
+          "stderr": ""
+        },
+        "Python 3.8.20 K=1": {
+          "stdout": "  +--------------------------------------------------------------------------+\n  |                          Interactive | Workshop                          |\n  +--------------------------------------------------------------------------+\n  Logged as:   agent@3363b9243ab4\n  System:      Debian GNU/Linux 13 (trixie) | x86_64 | container-other\n  Kernel:      6.18.64\n  CPU:         AMD EPYC 9V45 96-Core Processor (9 logical)\n  Uptime:      0d 01h 32m\n  Network:     unavailable or no relevant address\n  Load:        1.41, 1.52, 1.68\n\n  --- Resources --------------------------------------------------------------\n  RAM          1.7 GiB / 9.7 GiB         #####...........................  18%\n  Swap:        none configured\n  Root /       0 B / 4.8 GiB             ................................   0%\n\n  --- CPU % (lifetime avg) ------------  --- RAM (RSS MiB) -------------------\n      PID USER        CPU% COMMAND           PID USER         MiB COMMAND     \n     2262 agent       39.0 load                2 agent       14.2 python3     \n\n  --- Top disk I/O (lifetime avg MiB/s) --------------------------------------\n      PID USER        READ/s   WRITE/s     R+W/s COMMAND\n        2 agent          0.0       0.0       0.0 python3                      \n  CPU/I/O: lifetime avg; I/O coverage 4003/4003; CPU 100%=1 logical CPU\n  Sessions:    none reported (who; logind unavailable)\n",
+          "stderr": ""
+        }
+      },
+      "profiles": {
+        "Python 3.8.20 K=1": {
+          "measurement": {
+            "ms": 126.274675,
+            "exit": 0,
+            "stages_us": {
+              "processes": 62690,
+              "capabilities": 9,
+              "system": 8549,
+              "network": 1468,
+              "filesystems": 20,
+              "sessions": 4914,
+              "services": 2980,
+              "history_updates": 1235,
+              "render": 68,
+              "total": 82916
+            },
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 819
+          },
+          "output": {
+            "stdout": "  +--------------------------------------------------------------------------+\n  |                          Interactive | Workshop                          |\n  +--------------------------------------------------------------------------+\n  Logged as:   agent@3363b9243ab4\n  System:      Debian GNU/Linux 13 (trixie) | x86_64 | container-other\n  Kernel:      6.18.64\n  CPU:         AMD EPYC 9V45 96-Core Processor (9 logical)\n  Uptime:      0d 01h 32m\n  Network:     unavailable or no relevant address\n  Load:        1.41, 1.52, 1.68\n\n  --- Resources --------------------------------------------------------------\n  RAM          1.7 GiB / 9.7 GiB         #####...........................  17%\n  Swap:        none configured\n  Root /       0 B / 4.8 GiB             ................................   0%\n\n  --- CPU % (lifetime avg) ------------  --- RAM (RSS MiB) -------------------\n      PID USER        CPU% COMMAND           PID USER         MiB COMMAND     \n     2262 agent       85.8 load                2 agent       14.2 python3     \n\n  --- Top disk I/O (lifetime avg MiB/s) --------------------------------------\n      PID USER        READ/s   WRITE/s     R+W/s COMMAND\n        2 agent          0.0       0.0       0.0 python3                      \n  CPU/I/O: lifetime avg; I/O coverage 4003/4003; CPU 100%=1 logical CPU\n  Sessions:    none reported (who; logind unavailable)\n",
+            "stderr": "stage\tmicroseconds\nprocesses\t62690\ncapabilities\t9\nsystem\t8549\nnetwork\t1468\nfilesystems\t20\nsessions\t4914\nservices\t2980\nhistory_updates\t1235\nrender\t68\ntotal\t82916\n# diagnostic\tip: exit 1\n# diagnostic\tloginctl-list: exit 1\n# diagnostic\tservices: exit 1\n# diagnostic\tlast: command not installed\n# process_note\tCPU/I/O: lifetime avg; I/O coverage 4003/4003\n# sessions_note\twho; logind unavailable\n# services_note\tservice state unavailable; 2 optional unit states unavailable\n# updates\tunknown (no readable local cache)\n# process_stats\t{\"enumerated\": 4003, \"io_denied\": 0, \"io_invalid\": 0, \"io_readable\": 4003, \"owner_unknown\": 0, \"owners_us\": 66, \"partial\": 0, \"raced\": 0, \"scan_us\": 62439, \"seen\": 4003, \"stat_invalid\": 0, \"stat_unreadable\": 0, \"timed_out\": 0}\n# budget\tFalse; overall 2000 ms, processes 0 ms (0=inherited)\n"
+          }
+        },
+        "Python 3.8.20 K=3": {
+          "measurement": {
+            "ms": 87.901397,
+            "exit": 0,
+            "stages_us": {
+              "processes": 43453,
+              "capabilities": 6,
+              "system": 9972,
+              "network": 1384,
+              "filesystems": 18,
+              "sessions": 5089,
+              "services": 3304,
+              "history_updates": 1110,
+              "render": 79,
+              "total": 65314
+            },
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 819
+          },
+          "output": {
+            "stdout": "  +--------------------------------------------------------------------------+\n  |                          Interactive | Workshop                          |\n  +--------------------------------------------------------------------------+\n  Logged as:   agent@3363b9243ab4\n  System:      Debian GNU/Linux 13 (trixie) | x86_64 | container-other\n  Kernel:      6.18.64\n  CPU:         AMD EPYC 9V45 96-Core Processor (9 logical)\n  Uptime:      0d 01h 32m\n  Network:     unavailable or no relevant address\n  Load:        1.41, 1.52, 1.68\n\n  --- Resources --------------------------------------------------------------\n  RAM          1.7 GiB / 9.7 GiB         #####...........................  17%\n  Swap:        none configured\n  Root /       0 B / 4.8 GiB             ................................   0%\n\n  --- CPU % (lifetime avg) ------------  --- RAM (RSS MiB) -------------------\n      PID USER        CPU% COMMAND           PID USER         MiB COMMAND     \n     2262 agent       69.3 load                2 agent       14.2 python3     \n        2 agent        1.0 python3             1 agent        5.6 codex       \n        1 agent        0.0 codex            2262 agent        0.6 load        \n\n  --- Top disk I/O (lifetime avg MiB/s) --------------------------------------\n      PID USER        READ/s   WRITE/s     R+W/s COMMAND\n        2 agent          0.0       0.0       0.0 python3                      \n        1 agent          0.0       0.0       0.0 codex                        \n     2262 agent          0.0       0.0       0.0 load                         \n  CPU/I/O: lifetime avg; I/O coverage 4003/4003; CPU 100%=1 logical CPU\n  Sessions:    none reported (who; logind unavailable)\n",
+            "stderr": "stage\tmicroseconds\nprocesses\t43453\ncapabilities\t6\nsystem\t9972\nnetwork\t1384\nfilesystems\t18\nsessions\t5089\nservices\t3304\nhistory_updates\t1110\nrender\t79\ntotal\t65314\n# diagnostic\tip: exit 1\n# diagnostic\tloginctl-list: exit 1\n# diagnostic\tservices: exit 1\n# diagnostic\tlast: command not installed\n# process_note\tCPU/I/O: lifetime avg; I/O coverage 4003/4003\n# sessions_note\twho; logind unavailable\n# services_note\tservice state unavailable; 2 optional unit states unavailable\n# updates\tunknown (no readable local cache)\n# process_stats\t{\"enumerated\": 4003, \"io_denied\": 0, \"io_invalid\": 0, \"io_readable\": 4003, \"owner_unknown\": 0, \"owners_us\": 79, \"partial\": 0, \"raced\": 0, \"scan_us\": 43217, \"seen\": 4003, \"stat_invalid\": 0, \"stat_unreadable\": 0, \"timed_out\": 0}\n# budget\tFalse; overall 2000 ms, processes 0 ms (0=inherited)\n"
+          }
+        },
+        "Python 3.12.16 K=1": {
+          "measurement": {
+            "ms": 87.2519,
+            "exit": 0,
+            "stages_us": {
+              "processes": 40675,
+              "capabilities": 7,
+              "system": 11224,
+              "network": 1325,
+              "filesystems": 17,
+              "sessions": 4405,
+              "services": 3078,
+              "history_updates": 32,
+              "render": 74,
+              "total": 62298
+            },
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1382,
+            "stderr_bytes": 818
+          },
+          "output": {
+            "stdout": "  +--------------------------------------------------------------------------+\n  |                          Interactive | Workshop                          |\n  +--------------------------------------------------------------------------+\n  Logged as:   agent@3363b9243ab4\n  System:      Debian GNU/Linux 13 (trixie) | x86_64 | container-other\n  Kernel:      6.18.64\n  CPU:         AMD EPYC 9V45 96-Core Processor (9 logical)\n  Uptime:      0d 01h 32m\n  Network:     unavailable or no relevant address\n  Load:        1.41, 1.52, 1.68\n\n  --- Resources --------------------------------------------------------------\n  RAM          1.7 GiB / 9.7 GiB         #####...........................  17%\n  Swap:        none configured\n  Root /       0 B / 4.8 GiB             ................................   0%\n\n  --- CPU % (lifetime avg) ------------  --- RAM (RSS MiB) -------------------\n      PID USER        CPU% COMMAND           PID USER         MiB COMMAND     \n     2262 agent       59.1 load                2 agent       14.2 python3     \n\n  --- Top disk I/O (lifetime avg MiB/s) --------------------------------------\n      PID USER        READ/s   WRITE/s     R+W/s COMMAND\n        2 agent          0.0       0.0       0.0 python3                      \n  CPU/I/O: lifetime avg; I/O coverage 4003/4003; CPU 100%=1 logical CPU\n  Sessions:    none reported (who; logind unavailable)\n",
+            "stderr": "stage\tmicroseconds\nprocesses\t40675\ncapabilities\t7\nsystem\t11224\nnetwork\t1325\nfilesystems\t17\nsessions\t4405\nservices\t3078\nhistory_updates\t32\nrender\t74\ntotal\t62298\n# diagnostic\tip: exit 1\n# diagnostic\tloginctl-list: exit 1\n# diagnostic\tservices: exit 1\n# diagnostic\tlast: command not installed\n# process_note\tCPU/I/O: lifetime avg; I/O coverage 4003/4003\n# sessions_note\twho; logind unavailable\n# services_note\tservice state unavailable; 2 optional unit states unavailable\n# updates\tunknown (no readable local cache)\n# process_stats\t{\"enumerated\": 4003, \"io_denied\": 0, \"io_invalid\": 0, \"io_readable\": 4003, \"owner_unknown\": 0, \"owners_us\": 74, \"partial\": 0, \"raced\": 0, \"scan_us\": 40392, \"seen\": 4003, \"stat_invalid\": 0, \"stat_unreadable\": 0, \"timed_out\": 0}\n# budget\tFalse; overall 2000 ms, processes 0 ms (0=inherited)\n"
+          }
+        },
+        "Python 3.12.16 K=3": {
+          "measurement": {
+            "ms": 82.016292,
+            "exit": 0,
+            "stages_us": {
+              "processes": 38178,
+              "capabilities": 7,
+              "system": 11431,
+              "network": 1281,
+              "filesystems": 15,
+              "sessions": 4949,
+              "services": 3371,
+              "history_updates": 25,
+              "render": 84,
+              "total": 60233
+            },
+            "partial": false,
+            "io_readable": 4003,
+            "io_seen": 4003,
+            "stdout_bytes": 1698,
+            "stderr_bytes": 818
+          },
+          "output": {
+            "stdout": "  +--------------------------------------------------------------------------+\n  |                          Interactive | Workshop                          |\n  +--------------------------------------------------------------------------+\n  Logged as:   agent@3363b9243ab4\n  System:      Debian GNU/Linux 13 (trixie) | x86_64 | container-other\n  Kernel:      6.18.64\n  CPU:         AMD EPYC 9V45 96-Core Processor (9 logical)\n  Uptime:      0d 01h 32m\n  Network:     unavailable or no relevant address\n  Load:        1.41, 1.52, 1.68\n\n  --- Resources --------------------------------------------------------------\n  RAM          1.7 GiB / 9.7 GiB         #####...........................  17%\n  Swap:        none configured\n  Root /       0 B / 4.8 GiB             ................................   0%\n\n  --- CPU % (lifetime avg) ------------  --- RAM (RSS MiB) -------------------\n      PID USER        CPU% COMMAND           PID USER         MiB COMMAND     \n     2262 agent       51.8 load                2 agent       14.2 python3     \n        2 agent        0.9 python3             1 agent        5.6 codex       \n        1 agent        0.0 codex            2262 agent        0.6 load        \n\n  --- Top disk I/O (lifetime avg MiB/s) --------------------------------------\n      PID USER        READ/s   WRITE/s     R+W/s COMMAND\n        2 agent          0.0       0.0       0.0 python3                      \n        1 agent          0.0       0.0       0.0 codex                        \n     2262 agent          0.0       0.0       0.0 load                         \n  CPU/I/O: lifetime avg; I/O coverage 4003/4003; CPU 100%=1 logical CPU\n  Sessions:    none reported (who; logind unavailable)\n",
+            "stderr": "stage\tmicroseconds\nprocesses\t38178\ncapabilities\t7\nsystem\t11431\nnetwork\t1281\nfilesystems\t15\nsessions\t4949\nservices\t3371\nhistory_updates\t25\nrender\t84\ntotal\t60233\n# diagnostic\tip: exit 1\n# diagnostic\tloginctl-list: exit 1\n# diagnostic\tservices: exit 1\n# diagnostic\tlast: command not installed\n# process_note\tCPU/I/O: lifetime avg; I/O coverage 4003/4003\n# sessions_note\twho; logind unavailable\n# services_note\tservice state unavailable; 2 optional unit states unavailable\n# updates\tunknown (no readable local cache)\n# process_stats\t{\"enumerated\": 4003, \"io_denied\": 0, \"io_invalid\": 0, \"io_readable\": 4003, \"owner_unknown\": 0, \"owners_us\": 85, \"partial\": 0, \"raced\": 0, \"scan_us\": 37941, \"seen\": 4003, \"stat_invalid\": 0, \"stat_unreadable\": 0, \"timed_out\": 0}\n# budget\tFalse; overall 2000 ms, processes 0 ms (0=inherited)\n"
+          }
+        }
+      },
+      "workload_before": {
+        "2263": {
+          "stat": "2263 (motd-sleeper) S 2262 1 1 0 -1 4194368 35 0 0 0 0 0 0 0 20 0 1 0 555646 2490368 0 18446744073709551615 94608017948672 94608017950789 140736117890640 0 0 0 0 0 0 1 0 0 17 4 0 0 0 0 0 94608017960400 94608017961192 94608028983296 140736117897993 140736117898031 140736117898031 140736117903321 0",
+          "io": {
+            "rchar": 0,
+            "wchar": 0,
+            "syscr": 0,
+            "syscw": 0,
+            "read_bytes": 0,
+            "write_bytes": 0,
+            "cancelled_write_bytes": 0
+          }
+        },
+        "2264": {
+          "stat": "2264 (motd-sleeper) S 2262 1 1 0 -1 4194368 35 0 0 0 0 0 0 0 20 0 1 0 555646 2490368 0 18446744073709551615 94608017948672 94608017950789 140736117890640 0 0 0 0 0 0 1 0 0 17 7 0 0 0 0 0 94608017960400 94608017961192 94608028983296 140736117897993 140736117898031 140736117898031 140736117903321 0",
+          "io": {
+            "rchar": 0,
+            "wchar": 0,
+            "syscr": 0,
+            "syscw": 0,
+            "read_bytes": 0,
+            "write_bytes": 0,
+            "cancelled_write_bytes": 0
+          }
+        },
+        "2265": {
+          "stat": "2265 (motd-sleeper) S 2262 1 1 0 -1 4194368 35 0 0 0 0 0 0 0 20 0 1 0 555646 2490368 0 18446744073709551615 94608017948672 94608017950789 140736117890640 0 0 0 0 0 0 1 0 0 17 3 0 0 0 0 0 94608017960400 94608017961192 94608028983296 140736117897993 140736117898031 140736117898031 140736117903321 0",
+          "io": {
+            "rchar": 0,
+            "wchar": 0,
+            "syscr": 0,
+            "syscw": 0,
+            "read_bytes": 0,
+            "write_bytes": 0,
+            "cancelled_write_bytes": 0
+          }
+        },
+        "2266": {
+          "stat": "2266 (motd-sleeper) S 2262 1 1 0 -1 4194368 35 0 0 0 0 0 0 0 20 0 1 0 555646 2490368 0 18446744073709551615 94608017948672 94608017950789 140736117890640 0 0 0 0 0 0 1 0 0 17 8 0 0 0 0 0 94608017960400 94608017961192 94608028983296 140736117897993 140736117898031 140736117898031 140736117903321 0",
+          "io": {
+            "rchar": 0,
+            "wchar": 0,
+            "syscr": 0,
+            "syscw": 0,
+            "read_bytes": 0,
+            "write_bytes": 0,
+            "cancelled_write_bytes": 0
+          }
+        }
+      },
+      "visible_after": 4003,
+      "workload_after": {
+        "2263": {
+          "stat": "2263 (motd-sleeper) S 2262 1 1 0 -1 4194368 35 0 0 0 0 0 0 0 20 0 1 0 555646 2490368 0 18446744073709551615 94608017948672 94608017950789 140736117890640 0 0 0 0 0 0 1 0 0 17 4 0 0 0 0 0 94608017960400 94608017961192 94608028983296 140736117897993 140736117898031 140736117898031 140736117903321 0",
+          "io": {
+            "rchar": 0,
+            "wchar": 0,
+            "syscr": 0,
+            "syscw": 0,
+            "read_bytes": 0,
+            "write_bytes": 0,
+            "cancelled_write_bytes": 0
+          }
+        },
+        "2264": {
+          "stat": "2264 (motd-sleeper) S 2262 1 1 0 -1 4194368 35 0 0 0 0 0 0 0 20 0 1 0 555646 2490368 0 18446744073709551615 94608017948672 94608017950789 140736117890640 0 0 0 0 0 0 1 0 0 17 7 0 0 0 0 0 94608017960400 94608017961192 94608028983296 140736117897993 140736117898031 140736117898031 140736117903321 0",
+          "io": {
+            "rchar": 0,
+            "wchar": 0,
+            "syscr": 0,
+            "syscw": 0,
+            "read_bytes": 0,
+            "write_bytes": 0,
+            "cancelled_write_bytes": 0
+          }
+        },
+        "2265": {
+          "stat": "2265 (motd-sleeper) S 2262 1 1 0 -1 4194368 35 0 0 0 0 0 0 0 20 0 1 0 555646 2490368 0 18446744073709551615 94608017948672 94608017950789 140736117890640 0 0 0 0 0 0 1 0 0 17 3 0 0 0 0 0 94608017960400 94608017961192 94608028983296 140736117897993 140736117898031 140736117898031 140736117903321 0",
+          "io": {
+            "rchar": 0,
+            "wchar": 0,
+            "syscr": 0,
+            "syscw": 0,
+            "read_bytes": 0,
+            "write_bytes": 0,
+            "cancelled_write_bytes": 0
+          }
+        },
+        "2266": {
+          "stat": "2266 (motd-sleeper) S 2262 1 1 0 -1 4194368 35 0 0 0 0 0 0 0 20 0 1 0 555646 2490368 0 18446744073709551615 94608017948672 94608017950789 140736117890640 0 0 0 0 0 0 1 0 0 17 8 0 0 0 0 0 94608017960400 94608017961192 94608028983296 140736117897993 140736117898031 140736117898031 140736117903321 0",
+          "io": {
+            "rchar": 0,
+            "wchar": 0,
+            "syscr": 0,
+            "syscw": 0,
+            "read_bytes": 0,
+            "write_bytes": 0,
+            "cancelled_write_bytes": 0
+          }
+        }
+      },
+      "elapsed_seconds": 18.46338083699993,
+      "summary": {
+        "Python 3.8.20 K=1": {
+          "n": 50,
+          "p50_ms": 87.32917599999999,
+          "p95_ms": 109.329972,
+          "p99_ms": 125.518089,
+          "min_ms": 80.082083,
+          "max_ms": 125.518089,
+          "exits": [
+            0
+          ],
+          "partial_runs": 0,
+          "complete_io_runs": 50
+        },
+        "Python 3.8.20 K=3": {
+          "n": 50,
+          "p50_ms": 87.582112,
+          "p95_ms": 115.952868,
+          "p99_ms": 130.418166,
+          "min_ms": 79.68107,
+          "max_ms": 130.418166,
+          "exits": [
+            0
+          ],
+          "partial_runs": 0,
+          "complete_io_runs": 50
+        },
+        "Python 3.12.16 K=1": {
+          "n": 50,
+          "p50_ms": 83.6894315,
+          "p95_ms": 98.155478,
+          "p99_ms": 122.867158,
+          "min_ms": 76.042479,
+          "max_ms": 122.867158,
+          "exits": [
+            0
+          ],
+          "partial_runs": 0,
+          "complete_io_runs": 50
+        },
+        "Python 3.12.16 K=3": {
+          "n": 50,
+          "p50_ms": 84.79425,
+          "p95_ms": 118.812303,
+          "p99_ms": 149.242869,
+          "min_ms": 76.167224,
+          "max_ms": 149.242869,
+          "exits": [
+            0
+          ],
+          "partial_runs": 0,
+          "complete_io_runs": 50
+        }
+      }
+    }
+  ],
+  "load_source_sha256": "d4a6e138192677c891252255c752c98f138e9d1b8acb6af0e9bf552c535f7b15",
+  "finished_utc": "2026-12-02T13:16:38Z",
+  "visible_after_all_cleanup": 2
+}

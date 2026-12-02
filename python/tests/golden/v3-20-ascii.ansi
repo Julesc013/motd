@@ -1,0 +1,104 @@
+ [36m+----------------+[0m
+ [36m|[1mInteractive |...|[0m
+ [36m+----------------+[0m
+ Logged as:  [0m
+ workshop@workshop-[0m
+ demo[0m
+ System:     [0m
+ Debian GNU/Linux[0m
+ 13 (trixie) |[0m
+ x86_64 | Bare[0m
+ metal[0m
+ Kernel:     [0m
+ 6.12.0-workshop-fi[0m
+ xture[0m
+ CPU:        [0m
+ Workshop CPU[0m
+ fixture (16[0m
+ logical)[0m
+ Uptime:      3d[0m
+ 14h 02m[0m
+ Network:     eno1[0m
+ 192.0.2.40; eno1[0m
+ 2001:db8::40[0m
+ Load:       [0m
+ 12.80, 10.40, 9.20[0m
+
+ [36m--- Resources ----[0m
+ RAM: 20.0 GiB /[0m
+ 32.0 GiB (62%)[0m
+ Swap: 128.0 MiB /[0m
+ 8.0 GiB (1%)[0m
+ Root /: 64.0 GiB[0m
+ / 500.0 GiB (12%)[0m
+ Disk:       [0m
+ /dev/nvme0n1 4.0[0m
+ TiB[0m
+ Disk:       [0m
+ /dev/sda 512.0 GiB[0m
+
+ [36m--- Services -----[0m
+ [32mSSH:up[0m  [32mFTP:up[0m
+ [32mTFTP:up[0m
+ [33mRDP:inactive[0m
+ [32mSMART:up[0m  [32mSamba:up[0m
+ [32mUFW:up[0m
+ Updates:     14[0m
+ available (3[0m
+ security); local[0m
+ cache[0m
+
+ [36m--- Top CPU % (lif[0m
+ 2520 workshop[0m
+ 790.0% stress-ng[0m
+ 2140 workshop[0m
+ 245.0% fio[0m
+ 2261 workshop[0m
+ 95.0% memtester[0m
+
+ [36m--- Top RAM (RSS M[0m
+ 2261 workshop[0m
+ 8192.0 MiB[0m
+ memtester[0m
+ 2457 technician[0m
+ 6144.0 MiB[0m
+ qemu-system-x86[0m
+ 2140 workshop[0m
+ 1024.0 MiB fio[0m
+
+ [36m--- Top disk I/O ([0m
+ 2140 workshop fio[0m
+   R 180.0 W 120.0[0m
+ R+W 300.0 MiB/s[0m
+ 2510 workshop dd[0m
+   R 0.0 W 150.0[0m
+ R+W 150.0 MiB/s[0m
+ 2308 workshop[0m
+ badblocks[0m
+   R 95.0 W 0.0[0m
+ R+W 95.0 MiB/s[0m
+ [2mCPU/I/O: lifetime[0m
+ [2mavg; I/O coverage[0m
+ [2m6/6; CPU 100%=1[0m
+ [2mlogical CPU[0m
+
+ [36m--- Current sessio[0m
+ workshop pts/0[0m
+ Dec 1 08:15[0m
+   192.0.2.11[0m
+ workshop pts/1[0m
+ 2026-12-01 09:05[0m
+   192.0.2.12[0m
+ technician pts/2[0m
+ 2026-12-01 10:30[0m
+   192.0.2.13[0m
+
+ [36m--- Recent logins [0m
+ [2mworkshop pts/3[0m
+ [2m192.0.2.14 Mon[0m
+ [2mNov 30 16:20 -[0m
+ [2m17:10 (00:50)[0m
+ [33mSIMULATED[0m
+ [33mfixture; not[0m
+ [33mmeasurements from[0m
+ [33myour machine.[0m

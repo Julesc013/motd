@@ -1,0 +1,204 @@
+ [36m+------+[0m
+ [36m|[1mInt...|[0m
+ [36m+------+[0m
+ Logged[0m
+ as:  [0m
+ workshop[0m
+ @worksho[0m
+ p-demo[0m
+ System:[0m
+     [0m
+ Debian[0m
+ GNU/Linu[0m
+ x 13[0m
+ (trixie)[0m
+  |[0m
+ x86_64[0m
+ | Bare[0m
+ metal[0m
+ Kernel:[0m
+     [0m
+ 6.12.0-w[0m
+ orkshop-[0m
+ fixture[0m
+ CPU:   [0m
+     [0m
+ Workshop[0m
+  CPU[0m
+ fixture[0m
+ (16[0m
+ logical)[0m
+ Uptime:[0m
+      3d[0m
+ 14h 02m[0m
+ Network:[0m
+     [0m
+ eno1[0m
+ 192.0.2.[0m
+ 40;[0m
+ eno1[0m
+ 2001:db8[0m
+ ::40[0m
+ Load:  [0m
+     [0m
+ 12.80,[0m
+ 10.40,[0m
+ 9.20[0m
+
+ [36m--- Reso[0m
+ RAM:[0m
+ 20.0[0m
+ GiB /[0m
+ 32.0[0m
+ GiB[0m
+ (62%)[0m
+ Swap:[0m
+ 128.0[0m
+ MiB /[0m
+ 8.0 GiB[0m
+ (1%)[0m
+ Root /:[0m
+ 64.0[0m
+ GiB /[0m
+ 500.0[0m
+ GiB[0m
+ (12%)[0m
+ Disk:  [0m
+     [0m
+ /dev/nvm[0m
+ e0n1[0m
+ 4.0 TiB[0m
+ Disk:  [0m
+     [0m
+ /dev/sda[0m
+  512.0[0m
+ GiB[0m
+
+ [36m--- Serv[0m
+ [32mSSH:up[0m
+ [32mFTP:up[0m
+ [32mTFTP:up[0m
+ [33mRDP:i...[0m
+ [32mSMART:up[0m
+ [32mSamba:up[0m
+ [32mUFW:up[0m
+ Updates:[0m
+      14[0m
+ availabl[0m
+ e (3[0m
+ security[0m
+ );[0m
+ local[0m
+ cache[0m
+
+ [36m--- Top [0m
+ 2520[0m
+ workshop[0m
+  790.0%[0m
+ stress-n[0m
+ g[0m
+ 2140[0m
+ workshop[0m
+  245.0%[0m
+ fio[0m
+ 2261[0m
+ workshop[0m
+  95.0%[0m
+ memteste[0m
+ r[0m
+
+ [36m--- Top [0m
+ 2261[0m
+ workshop[0m
+  8192.0[0m
+ MiB[0m
+ memteste[0m
+ r[0m
+ 2457[0m
+ technici[0m
+ an[0m
+ 6144.0[0m
+ MiB[0m
+ qemu-sys[0m
+ tem-x86[0m
+ 2140[0m
+ workshop[0m
+  1024.0[0m
+ MiB fio[0m
+
+ [36m--- Top [0m
+ 2140[0m
+ workshop[0m
+  fio[0m
+   R[0m
+ 180.0 W[0m
+ 120.0[0m
+ R+W[0m
+ 300.0[0m
+ MiB/s[0m
+ 2510[0m
+ workshop[0m
+  dd[0m
+   R 0.0[0m
+ W 150.0[0m
+ R+W[0m
+ 150.0[0m
+ MiB/s[0m
+ 2308[0m
+ workshop[0m
+  badbloc[0m
+ ks[0m
+   R[0m
+ 95.0 W[0m
+ 0.0 R+W[0m
+ 95.0[0m
+ MiB/s[0m
+ [2mCPU/I/O:[0m
+ [2m lifetim[0m
+ [2me avg;[0m
+ [2mI/O[0m
+ [2mcoverage[0m
+ [2m 6/6;[0m
+ [2mCPU[0m
+ [2m100%=1[0m
+ [2mlogical[0m
+ [2mCPU[0m
+
+ [36m--- Curr[0m
+ workshop[0m
+  pts/0[0m
+ Dec 1[0m
+ 08:15[0m
+   192.0.[0m
+ 2.11[0m
+ workshop[0m
+  pts/1[0m
+ 2026-12-[0m
+ 01 09:05[0m
+   192.0.[0m
+ 2.12[0m
+ technici[0m
+ an[0m
+ pts/2[0m
+ 2026-12-[0m
+ 01 10:30[0m
+   192.0.[0m
+ 2.13[0m
+
+ [36m--- Rece[0m
+ [2mworkshop[0m
+ [2m pts/3[0m
+ [2m192.0.2.[0m
+ [2m14 Mon[0m
+ [2mNov 30[0m
+ [2m16:20 -[0m
+ [2m17:10[0m
+ [2m(00:50)[0m
+ [33mSIMULATE[0m
+ [33mD fixtur[0m
+ [33me; not[0m
+ [33mmeasurem[0m
+ [33ments[0m
+ [33mfrom[0m
+ [33myour[0m
+ [33mmachine.[0m

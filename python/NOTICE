@@ -1,0 +1,18 @@
+Interactive Workshop MOTD V4
+
+The presentation descends from EXT IT GmbH's MOTD, copyright (c) 2026 EXT IT GmbH,
+licensed under the Apache License, Version 2.0.
+Upstream: https://github.com/EXT-IT/motd
+Pinned upstream base: dbeb19c974c09b6c123f85213934988c11119046
+Presentation compatibility reference: Julesc013/motd workshop-v3.0.0-rc.2
+
+Modified for the Interactive workshop in 2026: standalone SSH behavior,
+adaptive geometry, process and session collection, ownership-aware installation,
+Python runtime, configuration validation, performance qualification and tests.
+
+The complete Apache licence accompanies this bundle and is embedded in the
+single Python runtime. Development capture/renderer files retain their own
+SPDX notices. The bundled bitmap font licence is tools/FONT-LICENSE.txt.
+
+Linux procfs documentation and manual pages were consulted for interface
+semantics. No procps or Linux kernel implementation source is embedded here.

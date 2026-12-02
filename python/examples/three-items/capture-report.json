@@ -1,0 +1,141 @@
+{
+  "captured_utc": "2026-12-02T13:11:48.808594+00:00",
+  "data_origin": "SIMULATED WORKSHOP FIXTURE; not measurements from Interactive",
+  "runtime_sha256": "a9a56c9461607c8c578c829e07555e766f2de611c6ab5b26144bf8a71e1bc1cd",
+  "runtime": "workshop-motd.py; Python standard library plus bounded optional system providers",
+  "capture": "real pseudo-terminal, original stdout/stderr bytes retained",
+  "viewport": "final terminal screen after the MOTD completes, without an added prompt",
+  "runs": [
+    {
+      "name": "three-items-80x50",
+      "columns": 80,
+      "rows": 50,
+      "exit_code": 0,
+      "elapsed_seconds": 0.04113,
+      "ansi": "three-items-80x50.ansi",
+      "ansi_sha256": "a78fc66861b0ebafd3ad72c65e9a490eaff1f34adfc68ee9f35a703c479ddce8",
+      "max_logical_line_cells": 78,
+      "plain": false,
+      "ascii": false,
+      "renderer": {
+        "source_sha256": "a78fc66861b0ebafd3ad72c65e9a490eaff1f34adfc68ee9f35a703c479ddce8",
+        "columns": 80,
+        "terminal_rows": 50,
+        "image_rows": 50,
+        "cell_width_px": 12,
+        "cell_height_px": 24,
+        "image_width_px": 960,
+        "image_height_px": 1200,
+        "full_scrollback": false,
+        "scrolled_rows": 0,
+        "total_rows_including_cursor": 45,
+        "cursor_column_0_based": 0,
+        "cursor_row_0_based": 44,
+        "palette": "fixed bundled dark ANSI palette; terminal theme may differ",
+        "font": "DejaVu Sans Mono 20px, normal/bold",
+        "unsupported_glyphs": [],
+        "png": "three-items-80x50.png",
+        "png_sha256": "1c2b4dd8e8127f44e773ef1c4a8d9e0c6df06c995d3698defbd78d9038bb89bd",
+        "screen_text": "three-items-80x50.screen.txt"
+      },
+      "geometry": {
+        "borders": [
+          {
+            "row": 1,
+            "left_margin": 2,
+            "cells": 76
+          },
+          {
+            "row": 3,
+            "left_margin": 2,
+            "cells": 76
+          }
+        ],
+        "full_dividers": [
+          {
+            "row": 12,
+            "left_margin": 2,
+            "cells": 76
+          },
+          {
+            "row": 19,
+            "left_margin": 2,
+            "cells": 76
+          },
+          {
+            "row": 29,
+            "left_margin": 2,
+            "cells": 76
+          },
+          {
+            "row": 36,
+            "left_margin": 2,
+            "cells": 76
+          },
+          {
+            "row": 42,
+            "left_margin": 2,
+            "cells": 76
+          }
+        ]
+      },
+      "light_theme": {
+        "source_sha256": "a78fc66861b0ebafd3ad72c65e9a490eaff1f34adfc68ee9f35a703c479ddce8",
+        "columns": 80,
+        "terminal_rows": 50,
+        "image_rows": 50,
+        "cell_width_px": 12,
+        "cell_height_px": 24,
+        "image_width_px": 960,
+        "image_height_px": 1200,
+        "full_scrollback": false,
+        "scrolled_rows": 0,
+        "total_rows_including_cursor": 45,
+        "cursor_column_0_based": 0,
+        "cursor_row_0_based": 44,
+        "palette": "fixed bundled light ANSI palette; terminal theme may differ",
+        "font": "DejaVu Sans Mono 20px, normal/bold",
+        "unsupported_glyphs": [],
+        "png": "three-items-80x50-light.png",
+        "png_sha256": "7842be4cd3947d6c439711841d74bcd9ebd1137def0d7900e6a924e5bd548469",
+        "screen_text": "three-items-80x50-light.screen.txt"
+      }
+    }
+  ],
+  "fixture_sha256": {
+    "README.md": "393677a347c9c1db7de78e46c3fe59368f0a14f574e300cc18ac62d9643c6dbf",
+    "arch": "aaf631698ae5160ceb04a97681a14887fdcab47cd6e0f163c87485b3b1340b62",
+    "df": "e3dd58c4165e6c96e07639572813b85c767fa72a935bc69af9f9e9e9cfa8aad1",
+    "expected.json": "9bc97679753e1f7ae3fb0805a972447239439601d543e83c7e7823c1545b8964",
+    "ip": "2689d218ae1c016dd5463909a8f0e1c5a247bc7df585485278e66ea0a5a7b5cf",
+    "last": "64086b1d1e6c39c9b27d2627bdc0414d74c74d0abfc4429ffb8e3b5506b79430",
+    "loginctl": "b233b2b53135732766e235b033a1ac9e8d170fb9522ab95d78f8f2f5d999ad9a",
+    "os-release": "55e22a006db3fb6f61d5347896731fb296ddb129489c858da5ab3f268d3403df",
+    "passwd": "17ba60e44c56726668740b4af05d443e49e58fac3e9373f888cbab1321b151cb",
+    "proc/2140/io": "33b0fcf3ab31be6dc6840683e3ffeda96694f30f158c157d58198ac549cbaec0",
+    "proc/2140/stat": "bef6f545830e3420833ca6411f0f55d2e0df2d8302700d12ea77e1ffe614ab14",
+    "proc/2140/status": "fe3d8497150cae059881151336a1248df6c408bf4bd3c10011093d82dd5472cd",
+    "proc/2308/io": "39d7c8ee7aeed829236e3eeaf988d687cac0c1d83d83e8ddb85437555dc27de6",
+    "proc/2308/stat": "9537be254164e69487cfd8e574a24204cf0a0b27fca07a60b0e516e1b7e5a45b",
+    "proc/2308/status": "4ca648ab8fce20e55f8b54bab50de646f0269c5443599c3c8eb4d44bc6bf3a4f",
+    "proc/2510/io": "df8b04c12bfc8e8e62cda3742a30adef5160a14c09cc586f8f1b3e95d367c4f9",
+    "proc/2510/stat": "228c766c0c07c469b846b4c3ce65a45bcbb04f2718c99eb35c1014b3fc7520f4",
+    "proc/2510/status": "d75ea5e1a4d9b665cf2b221f05d82333f2223a9005acad95584dc01396a1ea90",
+    "proc/cpuinfo": "7ef4ebe56fc00ea4289a96890acd4287d48d0375b3cdbb37356994d5d62101db",
+    "proc/loadavg": "bc7f398a79cf96ab9b27bb0ce557a9f625b0dc7134408d850db2e6eec48e3f53",
+    "proc/meminfo": "948081da29a4d31de3f43a5f7031d53e09f6649eba6270d9e5e665b596986fe3",
+    "proc/sys/kernel/hostname": "9dd77394b7ad025d38fb4b2ec667e4ba51f95df130cfe852afc2daf3f24b9383",
+    "proc/sys/kernel/osrelease": "760cbc9b52cff4b3246680e84ef6425e8e0016d70f1e560936d8c689c36a3fe8",
+    "proc/uptime": "104a17e0f3ec60198333d006b53194fba2f112db8d491ffddd3ceead7566c8e9",
+    "ps": "ac04be7b9f7ad49b499f029a164e8793dcc54f1a26d5e35bf3d4b3edc658c515",
+    "services": "197aa4cf5df28903e79b3e5973c1543023f0c372d67b28234e35df06e8b50284",
+    "sys/class/block/nvme0n1/device/model": "40ec2a1c487ca5dd3799104412bc154ee56cc073df1be284579230bb0138deb5",
+    "sys/class/block/nvme0n1/size": "8528d39f97fdd9c9689c4373fe4c7b18f2c3bef6b044a2c4be74b07bf9cd07d8",
+    "sys/class/block/sda/device/model": "60beea9c8074cec53f775e8a97ff904338b8b1986326a18c53fc7ede86ab411a",
+    "sys/class/block/sda/size": "6ca8d2dfdb2484b3436a085985b597b617554bd1051e8677dc140f778ea66592",
+    "updates": "63f10d7d8a02a0a19078faeee468ee746f98e7506cdb35e0487e2efb1052125a",
+    "user": "13204050701932c74c01524a741a6d11e6ca27288f4b9ff19e728d09a34b9edf",
+    "virt": "fcf33dfbe13c2354bf0e1b063f9fb422747a46cee00b7420bceff2b81457b345",
+    "who": "ba114881f6eac2dd0bdba56d75c8d4df3566e9486533ff9617459d82e23247b0"
+  }
+}
