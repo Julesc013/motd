@@ -1,21 +1,21 @@
 # V4 Python postmortem
 
-Qualification date:2 December 2026 UTC /3 December 2026 AEDT. Runtime: `4.0.0-rc.1`.
+Qualification date: 2 December 2026 UTC / 3 December 2026 AEDT. Runtime: `4.0.0-rc.1`.
 
 This report concerns the implemented, tested Python runtime. It distinguishes its measured behavior from earlier exploratory scanners, and from behavior that still requires validation on Interactive's workshop machine. The [benchmark report](BENCHMARKS.md) and [verification report](VERIFICATION.md) contain the detailed evidence, raw-file links and reproduction commands.
 
 ## Outcome
 
-V4 meets the requested packaging and presentation goals: one Python runtime, one small Bash SSH hook, standard-library dependencies only, and the same default V3 RC2 terminal output. The canonical80×50 ANSI transcript and PNG are byte-identical to the released reference. All116 unittest methods pass on real CPython 3.8.20, 3.12.16 and 3.13.5. The real SSH qualification passed 18 checks, with five environmental limitations explicitly recorded rather than passed.
+V4 meets the requested packaging and presentation goals: one Python runtime, one small Bash SSH hook, standard-library dependencies only, and the same default V3 RC2 terminal output. The canonical 80×50 ANSI transcript and PNG are byte-identical to the released reference. All 116 unittest methods pass on real CPython 3.8.20, 3.12.16 and 3.13.5. The real SSH qualification passed 18 checks, with five environmental limitations explicitly recorded rather than passed.
 
-The final stress work includes1,700 full Python invocations through pipes and 100 colour PTY invocations. Every measured Python invocation exited successfully and completed its process collection without the deadline cutting it short. The largest observed time was 267.41 ms in the deliberately contended single-CPU case. This is evidence that Python is sufficient for the tested workloads; it is not a universal upper bound on future scheduling or kernel latency.
+The final stress work includes 1,700 full Python invocations through pipes and 100 colour PTY invocations. Every measured Python invocation exited successfully and completed its process collection without the deadline cutting it short. The largest observed time was 267.41 ms in the deliberately contended single-CPU case. This is evidence that Python is sufficient for the tested workloads; it is not a universal upper bound on future scheduling or kernel latency.
 
-The release keeps the requested priorities: under 50 ms ideal, under 100 ms preferred,400 ms as the design maximum, and 2,000 ms as the actual default collection allowance. Under50 ms was achieved at the median in the small-population cases, not in every run. Default top-three medians were 52.48 ms with 1,000 loaded children and 85.45 ms with 4,000. Contending with two busy workers on one CPU raised the median to 165.09 ms. A hard50 ms guarantee would be an inaccurate description of these results.
+The release keeps the requested priorities: under 50 ms ideal, under 100 ms preferred, 400 ms as the design maximum, and 2,000 ms as the actual default collection allowance. Under 50 ms was achieved at the median in the small-population cases, not in every run. Default top-three medians were 52.48 ms with 1,000 loaded children and 85.45 ms with 4,000. Contending with two busy workers on one CPU raised the median to 165.09 ms. A hard 50 ms guarantee would be an inaccurate description of these results.
 
 The source SHA-256 qualified throughout the final tests is:
 
 ```text
-a 9a56c9461607c8c578c829e07555e766f2de611c6ab5b26144bf8a71e1bc1cd
+a9a56c9461607c8c578c829e07555e766f2de611c6ab5b26144bf8a71e1bc1cd
 ```
 
 ## What stayed the same, and what deliberately changed
@@ -24,16 +24,16 @@ a 9a56c9461607c8c578c829e07555e766f2de611c6ab5b26144bf8a71e1bc1cd
 |---|---|
 | Appearance | Preserve the released RC2 renderer's geometry, colours, labels, ordering and default fixture bytes |
 | Metric meanings | Keep lifetime CPU/storage-I/O averages and current RSS; no sampling pause |
-| Process rows | Default maximum3; only available rows are rendered; configurable1–100 |
+| Process rows | Default maximum 3; only available rows are rendered; configurable 1–100 |
 | Sessions | Preserve conservative provider merging and render every discovered current session |
 | Installation | One Python runtime plus a small Bash gate; backups are inactive recovery material |
-| Timeout |2,000 ms overall; process collection inherits that allowance by default |
+| Timeout | 2,000 ms overall; process collection inherits that allowance by default |
 | Configuration | Literal inline defaults, schema validation, invocation overrides and machine-readable inspection |
 | Collection | Direct procfs CPU/RSS/I/O scan, direct root filesystem stat, terminal-size ioctl |
 | Observation quality | Explicit partial/unreadable observations, no account-name network lookup, no guessed ownership |
 | Management | Safe RC2 literal migration, owned-code integrity, interpreter trust checks, rollback on ordinary failures |
 
-“Same output” means equal observations and equal settings produce the same presentation. Live PIDs, CPU values, account visibility and session registrations change between invocations. V4 also excludes its own observer PID, uses a fresh clock near each process's counters and accepts full unsigned64-bit I/O counters. Those correctness choices are more useful than reproducing incidental observer effects or arithmetic limitations of the Bash implementation.
+“Same output” means equal observations and equal settings produce the same presentation. Live PIDs, CPU values, account visibility and session registrations change between invocations. V4 also excludes its own observer PID, uses a fresh clock near each process's counters and accepts full unsigned 64-bit I/O counters. Those correctness choices are more useful than reproducing incidental observer effects or arithmetic limitations of the Bash implementation.
 
 ## Where the speed came from
 
@@ -60,33 +60,33 @@ The runtime still starts optional standard utilities for information whose stabl
 
 For an exact leader among P arbitrary visible candidates, an unexamined candidate could be the largest. A fresh uncached query must therefore observe the relevant candidates: the information requirement is Ω(P), even when K=1. `top | grep` changes the presentation pipeline, not this requirement. Procps itself reads `/proc`, and its documented CPU percentage is a lifetime average. [ps(1)](https://man7.org/linux/man-pages/man1/ps.1.html)
 
-For this implementation, the selection term is O(PK) in the worst case because a qualifying candidate can shift a bounded list of up to K entries. At the fixed default K=3, that is O(P). Retained ranking storage is O(K), with a separate O(U) local passwd map. Owner observations are bounded by the union of winners, at most3K identities. Rendering grows with output length, and the conservative session merge currently has an O(W×L) worst case for W `who` rows and L logind records. It would be misleading to call every part of the entire application linear.
+For this implementation, the selection term is O(PK) in the worst case because a qualifying candidate can shift a bounded list of up to K entries. At the fixed default K=3, that is O(P). Retained ranking storage is O(K), with a separate O(U) local passwd map. Owner observations are bounded by the union of winners, at most 3K identities. Rendering grows with output length, and the conservative session merge currently has an O(W×L) worst case for W `who` rows and L logind records. It would be misleading to call every part of the entire application linear.
 
 The measured top-one/top-three differences were small and noisy; top one was not consistently faster. That is the expected result when procfs observation and interpreter/provider startup dominate the small ranking list. K=1 is useful for a shorter dashboard, not a reliable order-of-magnitude latency switch. For unusually large K or thousands of session records, a heap or indexed session matching should be considered in Python before changing languages.
 
 ## Performance claims we can make
 
-At1,000 idle children, complete V4 top-three output had a 53.21 ms median, versus504.97 ms for RC2 with its budgets raised to two seconds: a 9.49× median speed ratio for those runs. With the loaded1,000-child case, the complete-result ratio was 10.24×. These are roughly89–90% reductions in elapsed time within that measured scope.
+At 1,000 idle children, complete V4 top-three output had a 53.21 ms median, versus 504.97 ms for RC2 with its budgets raised to two seconds: a 9.49× median speed ratio for those runs. With the loaded 1,000-child case, the complete-result ratio was 10.24×. These are roughly 89–90% reductions in elapsed time within that measured scope.
 
-The original RC2 short-budget runs often returned partial data. Those are not valid complete-result speedup baselines. At4,000 children even the relaxed Bash version sometimes exhausted its allowance, so the report avoids claiming a like-for-like speedup there. At the tiny three-visible-process case, Python's44.64 ms median was actually slower than the relaxed Bash version's39.35 ms. The rewrite primarily improves scalability and predictable collection completeness; it is not universally faster at every population.
+The original RC2 short-budget runs often returned partial data. Those are not valid complete-result speedup baselines. At 4,000 children even the relaxed Bash version sometimes exhausted its allowance, so the report avoids claiming a like-for-like speedup there. At the tiny three-visible-process case, Python's 44.64 ms median was actually slower than the relaxed Bash version's 39.35 ms. The rewrite primarily improves scalability and predictable collection completeness; it is not universally faster at every population.
 
 A descriptive fit to the four idle top-three median points was:
 
 ```text
-T(P) ≈43.088 ms +0.0092313 ms ×P, for the observed P=3..4003 range.
+T(P) ≈ 43.088 ms + 0.0092313 ms × P, for the observed P=3..4003 range.
 ```
 
 The fit is an environment-specific summary, not a sizing guarantee or permission to extrapolate to 100,000 processes. Interpreter builds, scheduler contention, permissions, provider behavior, CPU architecture and filesystem/accounting implementation affect the constants. The final report includes per-stage observations separately from the normal uninstrumented timings. [Raw summary](evidence/benchmark-summary.json)
 
-The actual colour80×50 PTY experiment at 1,000 loaded children had a 53.71 ms median,69.92 ms P95,74.04 ms P99 and 77.97 ms maximum across 100 runs. A separate actual SSH experiment measured a 52.99 ms median paired addition for the MOTD across ten alternating connections. That SSH experiment used a small private PID namespace and disabled PAM; it is not a measurement of the workshop's real authentication path under a 4,000-process load. [SSH evidence](evidence/integration-ssh.json)
+The actual colour 80×50 PTY experiment at 1,000 loaded children had a 53.71 ms median, 69.92 ms P95, 74.04 ms P99 and 77.97 ms maximum across 100 runs. A separate actual SSH experiment measured a 52.99 ms median paired addition for the MOTD across ten alternating connections. That SSH experiment used a small private PID namespace and disabled PAM; it is not a measurement of the workshop's real authentication path under a 4,000-process load. [SSH evidence](evidence/integration-ssh.json)
 
 ## Why Python 3.8 remains the compatibility floor
 
-The same runtime passed actual3.8.20, 3.12.16 and 3.13.5 tests. The final version comparison found no large performance advantage that required excluding3.8: top-three medians at 1,000 idle children were 51.42 ms on3.8 and 53.05 ms on3.12; the separate primary3.13 sweep measured53.21 ms. At4,000, the respective medians were 87.58,84.79 and 79.88 ms. These were different interpreter builds and separate sweeps, so they do not isolate language-version causality.
+The same runtime passed actual 3.8.20, 3.12.16 and 3.13.5 tests. The final version comparison found no large performance advantage that required excluding 3.8: top-three medians at 1,000 idle children were 51.42 ms on 3.8 and 53.05 ms on 3.12; the separate primary 3.13 sweep measured 53.21 ms. At 4,000, the respective medians were 87.58, 84.79 and 79.88 ms. These were different interpreter builds and separate sweeps, so they do not isolate language-version causality.
 
 Python's maintainers document startup and runtime improvements in newer CPython releases, including frozen core imports in 3.11. Those improvements can matter for short programs, but a generic Python benchmark percentage is not a benchmark of this MOTD. We tested the complete invocation rather than raising the floor based on a general claim. [Python 3.11 performance changes](https://docs.python.org/3.11/whatsnew/3.11.html#faster-cpython)
 
-Compatibility is separate from operational support. Upstream3.8 is end-of-life; do not install or downgrade to it just to run this program. Use the maintained Python provided by the target distribution. The workshop's Debian13 system Python is an appropriate default. The floor records what the source and tests support, not an endorsement of an obsolete runtime. [Official lifecycle](https://devguide.python.org/versions/)
+Compatibility is separate from operational support. Upstream 3.8 is end-of-life; do not install or downgrade to it just to run this program. Use the maintained Python provided by the target distribution. The workshop's Debian 13 system Python is an appropriate default. The floor records what the source and tests support, not an endorsement of an obsolete runtime. [Official lifecycle](https://devguide.python.org/versions/)
 
 ## Mistakes caught before release
 
@@ -103,6 +103,8 @@ Independent review and regression tests found concrete issues during implementat
 | A root-owned hook could retain a user-writable Python interpreter path | Require a root-owned non-writable executable and parent chain for production installation |
 | A zero recent-login limit did not skip the provider; larger limits still requested only 12 records | Honor zero and scale the provider request while retaining the default behavior |
 | Docker detail could inherit a remote client context | Pin an explicit local Unix socket and remove conflicting Docker environment selectors |
+
+The first hosted release run also exposed a CI setup mistake: `ubuntu-latest` had moved to Ubuntu 26.04, for which `actions/setup-python` had no Python 3.8 build. The 3.8 job failed before running tests; the 3.11–3.14 jobs and preview passed, and the publication gate correctly skipped the release. The correction pins only the 3.8 matrix leg to `ubuntu-22.04`, whose x64 Python 3.8.18 artifact was verified in the official manifest. Release metadata records `build_revision: 2` to request a fresh gated run without changing the version, tag or qualified runtime. [Failed run](https://github.com/Julesc013/motd/actions/runs/46893010166) · [Official interpreter manifest](https://github.com/actions/python-versions/blob/main/versions-manifest.json)
 
 The review also corrected evidence descriptions. A Python process visible in a live capture was not proven to be the MOTD itself; the collector explicitly excludes its own PID, while the capture harness can remain visible. Python 3.8.20 includes a backported integer-string digit limit, so we did not describe that version as lacking it. Explicit input bounds remain valuable for deterministic parsing.
 

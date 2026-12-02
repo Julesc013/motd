@@ -80,11 +80,11 @@ Try changes for one invocation:
 
 | Setting / option | Default | Meaning |
 |---|---:|---|
-| `TOP_COUNT` / `--top` | `3` | Maximum CPU, RAM and combined read+write I/O leaders;1–100 |
-| `TOTAL_BUDGET_MS` / `--timeout-ms` | `2000` | Cooperative collection allowance;0 disables the overall deadline |
+| `TOP_COUNT` / `--top` | `3` | Maximum CPU, RAM and combined read+write I/O leaders; 1–100 |
+| `TOTAL_BUDGET_MS` / `--timeout-ms` | `2000` | Cooperative collection allowance; 0 disables the overall deadline |
 | `PROCESS_BUDGET_MS` | `0` | Inherit the remaining overall allowance; a positive value sets a separate process cap |
 | `PROBE_TIMEOUT_MS` | `2000` | Each optional command's cap, further limited by the overall remainder |
-| `RECENT_COUNT` | `3` | Historical login rows;0–100; current sessions remain uncapped |
+| `RECENT_COUNT` | `3` | Historical login rows; 0–100; current sessions remain uncapped |
 | `COMPANY_NAME`, `MOTD_SUBTITLE` | Interactive, Workshop | Header text |
 | `MARGIN`, `MAX_WIDTH` | `2`, `160` | Shared geometry; narrow terminals reduce the margin |
 | `COLOR`, `UNICODE` | `auto` | `auto`, `always`, `never`; `--plain`/`--ascii` select `never` |
@@ -104,11 +104,11 @@ To disable the overall deadline explicitly:
 /usr/bin/python3 -I -S /usr/local/bin/workshop-motd.py --show --timeout-ms 0
 ```
 
-With the default `PROCESS_BUDGET_MS=0`, this also removes the process scan's deadline. Optional commands retain their separate2-second probe limit. On an installation with an intentionally customized positive process cap, set `--set PROCESS_BUDGET_MS=0` too if you want that cap removed.
+With the default `PROCESS_BUDGET_MS=0`, this also removes the process scan's deadline. Optional commands retain their separate 2-second probe limit. On an installation with an intentionally customized positive process cap, set `--set PROCESS_BUDGET_MS=0` too if you want that cap removed.
 
 ## What the numbers mean
 
-CPU percentage is cumulative user+system CPU time divided by process age.100% means one logical CPU; multithreaded processes may exceed it. Storage I/O is cumulative `read_bytes` and `write_bytes` divided by process age, ranked by their sum. RAM is the kernel's current RSS count. There are no sampling sleeps or background measurements. A process that recently changed behavior can therefore differ from its lifetime average. The labels retain that distinction. Linux documents the fields and their limits in [proc_pid_stat(5)](https://man7.org/linux/man-pages/man5/proc_pid_stat.5.html) and [proc_pid_io(5)](https://man7.org/linux/man-pages/man5/proc_pid_io.5.html).
+CPU percentage is cumulative user+system CPU time divided by process age. 100% means one logical CPU; multithreaded processes may exceed it. Storage I/O is cumulative `read_bytes` and `write_bytes` divided by process age, ranked by their sum. RAM is the kernel's current RSS count. There are no sampling sleeps or background measurements. A process that recently changed behavior can therefore differ from its lifetime average. The labels retain that distinction. Linux documents the fields and their limits in [proc_pid_stat(5)](https://man7.org/linux/man-pages/man5/proc_pid_stat.5.html) and [proc_pid_io(5)](https://man7.org/linux/man-pages/man5/proc_pid_io.5.html).
 
 The process scan inspects every visible process even for `--top 1`. Only retained winners need owner lookup and final text formatting. The runtime excludes its own PID from the leaders. Numeric UIDs are retained when a name is absent from local `/etc/passwd`; it does not call network-backed account lookup services.
 
@@ -120,7 +120,7 @@ Root filesystem usage is separate from whole-device capacity. A disk's full capa
 
 ## V3 migration and removal
 
-The installer recognizes the released V3 RC2 runtime, checks its code independently of editable settings, and migrates literal company defaults without executing the Bash source. The old default 400/200/150 ms caps become2000 ms overall, inherited process allowance, and 2000 ms per probe. Explicit nondefault values are preserved. Computed shell settings need manual translation to literal Python values and are refused before publication.
+The installer recognizes the released V3 RC2 runtime, checks its code independently of editable settings, and migrates literal company defaults without executing the Bash source. The old default 400/200/150 ms caps become 2000 ms overall, inherited process allowance, and 2000 ms per probe. Explicit nondefault values are preserved. Computed shell settings need manual translation to literal Python values and are refused before publication.
 
 An older multi-file extension must first be migrated using its reviewed V3 installer. V4 refuses to overlay another automatic greeting whose ownership it cannot establish.
 

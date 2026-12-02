@@ -35,7 +35,8 @@ jobs:
           fi
 
   verify:
-    runs-on: ubuntu-latest
+    # Python 3.8 has an official Ubuntu 22.04 build; ubuntu-latest moved to 26.04.
+    runs-on: ${{ matrix.python == '3.8' && 'ubuntu-22.04' || 'ubuntu-latest' }}
     timeout-minutes: 10
     strategy:
       fail-fast: false

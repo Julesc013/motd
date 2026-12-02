@@ -1,5 +1,6 @@
 {
   "version": "4.0.0-rc.1",
+  "build_revision": 2,
   "tag": "workshop-v4.0.0-rc.1",
   "prerelease": true,
   "runtime_sha256": "a9a56c9461607c8c578c829e07555e766f2de611c6ab5b26144bf8a71e1bc1cd",
