@@ -1,0 +1,22 @@
+{
+  "baseline_tag": "workshop-v3.0.0-rc.1",
+  "baseline_sha256": "2b0e0c5722c0ce720ef56e8218d82a5ca158b45f06008d62b96595b95ffc2860",
+  "runtime_sha256": "b87765dbc846ed8e38dcf957c247635a889d7e64c787660becb0662fe52cef76",
+  "baseline": {
+    "bytes": 82169,
+    "lines": 1511,
+    "body_bytes": 70426,
+    "body_lines": 1310,
+    "licence_bytes": 11743,
+    "licence_lines": 201
+  },
+  "candidate": {
+    "bytes": 84426,
+    "lines": 1553,
+    "body_bytes": 72683,
+    "body_lines": 1352,
+    "licence_bytes": 11743,
+    "licence_lines": 201
+  },
+  "interpretation": "Removed unused state and duplicate rendering logic; added fallback, validation and faster ranking. The complete runtime is larger, not smaller. Licence unchanged."
+}

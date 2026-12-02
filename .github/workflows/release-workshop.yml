@@ -43,6 +43,8 @@ jobs:
           python3 standalone/tests/test-processes.py
           python3 standalone/tests/test-v3-collectors.py
           python3 standalone/tests/test-v3-display.py
+          python3 standalone/tests/test-adaptive.py
+          python3 standalone/tests/test-system.py
 
       - name: Reproduce the reviewed terminal fixture
         shell: bash

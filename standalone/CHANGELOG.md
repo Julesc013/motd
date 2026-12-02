@@ -1,5 +1,20 @@
 # Changelog
 
+## 3.0.0-rc.2 — 2026-12-02 UTC
+
+Prerelease tag: `workshop-v3.0.0-rc.2`, source branch: `new`.
+
+- Added `--top N` (1–10, default three) for a temporary process-table maximum. Persistent company configuration remains the inline `TOP_COUNT` setting. All session rows remain uncapped.
+- Preserved actual process row counts and known zero measurements. Empty tables have no headings or padding; unavailable process observations produce one available-viewer hint, while missing/partial I/O can offer `iotop` or the script's diagnostic command. Suggestions never execute automatically, and disabled panels generate no hints.
+- Collapsed empty sessions into one explicit status line distinguishing provider-reported emptiness from unavailable sources. Added 0/1/2/3-process previews at 80×50 and regression coverage for up to 30 sessions, independent of process limits.
+- Rejected process candidates below the ranking cutoff before name sanitisation/formatting; skipped disabled metrics; checked I/O readability before opening identity/status files. Preserved complete CPU/RAM candidate enumeration, deterministic ties, both I/O identity checks, numeric bounds and partial-coverage reporting.
+- Counted logical CPUs from the kernel's short `cpuN` prefix and stopped CPU-model parsing at the first nonempty model. Retained full `cpuinfo` fallback, sparse CPU IDs and hardware-disabled behaviour without a new subprocess.
+- Removed unused state and consolidated duplicate I/O rendering loops. New validation and fallback behaviour outweigh these deletions: the complete runtime is slightly larger, not smaller. Timing and source-size comparisons are recorded in the release evidence.
+- Bounded width strings before arithmetic to prevent integer wraparound, normalised leading-zero warning thresholds to decimal, and handled reversed/invalid thresholds with safe defaults. A disappearing process-status file no longer emits an open error.
+- Added adaptive, system-parser and process-ranking regressions; reran the existing installation, SSH, terminal-capability and real workload checks against the final runtime. Updated the release workflow to execute the new portable suites.
+
+The observation model, SSH-only policy and single installed Bash artifact are unchanged. CPU/I/O remain lifetime averages; I/O visibility depends on permissions. The collection budget is cooperative and does not cap total elapsed runtime on large process lists. Measured same-host comparisons and raw samples are included; no new measurements were taken on Interactive's machine.
+
 ## 3.0.0-rc.1 — 2026-12-02 UTC
 
 Prerelease tag: `workshop-v3.0.0-rc.1`, source branch: `new`. This version applies to the `standalone/` Bash component, independently of the repository's configurator.

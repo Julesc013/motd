@@ -1,24 +1,33 @@
 test_age_is_refreshed_near_later_io_observation (__main__.ProcessTests.test_age_is_refreshed_near_later_io_observation) ... ok
 test_budget_keeps_cpu_ram_complete_and_marks_io_partial (__main__.ProcessTests.test_budget_keeps_cpu_ram_complete_and_marks_io_partial) ... ok
 test_clock_ticks_other_than_100 (__main__.ProcessTests.test_clock_ticks_other_than_100) ... ok
+test_disabled_cpu_and_ram_skip_their_ranking (__main__.ProcessTests.test_disabled_cpu_and_ram_skip_their_ranking) ... ok
 test_disabled_io_does_not_read_counters_or_launch_getconf (__main__.ProcessTests.test_disabled_io_does_not_read_counters_or_launch_getconf) ... ok
+test_each_feature_combination_only_collects_enabled_metrics (__main__.ProcessTests.test_each_feature_combination_only_collects_enabled_metrics) ... ok
+test_empty_and_underfilled_tables_keep_only_observed_rows (__main__.ProcessTests.test_empty_and_underfilled_tables_keep_only_observed_rows) ... ok
 test_fixture_process_with_current_shell_pid_is_not_dropped (__main__.ProcessTests.test_fixture_process_with_current_shell_pid_is_not_dropped) ... ok
+test_invalid_rss_never_enters_numeric_arithmetic (__main__.ProcessTests.test_invalid_rss_never_enters_numeric_arithmetic) ... ok
 test_known_independent_rankings_and_exact_units (__main__.ProcessTests.test_known_independent_rankings_and_exact_units) ... ok
+test_late_cpu_ram_io_leader_is_not_skipped_by_small_cap (__main__.ProcessTests.test_late_cpu_ram_io_leader_is_not_skipped_by_small_cap) ... ok
 test_malformed_or_overflowing_io_is_unknown (__main__.ProcessTests.test_malformed_or_overflowing_io_is_unknown) ... ok
 test_missing_process_is_not_fatal (__main__.ProcessTests.test_missing_process_is_not_fatal) ... ok
 test_missing_ps_is_unknown_and_silent (__main__.ProcessTests.test_missing_ps_is_unknown_and_silent) ... ok
+test_missing_status_is_silent_and_keeps_io_owner_unknown (__main__.ProcessTests.test_missing_status_is_silent_and_keeps_io_owner_unknown) ... ok
 test_near_limit_counter_avoids_multiplication_overflow (__main__.ProcessTests.test_near_limit_counter_avoids_multiplication_overflow) ... ok
 test_one_leader_mode (__main__.ProcessTests.test_one_leader_mode) ... ok
+test_one_two_three_caps_keep_the_true_leaders (__main__.ProcessTests.test_one_two_three_caps_keep_the_true_leaders) ... ok
 test_parentheses_newlines_controls_and_pipes_are_sanitised (__main__.ProcessTests.test_parentheses_newlines_controls_and_pipes_are_sanitised) ... ok
 test_permissions_and_real_zero_are_distinct (__main__.ProcessTests.test_permissions_and_real_zero_are_distinct) ... ok
 test_pid_reused_after_ps_uses_fresh_io_name_and_owner (__main__.ProcessTests.test_pid_reused_after_ps_uses_fresh_io_name_and_owner) ... ok
 test_pid_reused_during_io_is_rejected (__main__.ProcessTests.test_pid_reused_during_io_is_rejected) ... ok
 test_short_process_uses_real_fractional_age (__main__.ProcessTests.test_short_process_uses_real_fractional_age) ... ok
+test_ties_keep_lowest_pids_independent_of_observation_order (__main__.ProcessTests.test_ties_keep_lowest_pids_independent_of_observation_order) ... ok
 test_unknown_local_uid_keeps_numeric_owner (__main__.ProcessTests.test_unknown_local_uid_keeps_numeric_owner) ... ok
+test_unreadable_io_does_not_read_stat_or_status (__main__.ProcessTests.test_unreadable_io_does_not_read_stat_or_status) ... ok
 test_zero_io_counters_are_valid (__main__.ProcessTests.test_zero_io_counters_are_valid) ... ok
 test_zero_or_future_age_is_unknown (__main__.ProcessTests.test_zero_or_future_age_is_unknown) ... ok
 
 ----------------------------------------------------------------------
-Ran 19 tests in 0.292s
+Ran 28 tests in 0.437s
 
 OK

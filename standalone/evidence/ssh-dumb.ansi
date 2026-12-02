@@ -5,20 +5,20 @@
   System:      Debian GNU/Linux 13 (trixie) | x86_64 | container-other
   Kernel:      6.18.64
   CPU:         Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz (9 logical)
-  Uptime:      0d 01h 07m
+  Uptime:      0d 02h 20m
   Network:     unavailable or no relevant address
-  Load:        0.16, 0.08, 0.03
+  Load:        0.10, 0.14, 0.09
 
   --- Resources --------------------------------------------------------------
-  RAM          818.8 MiB / 9.7 GiB       ##..............................   8%
+  RAM          848.5 MiB / 9.7 GiB       ##..............................   8%
   Swap:        none configured
   Root /       0 B / 4.8 GiB             ................................   0%
 
   --- CPU % (lifetime avg) ------------  --- RAM (RSS MiB) -------------------
       PID USER        CPU% COMMAND           PID USER         MiB COMMAND     
-        1 agent        0.0 bwrap             118 agent        5.4 sshd-session
-        2 agent        0.0 sshd                2 agent        4.2 sshd        
-      118 agent        0.0 sshd-session      120 agent        2.6 sshd-session
+      118 agent       11.1 sshd-session      118 agent        5.4 sshd-session
+        1 agent        0.0 bwrap               2 agent        4.2 sshd        
+        2 agent        0.0 sshd              120 agent        2.6 sshd-session
 
   --- Top disk I/O (lifetime avg MiB/s) --------------------------------------
       PID USER        READ/s   WRITE/s     R+W/s COMMAND

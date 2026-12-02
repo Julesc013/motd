@@ -5,31 +5,31 @@
   System:      Debian GNU/Linux 13 (trixie) | x86_64 | container-other          
   Kernel:      6.18.64                                                          
   CPU:         Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz (9 logical)        
-  Uptime:      0d 01h 08m                                                       
+  Uptime:      0d 02h 23m                                                       
   Network:     unavailable or no relevant address                               
-  Load:        0.52, 0.19, 0.07                                                 
+  Load:        0.11, 0.14, 0.10                                                 
                                                                                 
   ─── Resources ──────────────────────────────────────────────────────────────  
-  RAM          898.9 MiB / 9.7 GiB       ██░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░   9%  
+  RAM          873.9 MiB / 9.7 GiB       ██░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░   8%  
   Swap:        none configured                                                  
   Root /       0 B / 4.8 GiB             ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░   0%  
                                                                                 
   ─── CPU % (lifetime avg) ────────────  ─── RAM (RSS MiB) ───────────────────  
       PID USER        CPU% COMMAND           PID USER         MiB COMMAND       
-     6191 agent       98.5 motd-cpu-...     6191 agent       22.8 motd-cpu-...  
-     6192 agent       12.6 motd-writ...        2 agent       14.3 python3       
-        2 agent        0.1 python3          6192 agent        7.8 motd-writ...  
+        5 agent       98.4 motd-cpu-...        5 agent       22.8 motd-cpu-...  
+        2 agent        9.7 python3             2 agent       14.3 python3       
+        6 agent        8.7 motd-writ...        6 agent        7.8 motd-writ...  
                                                                                 
   ─── Top disk I/O (lifetime avg MiB/s) ──────────────────────────────────────  
       PID USER        READ/s   WRITE/s     R+W/s COMMAND                        
-     6192 agent          0.0      25.0      25.0 motd-write-test                
+        6 agent          0.0      26.6      26.6 motd-write-test                
         2 agent          0.0       0.0       0.0 python3                        
         1 agent          0.0       0.0       0.0 codex                          
   CPU/I/O: lifetime avg; I/O coverage 4/4; CPU 100%=1 logical CPU               
+  Sessions:    none reported (who; logind unavailable)                          
                                                                                 
-  ─── Current sessions (0; who; logind unavailable) ──────────────────────────  
-  USER         TTY          LOGIN              SOURCE                           
-  No session rows reported.                                                     
+                                                                                
+                                                                                
                                                                                 
                                                                                 
                                                                                 

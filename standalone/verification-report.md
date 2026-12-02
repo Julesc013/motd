@@ -1,52 +1,65 @@
-# Workshop MOTD 3.0.0-rc.1 — verification report
+# Workshop MOTD 3.0.0-rc.2 — verification report
 
-Qualified **2026-12-02 UTC / AEDT** against the supplied V2 screenshot and terminal notes, in an isolated execution environment. Interactive's workshop host was not accessed.
+Qualified **2026-12-02 UTC / AEDT** in the isolated execution environment described below. This release covers the requested variable process sections, uncapped sessions, actionable fallback commands and measured performance refinements. Interactive's workshop host was not accessed.
 
 Final runtime SHA-256:
 
 ```text
-2b0e0c5722c0ce720ef56e8218d82a5ca158b45f06008d62b96595b95ffc2860
+b87765dbc846ed8e38dcf957c247635a889d7e64c787660becb0662fe52cef76
 ```
 
 ## Result
 
-**139 checks passed, no recorded failures, five integration checks blocked by the environment.** Blocked checks are not counted as passes. The source remained unchanged during final integration, benchmarking and captures. Each report identifies the runtime hash or, for the isolated live process check, the exact extracted collector hash.
+**175 checks passed, 0 failed, and 5 integration checks were blocked by the environment.** Blocked checks are not counted as passes. Runtime and test source hashes remained unchanged throughout the final qualification. The same runtime hash identifies the final benchmark and terminal captures.
 
-| Group | Passed | Record |
-|---|---:|---|
-| Runtime contracts | 26 | [evidence](evidence/runtime.json) |
-| Process collector fixtures | 19 | [evidence](evidence/processes.json) |
-| V3 collector/session regressions | 20 | [evidence](evidence/v3-collectors.json) |
-| V3 display/storage/service regressions | 12 | [evidence](evidence/v3-display.json) |
-| V3 isolated startup/installer regressions | 17 | [evidence](evidence/v3-startup.json) |
-| Real same-user CPU/RAM/I/O workload checks | 8 | [evidence](evidence/processes-live.json) |
-| Installation and real SSH integration | 37 | [evidence](evidence/integration.json) |
+| Group | Passed | Blocked | Evidence |
+|---|---:|---:|---|
+| Runtime contracts | 28 | 0 | [record](evidence/runtime.json) |
+| Process collector fixtures | 28 | 0 | [record](evidence/processes.json) |
+| V3 collector/session regressions | 20 | 0 | [record](evidence/v3-collectors.json) |
+| V3 display/storage/service regressions | 12 | 0 | [record](evidence/v3-display.json) |
+| V3 isolated startup/installer regressions | 17 | 0 | [record](evidence/v3-startup.json) |
+| Adaptive rows and actionable fallbacks | 17 | 0 | [record](evidence/adaptive.json) |
+| System CPU collection regressions | 8 | 0 | [record](evidence/system.json) |
+| Real same-user CPU/RAM/I/O workload checks | 8 | 0 | [record](evidence/processes-live.json) |
+| Installation and real SSH integration | 37 | 5 | [record](evidence/integration.json) |
 
-The 94 unit/regression tests include 50 new V3 cases. The eight live checks and 37 integration checks are separate groups. Installation subchecks are already included in the integration count, not counted twice.
+There are 130 unit/regression tests, eight live workload checks and 37 installation/SSH integration checks. This is 36 additional regression checks over RC1. Installation subchecks are already included in the integration total. Bash syntax validation also passed. The tests ran as ordinary UID 1000; permission fixtures were not skipped by running as host root. See [qualification.json](evidence/qualification.json) and the matching `final-test-*.log` files for executed commands, versions, boundaries and per-suite results.
 
-## Reproduced V2 defects and corrections
+## RC2 behaviour and boundary coverage
 
-**Process starvation:** V2 collected its process snapshot after optional system, session and service probes. The supplied capture explicitly reports that the budget expired first. V3 performs its single `ps` observation first in a 200 ms process allowance within the existing 400 ms overall allowance. `ps` itself remains bounded to at most 150 ms. I/O collection stops at its allowance; CPU/RAM ranking completes from the captured rows. A regression invokes real deliberately slow provider commands and confirms that actual processes were collected before their timeouts. No production sampling sleep, daemon or persistent cache was added.
+| Input or condition | Verified result |
+|---|---|
+| One, two or three observed processes; default maximum three | Exactly that many rows per available metric, without whole placeholder rows |
+| More candidates than the configured limit | Independently ranked CPU, RAM and combined I/O leaders; limits 1, 2, 3 and 10 checked |
+| Strongest candidate last; equal-score candidates | Late leaders retained; ties have stable lower-PID ordering |
+| CPU/RAM sections of different lengths | Paired panel uses only the longer actual row count |
+| Missing snapshot, deliberately timed-out snapshot, or successful empty snapshot | Empty tables/headings omitted; concise command hint; no automatic viewer execution |
+| Known zero CPU/I/O counters | Zero remains a real row, not unavailable data |
+| Unreadable or partial I/O | Valid CPU/RAM retained; readable I/O subset labelled with coverage; inspection hint offered |
+| All eight CPU/RAM/I/O enable combinations | Disabled metric rankings and hints skipped |
+| Zero, one, two, three or 30 sessions with process limit one | All available session rows retained; empty sources distinguished from unavailable providers |
+| Unusual terminal widths and colour capabilities | Width-safe text, shared header/divider geometry, ASCII/plain/NO_COLOR/dumb-terminal fallbacks |
+| Huge width integers; decimal leading-zero or reversed thresholds | Validated before arithmetic; rejected CLI values or documented safe configuration defaults |
+| Missing CPU model/count files; sparse CPU IDs; empty model fields | First nonempty model and kernel count retained; full cpuinfo fallback remains |
+| Hardware section disabled | CPU source files are not opened, verified with blocking FIFO fixtures |
+| Missing process status or changed PID birth ticks | Quiet unknown owner or rejected raced record, preserving identity checks and numeric guards |
 
-**Session column shifts and duplicates:** tests reproduce `user sshd pts/1 Dec 2 HH:MM (host)`, ISO dates, absent logind TTY, graphical seat/display records, current SSH fallback and separate shared-account sessions. Records are merged one-to-one using terminal identity or matching login time/source metadata. Explicit different years remain distinct. No-PTY sessions retain their multiplicity. Malformed provider rows are reported as partial, not converted into invented sessions. Addresses in fixtures use documentation ranges; the supplied private terminal log is not included in this repository.
+The process maximum is a display/ranking limit, not permission to inspect only the first few PIDs. CPU/RAM still consider every valid row from the one captured `ps` observation. I/O is ranked over the readable subset reached within its allowance. Sessions are never limited by `TOP_COUNT`.
 
-**Mountpoint clutter:** only root filesystem usage is retained. Whole-device capacity comes from kernel sysfs sector counts, with partitions, firmware pseudo-filesystems, loop/RAM/software-mapped devices, empty media and hidden NVMe path devices excluded. Tests cover SATA, NVMe, guest block devices, MMC, a 4K logical sector device, invalid sizes, overflow, missing attributes and unmounted drives. `Root /` usage is independent of whole-disk capacity. Hardware RAID and VM backing drives cannot be resolved from this inventory; names are OS-visible whole devices. This execution environment exposes no live `/sys/class/block` tree, so inventory qualification uses synthetic sysfs fixtures.
+RC1's session-format, conservative deduplication, whole-disk inventory, required-service state, startup inspection, profile ownership and migration regressions were rerun. Root filesystem usage remains independent from whole-disk capacity. Systemd state describes a unit, not a network connection or drive-health test. Optional unknown providers do not become healthy or zero.
 
-**Empty panels:** unavailable optional process, service, update and history observations create no empty headings or dash rows. Known zero CPU/I/O or cached update counts remain valid observations. Required service failures/unknown states remain explicit. Provider reasons move to `--profile`/`--doctor`; hidden means unavailable or absent, not healthy. Service state values are validated before terminal rendering.
+## Lifecycle and SSH scope
 
-**Profile integration and Fastfetch:** the installer recognizes Debian 13's `run-parts` profile dispatch without demanding a trailing slash. It preserves the earlier explicit source line in the notes. Nonstandard profiles get an exact owned fallback. `--doctor` finds references in known startup files without executing or printing their contents. Fastfetch suppression is an explicit install option, with an undo option; normal local calls and noninteractive commands remain unaffected. This mechanism does not intercept absolute paths, `command`/`env` bypasses, aliases/redefinitions, arbitrary indirect scripts, or pre-shell/PAM calls.
+Installer writes ran inside private `bwrap` system directories and a user namespace, with the host root read-only. Tests cover fresh/repeated installation, exact runtime bytes and root:root/0644 mode, prior-file backups, uninstall, unrelated profile text, missing final newlines, edited/duplicate owned blocks, symlinks, invalid syntax, earlier-package digests and service-retirement failure. A fault injection verifies the explicit partial-change report after runtime publication. Each file replacement is staged; the combined runtime/profile update is not an atomic multi-file transaction.
 
-## Lifecycle and SSH evidence
+An ephemeral loopback OpenSSH server verified independent interactive logins, one greeting each, caller shell-state preservation, quiet local/nested shells, quiet ordinary and forced-TTY remote commands, current-session fallback, dumb terminals, `NO_COLOR`, and byte-exact SFTP and legacy SCP transfers. It used `UsePAM=no`: actual workshop PAM integration remains unverified. Legacy installer service-retirement calls are mocked; the real SSH protocol is exercised.
 
-All installation writes occurred inside private `bwrap` system directories and a user namespace. Tests cover fresh install, reinstallation, previous runtime/profile backups, exact-byte replacement, ownership/mode, uninstall, preserving unrelated text including a missing final newline, changed/duplicate owned blocks, symlinks, invalid syntax, old package ownership/digests and failed service retirement. A fault injection after runtime publication verifies the explicit partial-change error and recovery backup. File replacement is atomic per path; the multi-file installation is not an atomic transaction. Real-host profile files were not changed.
-
-An ephemeral loopback OpenSSH server verified independent interactive connections, exactly one greeting each, caller shell-state preservation, current-session fallback, quiet local and nested shells, quiet ordinary and forced-TTY commands, `TERM=dumb`, `NO_COLOR`, and byte-exact SFTP and legacy SCP round trips. The server used `UsePAM=no`; actual workshop PAM integration is unverified. Legacy service retirement calls are mocked because this environment is not a systemd PID 1 host.
-
-Five blocked cases: two ControlMaster cases could not create their Unix control socket; `rsync`, `tmux` and `screen` were unavailable. ShellCheck was unavailable. `strace` was installed but `PTRACE_TRACEME` was denied, so no process-spawn or syscall count is claimed.
+Five checks remain blocked: two ControlMaster cases could not create their Unix control socket, and rsync/tmux/screen were unavailable. ShellCheck was also unavailable. `strace` was denied `PTRACE_TRACEME`, so no fork/syscall count is claimed. The same-user live CPU/RAM/I/O children and 16 MiB scratch file were bounded and cleaned up; this does not establish cross-UID visibility or sustained device bandwidth.
 
 ## Actual terminal previews
 
-The shipped Bash file was executed in real pseudo-terminals; original ANSI bytes are retained. The PNG renderer uses those terminal cells, a bundled font and fixed dark/light ANSI palettes. The main fixture and light preview, plus the live workload preview, were visually inspected. Header and full-width dividers align to the same two-cell margin and 76-cell content width at 80 columns. There are no unsupported glyphs, non-SGR control sequences or lines wider than the terminal.
+The delivered Bash file ran in real pseudo-terminals. Original ANSI bytes, full text, final screen text and fixed-palette PNG rasterizations are retained. Main dark/light, one-row, two-row, missing-snapshot and bounded-live images were visually reviewed; [visual-review.json](evidence/visual-review.json) binds observations to image hashes. At 80 columns, the main header and full dividers share a two-cell left margin and 76-cell content width. The renderer rejects unsupported glyphs and unsupported terminal controls rather than silently correcting them.
 
 | Capture | Rows including final cursor | Scrolled rows | Largest line, cells |
 |---|---:|---:|---:|
@@ -57,50 +70,63 @@ The shipped Bash file was executed in real pseudo-terminals; original ANSI bytes
 | workshop-160x50 | 45 | 0 | 158 |
 | workshop-80x50-ascii | 45 | 0 | 78 |
 | workshop-80x50-plain | 45 | 0 | 78 |
-| live-80x50 | 33 | 0 | 78 |
+| live-80x50 | 30 | 0 | 78 |
+| rows-0-80x50 | 28 | 0 | 78 |
+| rows-1-80x50 | 39 | 0 | 78 |
+| rows-2-80x50 | 42 | 0 | 78 |
+| rows-3-80x50 | 45 | 0 | 78 |
 
-The 80×50 fixture fits with five rows remaining; no prompt was added by the capture harness. Narrow 25-row previews are the actual final viewport with natural scrolling, and full transcripts preserve earlier rows. A real server with more sessions or devices can require more than 50 rows; observations are not silently discarded to fit a screenshot.
+The main 80×50 fixture uses 45 rows including the final cursor and does not scroll. No prompt is added by the harness. The cardinality variants retain default `TOP_COUNT=3` while changing actual observations. Variant zero deliberately removes the process snapshot and has known zero sessions; independent tests separately cover a successful empty process snapshot. Fixture digests and their runtime hash are in each variant report. All simulated previews visibly say **SIMULATED**.
 
-Fixture output is visibly labelled **SIMULATED**, and can be reproduced byte-for-byte. The live capture is from this execution environment, not Interactive. Its real workload used a CPU loop with 16 MiB resident allocation and one 16 MiB regular-file write followed by an idle hold. It confirms real counters, not sustained device bandwidth. Scratch file and child cleanup both passed. The live capture took 118.438 ms in that individual run.
+The live image is from the execution environment, not Interactive. It uses a CPU loop with a 16 MiB resident allocation and one 16 MiB regular-file write followed by an idle hold; its values are real lifetime accounting. Its individual capture took 104.421 ms. Small viewports can scroll naturally, and large session/device counts can exceed 50 rows. Full transcripts retain earlier output; no session is discarded to make a screenshot fit. Terminal palettes/fonts can change exact colours and glyph shapes.
 
-## End-to-end timing and stages
+## End-to-end performance
 
-Environment: Debian 13, Linux 6.18.64, Bash 5.2.37, Python 3.12.16 for development tools, x86_64, Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz, 9 visible logical CPUs, ordinary UID 1000. The benchmark started with 3 visible processes. This is a small process namespace, not a workshop-host performance prediction. It differs from the V2 qualification environment, so their historical timings are not an A/B comparison.
+Environment: Debian GNU/Linux 13 (trixie), Linux 6.18.64, Bash 5.2.37, x86_64, Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz, 9 visible logical CPUs; ordinary UID 1000. Python 3.12.16 is development tooling only. The final benchmark began with 2 visible processes. This small process namespace is not a performance prediction for the workshop EPYC host.
 
 | Measurement | Observed milliseconds |
 |---|---:|
-| First recorded PTY invocation | 103.342 |
-| 100 ordinary-user PTY runs, median | 115.380 |
-| Same runs, P95 / P99 | 144.244 / 162.130 |
-| Same runs, minimum / maximum | 90.596 / 180.349 |
-| 10 paired SSH connections, with MOTD median | 203.620 |
-| 10 paired SSH connections, without MOTD median | 114.991 |
-| Median paired added SSH time | 91.817 |
+| First recorded PTY invocation | 94.901 |
+| 100 ordinary-user PTY runs, median | 77.739 |
+| Same runs, P95 / P99 | 90.566 / 131.918 |
+| Same runs, minimum / maximum | 66.659 / 140.399 |
+| Ten paired SSH connections, with MOTD median | 166.163 |
+| Ten paired SSH connections, without MOTD median | 94.028 |
+| Median paired added SSH time | 71.933 |
 
-Twenty separate profiled invocations measured the stages below. These are not the same sample as the 100-run end-to-end distribution, and medians need not add to the median total.
+Twenty separate profiled invocations measured these stages. Stage medians do not add to a separately measured wall-time median.
 
 | Stage | Median ms | P95 ms |
 |---|---:|---:|
-| processes | 20.567 | 27.180 |
-| capabilities | 4.566 | 7.015 |
-| system | 30.187 | 42.551 |
-| network | 5.338 | 8.868 |
-| filesystems | 5.170 | 7.314 |
-| sessions | 16.815 | 21.722 |
-| services | 11.479 | 23.633 |
-| history_updates | 0.264 | 0.853 |
-| render | 4.758 | 9.563 |
+| processes | 14.074 | 16.182 |
+| capabilities | 3.756 | 4.388 |
+| system | 9.911 | 12.506 |
+| network | 4.239 | 4.819 |
+| filesystems | 4.018 | 5.110 |
+| sessions | 11.372 | 14.997 |
+| services | 9.234 | 12.397 |
+| history_updates | 0.220 | 0.390 |
+| render | 3.575 | 4.517 |
 
-The PTY measurement includes launch, execution, exit and output drain; it excludes network authentication and client drawing. The SSH comparison includes a fresh local authenticated connection to the first prompt and exit. No caches were dropped. PNG rendering is excluded from runtime timing. Memory measurements retain the harness launch floor and are not labelled pure Bash memory use.
+The PTY timing includes launch, runtime execution, exit and output drain; it excludes network authentication, client drawing and PNG rendering. The SSH measurement includes a fresh local authenticated connection to the first prompt and exit. Caches were not dropped. Memory values retain the measurement harness launch floor and are not labelled pure Bash memory use.
 
-The 1,000-process fixture's five-run median was **424.368 ms**; 4,096 processes took **1131.792 ms**. Separate coverage observations were `I/O coverage 210/1000; collection budget reached` and `I/O coverage 208/4096; collection budget reached`. Coverage varies with scheduling. These cases demonstrate that the cooperative 400 ms collection allowance is **not a hard total-runtime limit**: ranking already-captured CPU/RAM rows and rendering continue after optional I/O stops. Kernel/filesystem stalls can also exceed shell timeouts.
+The final 1,000-process fixture's five-run median was 382.384 ms; the 4,096-process fixture was 985.390 ms. Separate observations were `I/O coverage 217/1000; collection budget reached` and `I/O coverage 223/4096; collection budget reached`. Counts vary with scheduling. The default 400 ms collection budget and 200 ms process allowance are **cooperative, not hard end-to-end deadlines**. Captured CPU/RAM rows still need ranking and output needs rendering after optional I/O stops. Kernel/filesystem stalls also prevent an unconditional shell-level runtime ceiling.
 
-See [benchmark-results.md](benchmark-results.md) and `evidence/benchmark.json` for distributions, paired native-upstream comparison, raw samples and limitations. The native EXT-IT baseline has fewer features and is compared with the same isolation wrapper; it is not presented as a like-for-like product benchmark.
+[RC2 paired comparisons](evidence/rc2-comparison.md) distinguish a whole-script RC1/RC2 comparison from collector-only and CPU-parser experiments. They include the first inconclusive optimization attempt, raw observations, exact source hashes and reproducible tools. The live 1/2/3 maximum comparison does not establish a speed advantage for choosing one. Large synthetic lists benefit more from reduced ranking work; their intentionally ascending RSS order is a stated boundary, not a claim about typical workshop processes. The native EXT-IT baseline in [benchmark-results.md](benchmark-results.md) has fewer features and is not a like-for-like product benchmark.
 
-## Scope and release integrity
+## Code size and maintainability
 
-Designed for Linux with Bash 4+, GNU utilities and procps; executed here on Bash 5.2/Debian 13 only. Other platforms remain unverified. Optional systemd, logind and update-notifier providers can be absent. Debian 13's missing traditional `last` provider and an absent update cache are hidden by default and explained by diagnostics; this release does not add a `wtmpdb` provider or run package refreshes.
+| Source measure | RC1 | RC2 |
+|---|---:|---:|
+| Complete runtime, bytes | 82,169 | 84,426 |
+| Complete runtime, lines | 1,511 | 1,553 |
+| Before embedded licence, bytes | 70,426 | 72,683 |
+| Embedded Apache licence, bytes | 11,743 | 11,743 |
 
-I/O visibility remains constrained by Linux permissions and PID namespaces. The automatic hook never elevates privileges. The real workload check is same-UID; cross-UID privileged collection is not established. CPU and storage rates are labelled lifetime averages, not recent sampling-window values.
+The complete script grew by 2,257 bytes and 42 lines. Unused state and duplicated rendering logic were removed, but validation, hints and explicit ranking cutoffs outweighed those deletions. The unchanged licence, terminal sanitisation, process-identity checks and ownership/backup logic remain. The installed artifact is still one Bash file with inline defaults; it uses ordinary utilities and a protective subshell, so one file does not mean one operating-system process. Test and preview tooling is not installed or executed at login.
 
-Release assets are built from the committed `standalone/` tree, with deterministic ZIP metadata and an internal SHA-256 manifest. The publisher rechecks the runtime hash and regression tests, reproduces the 80×50 ANSI bytes and decoded PNG pixels, creates an explicit commit-bound tag, uploads a draft prerelease, downloads and verifies every asset, checks the tag again, then publishes. It refuses to overwrite an existing release. Publication results are available in the repository's Actions run and release metadata.
+## Release integrity and limits
+
+Designed for Linux/Bash 4+ with GNU utilities and procps; actually exercised here on Debian 13/Bash 5.2 and the recorded OpenSSH version. Other distributions, Bash versions, architectures, workshop PAM setup and privileged cross-UID collection remain unverified. CPU/I/O remain lifetime averages; RAM is current RSS. Optional systemd/logind/update-notifier providers can be absent. Traditional `last` is optional and no wtmpdb provider was added. Update counts come only from an existing local cache.
+
+Release assets are built from committed `standalone/` source with fixed ZIP metadata and an internal SHA-256 manifest. Automation rechecks the runtime and portable regression suites, reproduces canonical 80×50 ANSI bytes and decoded PNG pixels, binds the tag to the verified commit, uploads a draft prerelease, downloads/checks every asset, verifies the tag again and publishes. It refuses to overwrite an existing release. Publication evidence is the repository Actions run and release metadata. The runtime and complete source package retain EXT-IT provenance and Apache-2.0 attribution.

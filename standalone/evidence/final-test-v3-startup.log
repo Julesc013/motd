@@ -17,6 +17,6 @@ test_symlink_profile_needing_change_is_refused (__main__.StartupTests.test_symli
 test_upgrade_and_profile_changes_have_restorable_backups (__main__.StartupTests.test_upgrade_and_profile_changes_have_restorable_backups) ... ok
 
 ----------------------------------------------------------------------
-Ran 17 tests in 2.040s
+Ran 17 tests in 2.031s
 
 OK

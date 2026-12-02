@@ -40,4 +40,4 @@ BLOCKED real_rsync_integration: rsync is not installed in this execution environ
 BLOCKED real_tmux_integration: tmux is not installed in this execution environment
 BLOCKED real_screen_integration: screen is not installed in this execution environment
 PASS runtime_source_unchanged_during_tests
-{"passed": true, "checks": 42, "elapsed": 8.246}
+{"passed": true, "checks": 42, "elapsed": 6.933}

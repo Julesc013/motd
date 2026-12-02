@@ -20,6 +20,6 @@ test_systemd_service_prefix_with_iso_date (__main__.CollectorV3Tests.test_system
 test_workshop_capture_shape (__main__.CollectorV3Tests.test_workshop_capture_shape) ... ok
 
 ----------------------------------------------------------------------
-Ran 20 tests in 0.705s
+Ran 20 tests in 0.661s
 
 OK

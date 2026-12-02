@@ -2,6 +2,7 @@ test_all_30_session_rows_retained (__main__.RuntimeTests.test_all_30_session_row
 test_ascii_fallback_and_plain_transcript (__main__.RuntimeTests.test_ascii_fallback_and_plain_transcript) ... ok
 test_bounded_command_timeout_and_status (__main__.RuntimeTests.test_bounded_command_timeout_and_status) ... ok
 test_dumb_terminal_is_ascii_and_uncoloured (__main__.RuntimeTests.test_dumb_terminal_is_ascii_and_uncoloured) ... ok
+test_environment_width_cannot_wrap_signed_integer_arithmetic (__main__.RuntimeTests.test_environment_width_cannot_wrap_signed_integer_arithmetic) ... ok
 test_failed_service_distinct_from_inactive (__main__.RuntimeTests.test_failed_service_distinct_from_inactive) ... ok
 test_fixture_full_width_boundaries_and_screen_budget (__main__.RuntimeTests.test_fixture_full_width_boundaries_and_screen_budget) ... ok
 test_invalid_cli_is_rejected (__main__.RuntimeTests.test_invalid_cli_is_rejected) ... ok
@@ -21,11 +22,12 @@ test_root_filesystem_kept_even_when_tmpfs (__main__.RuntimeTests.test_root_files
 test_service_alias_uses_canonical_state (__main__.RuntimeTests.test_service_alias_uses_canonical_state) ... ok
 test_sessions_deduplicate_but_keep_shared_account_logins (__main__.RuntimeTests.test_sessions_deduplicate_but_keep_shared_account_logins) ... ok
 test_similar_whole_device_names_remain_distinguishable (__main__.RuntimeTests.test_similar_whole_device_names_remain_distinguishable) ... ok
+test_thresholds_accept_decimal_zeros_and_reject_reversed_ranges (__main__.RuntimeTests.test_thresholds_accept_decimal_zeros_and_reject_reversed_ranges) ... ok
 test_untrusted_text_cannot_emit_terminal_controls (__main__.RuntimeTests.test_untrusted_text_cannot_emit_terminal_controls) ... ok
 test_width_matrix_preserves_all_sections (__main__.RuntimeTests.test_width_matrix_preserves_all_sections) ... ok
 test_zero_updates_is_a_real_known_zero (__main__.RuntimeTests.test_zero_updates_is_a_real_known_zero) ... ok
 
 ----------------------------------------------------------------------
-Ran 26 tests in 1.772s
+Ran 28 tests in 1.541s
 
 OK

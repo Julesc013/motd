@@ -231,6 +231,26 @@ wm_proc_stat() {
         self.assertEqual(data["CPU"][0][1], "1000")
         self.assertEqual(data["IO"][0][1], "1000")
 
+    def test_missing_status_is_silent_and_keeps_io_owner_unknown(self):
+        for file in (self.fixture / "proc").glob("*/status"):
+            file.unlink()
+        data = self.run_collector()
+        self.assertEqual(data["meta"]["io_readable"], 6)
+        self.assertTrue(all(row[1] == "?" for row in data["IO"]))
+        self.assertEqual(data["CPU"][0][1], "workshop")
+
+    def test_invalid_rss_never_enters_numeric_arithmetic(self):
+        file = self.fixture / "ps"
+        rows = file.read_text().splitlines()
+        for invalid in ("-1", "99999999999999999999", "9223372036854775808", "1+1"):
+            with self.subTest(rss=invalid):
+                fields = rows[-1].split()
+                fields[3] = invalid
+                file.write_text("\n".join(rows[:-1] + [" ".join(fields)]) + "\n")
+                data = self.run_collector()
+                self.assertEqual(data["meta"]["processes"], 5)
+                self.assertNotIn(fields[0], [row[0] for row in data["CPU"]])
+
     def test_parentheses_newlines_controls_and_pipes_are_sanitised(self):
         (self.fixture / "proc/2140/stat").write_text(stat_record(2140, "name ) tricky\n\x1b[31m|bad"))
         data = self.run_collector()
@@ -274,6 +294,81 @@ wm_proc_stat() {
     def test_one_leader_mode(self):
         data = self.run_collector(prefix="TOP_COUNT=1")
         self.assertEqual([len(data[k]) for k in ("CPU", "RAM", "IO")], [1, 1, 1])
+
+    def test_one_two_three_caps_keep_the_true_leaders(self):
+        leaders = {'CPU': [2520, 2140, 2261], 'RAM': [2261, 2457, 2140],
+                   'IO': [2140, 2510, 2308]}
+        for count in (1, 2, 3):
+            with self.subTest(count=count):
+                data = self.run_collector(prefix=f'TOP_COUNT={count}')
+                self.assertEqual(data['meta']['processes'], 6)
+                self.assertEqual(data['meta']['io_readable'], 6)
+                for metric, expected in leaders.items():
+                    self.assertEqual([int(row[0]) for row in data[metric]], expected[:count])
+
+    def test_empty_and_underfilled_tables_keep_only_observed_rows(self):
+        file = self.fixture / 'ps'
+        rows = file.read_text().splitlines()
+        for count in (0, 1, 2, 3):
+            with self.subTest(observed=count):
+                file.write_text('\n'.join(rows[:count]) + '\n')
+                data = self.run_collector()
+                self.assertEqual(data['meta']['processes'], count)
+                self.assertEqual(data['meta']['io_readable'], count)
+                for metric in ('CPU', 'RAM', 'IO'):
+                    self.assertEqual(len(data[metric]), count)
+
+    def test_ties_keep_lowest_pids_independent_of_observation_order(self):
+        rows = (self.fixture / 'ps').read_text().splitlines()
+        tied = [' '.join((row.split()[0], '1000', '0.0', '1024', '120', 'tie'))
+                for row in reversed(rows)]
+        (self.fixture / 'ps').write_text('\n'.join(tied) + '\n')
+        for path in (self.fixture / 'proc').glob('*/io'):
+            path.write_text('read_bytes: 0\nwrite_bytes: 0\n')
+        data = self.run_collector()
+        for metric in ('CPU', 'RAM', 'IO'):
+            self.assertEqual([int(row[0]) for row in data[metric]], [2140, 2261, 2308])
+
+    def test_late_cpu_ram_io_leader_is_not_skipped_by_small_cap(self):
+        rows = (self.fixture / 'ps').read_text().splitlines()
+        rows[-1] = '2520 1000 999.9 99999999 120 late-leader'
+        (self.fixture / 'ps').write_text('\n'.join(rows) + '\n')
+        (self.fixture / 'proc/2520/io').write_text('read_bytes: 125829120000\nwrite_bytes: 0\n')
+        data = self.run_collector(prefix='TOP_COUNT=1')
+        for metric in ('CPU', 'RAM', 'IO'):
+            self.assertEqual(data[metric][0][0], '2520')
+
+    def test_disabled_cpu_and_ram_skip_their_ranking(self):
+        data = self.run_collector(prefix='SHOW_TOP_CPU=false; SHOW_TOP_RAM=false')
+        self.assertEqual(data['CPU'], [])
+        self.assertEqual(data['RAM'], [])
+        self.assertEqual([int(row[0]) for row in data['IO']], [2140, 2510, 2308])
+
+    def test_each_feature_combination_only_collects_enabled_metrics(self):
+        expected = {'CPU': [2520, 2140, 2261], 'RAM': [2261, 2457, 2140],
+                    'IO': [2140, 2510, 2308]}
+        for mask in range(8):
+            with self.subTest(mask=mask):
+                enabled = {metric: bool(mask & (1 << index))
+                           for index, metric in enumerate(expected)}
+                prefix = '; '.join(f'SHOW_TOP_{metric}={str(value).lower()}'
+                                   for metric, value in enabled.items())
+                data = self.run_collector(prefix=prefix)
+                for metric, leaders in expected.items():
+                    self.assertEqual([int(row[0]) for row in data[metric]],
+                                     leaders if enabled[metric] else [])
+                self.assertEqual(data['meta']['io_readable'], 6 if enabled['IO'] else 0)
+
+    def test_unreadable_io_does_not_read_stat_or_status(self):
+        if os.geteuid() == 0:
+            self.skipTest('Root can bypass the ordinary file permission fixture')
+        for path in (self.fixture / 'proc').glob('*/io'):
+            path.chmod(0)
+        prefix = 'wm_proc_stat() { printf "unexpected stat read" >&2; return 1; }'
+        data = self.run_collector(prefix=prefix)
+        self.assertEqual(data['meta']['io_denied'], 6)
+        self.assertEqual(data['IO'], [])
+        self.assertEqual(len(data['CPU']), 3)
 
     def test_disabled_io_does_not_read_counters_or_launch_getconf(self):
         prefix = r'''

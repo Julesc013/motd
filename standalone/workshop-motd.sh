@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # WORKSHOP_MOTD_MANAGED_V1
-# Interactive Workshop MOTD 3.0.0-rc.1 — one installed Bash file.
+# Interactive Workshop MOTD 3.0.0-rc.2 — one installed Bash file.
 # Derived from EXT IT GmbH's Apache-2.0 MOTD, copyright (c) 2026 EXT IT GmbH.
 # Upstream: https://github.com/EXT-IT/motd
 # Base: dbeb19c974c09b6c123f85213934988c11119046, motd/10-system-info.sh
@@ -52,7 +52,7 @@ MARGIN=2
 MAX_WIDTH=160
 COLOR=auto                       # auto, always, never; no background colours
 UNICODE=auto                     # auto, always, never; data stays cell-safe ASCII
-TOP_COUNT=3
+TOP_COUNT=3                     # maximum per process table (1..10); sessions uncapped
 SHOW_KERNEL=true
 SHOW_HARDWARE=true
 SHOW_NETWORK=true
@@ -100,10 +100,10 @@ SERVICE_CANDIDATES=(
 REQUIRED_SERVICES=()             # e.g. ('SSH|ssh.service' 'FTP|vsftpd.service')
 # ── END COMPANY DEFAULTS ────────────────────────────────────────────────────
 
-WM_VERSION=3.0.0-rc.1
-WM_FIXTURE='' WM_PROFILE=false WM_COLUMNS='' WM_DETAILS=false
-WM_PROC=/proc WM_PASSWD=/etc/passwd WM_ROOT=''
-WM_PROFILES=() WM_WARNINGS=() WM_SESSION_ROWS=() WM_SERVICE_ROWS=() WM_DISKS=() WM_DRIVES=()
+WM_VERSION=3.0.0-rc.2
+WM_FIXTURE='' WM_PROFILE=false WM_COLUMNS=''
+WM_PROC=/proc WM_PASSWD=/etc/passwd
+WM_PROFILES=() WM_SESSION_ROWS=() WM_SERVICE_ROWS=() WM_DISKS=() WM_DRIVES=()
 WM_DIAGNOSTICS=()
 WM_DEADLINE_MS=0 WM_BUDGET_EXHAUSTED=false
 
@@ -201,7 +201,7 @@ wm_capabilities() {
         if [[ -t 1 ]] && wm_run 40 stty size <&1; then read -r rows cols <<< "$WM_OUT"; fi
         WM_COLUMNS=${cols:-${COLUMNS:-80}}
     fi
-    [[ $WM_COLUMNS =~ ^[0-9]+$ ]] && ((10#$WM_COLUMNS>=10 && 10#$WM_COLUMNS<=500)) || WM_COLUMNS=80
+    [[ $WM_COLUMNS =~ ^[0-9]{1,3}$ ]] && ((10#$WM_COLUMNS>=10 && 10#$WM_COLUMNS<=500)) || WM_COLUMNS=80
     WM_COLUMNS=$((10#$WM_COLUMNS)); WM_WIDTH=$WM_COLUMNS
     ((WM_WIDTH>MAX_WIDTH)) && WM_WIDTH=$MAX_WIDTH
     ((WM_WIDTH<60)) && MARGIN=1
@@ -223,7 +223,7 @@ wm_capabilities() {
 }
 
 wm_collect_system() {
-    local key value rest model='' count=0 up uid name unused
+    local key value rest model='' count=0 counted=0 up uid name unused
     WM_HOST=unknown WM_OS=unknown WM_KERNEL=unknown WM_USER=${USER:-$EUID}
     WM_TYPE=unknown WM_ARCH=${MACHTYPE%%-*} WM_CPU_MODEL=unknown WM_CORES=0 WM_UPTIME=unknown WM_LOAD='unknown'
     WM_MEM_TOTAL=-1 WM_MEM_AVAILABLE=-1 WM_SWAP_TOTAL=-1 WM_SWAP_FREE=-1
@@ -242,10 +242,25 @@ wm_collect_system() {
     fi
     [[ -n $WM_FIXTURE ]] && wm_read "$WM_FIXTURE/user" && WM_USER=$WM_OUT
     [[ -n $WM_FIXTURE ]] && wm_read "$WM_FIXTURE/arch" && WM_ARCH=$WM_OUT
-    if [[ -r $WM_PROC/cpuinfo ]]; then
-        while IFS=: read -r key value; do
-            case $key in processor*) ((count+=1));; 'model name'*|'Hardware'*|'Processor'*) [[ -z $model ]] && model=$value ;; esac
-        done < "$WM_PROC/cpuinfo"
+    if $SHOW_HARDWARE; then
+        # Kernel-reported online CPUs are the short cpuN prefix of /proc/stat.
+        # Once counted, cpuinfo only needs to supply its first model field.
+        if [[ -r $WM_PROC/stat ]]; then
+            while read -r key rest; do
+                [[ $key == cpu ]] && continue
+                [[ $key =~ ^cpu[0-9]+$ ]] || break
+                ((count+=1))
+            done < "$WM_PROC/stat" 2>/dev/null
+        fi
+        counted=$count
+        if [[ -r $WM_PROC/cpuinfo ]]; then
+            while IFS=: read -r key value; do
+                case $key in
+                    processor*) ((counted)) || ((count+=1)) ;;
+                    'model name'*|'Hardware'*|'Processor'*) [[ -n $model ]] || model=$value; ((counted)) && [[ -n $model ]] && break ;;
+                esac
+            done < "$WM_PROC/cpuinfo" 2>/dev/null
+        fi
     fi
     WM_CORES=$count; model=${model# }; WM_CPU_MODEL=${model:-unknown}
     if wm_read "$WM_PROC/uptime"; then
@@ -265,7 +280,7 @@ wm_collect_system() {
     for key in WM_HOST WM_OS WM_KERNEL WM_USER WM_CPU_MODEL WM_TYPE WM_LOAD WM_ARCH; do wm_clean "${!key}" 256; printf -v "$key" '%s' "$REPLY"; done
 }
 wm_collect_network() {
-    WM_IPS='' local_line=''
+    WM_IPS=''
     local idx interface family addr rest seen='|'
     if wm_observe ip ip -o addr show; then
         while read -r idx interface family addr rest; do
@@ -431,7 +446,7 @@ wm_logind_record() {
     wm_session_add "$session_name" "$session_tty" "$session_stamp" "${session_host:-local}"
 }
 wm_collect_sessions() {
-    local name tty date time host rest id key value line who_invalid=0 _wm_who_count=0
+    local host rest id key value line who_invalid=0 _wm_who_count=0
     local session_name='' session_tty='' session_stamp='' session_host='' session_id='' session_class='' session_state=''
     local session_service='' session_display='' session_seat=''
     local -a ids=() _wm_who_service=() _wm_who_stamp=() _wm_who_matched=(); local -A WM_SESSION_SEEN=()
@@ -600,27 +615,27 @@ wm_proc_rate() {
 }
 
 wm_proc_rank() {
-    # Three tiny sorted lists: linear scan, no full-table sort or subprocess.
-    local offset=$1 score=$2 row=$3 pid=$4 i j
-    for ((i=offset; i<offset+_wm_top_n; i++)); do
-        if [[ -z ${_wm_scores[i]+set} ]] || (( score > _wm_scores[i] || (score == _wm_scores[i] && pid < _wm_ids[i]) )); then
-            for ((j=offset+_wm_top_n-1; j>i; j--)); do
-                if [[ -n ${_wm_scores[j-1]+set} ]]; then
-                    _wm_scores[j]=${_wm_scores[j-1]}; _wm_rows[j]=${_wm_rows[j-1]}; _wm_ids[j]=${_wm_ids[j-1]}
-                fi
-            done
-            _wm_scores[i]=$score; _wm_rows[i]=$row; _wm_ids[i]=$pid
-            return 0
+    # Called only for a candidate above the cutoff; format retained rows only.
+    local offset=$1 score=$2 pid=$3 owner=${users[$4]:-$4} comm=$5 i
+    i=$((offset+_wm_top_n-1))
+    while ((i>offset)); do
+        if [[ -n ${_wm_scores[i-1]+set} ]]; then
+            ((score<_wm_scores[i-1] || (score==_wm_scores[i-1] && pid>_wm_ids[i-1]))) && break
+            _wm_scores[i]=${_wm_scores[i-1]}; _wm_rows[i]=${_wm_rows[i-1]}; _wm_ids[i]=${_wm_ids[i-1]}
         fi
+        ((i-=1))
     done
-    return 0
+    wm_clean "$comm" 64
+    _wm_scores[i]=$score; _wm_ids[i]=$pid
+    if (($#==7)); then _wm_rows[i]="$pid|$owner|$6|$7|$score|$REPLY"
+    else _wm_rows[i]="$pid|$owner|$score|$REPLY"; fi
 }
 
 wm_collect_processes() {
     local proc=${1:-/proc} passwd=${2:-/etc/passwd} ps_fixture=${3:-} hz=${4:-}
-    local name x uid rest ps_text='' pid cpu rss etimes comm owner cpu_whole cpu_frac cpu10
+    local name x uid rest ps_text='' pid cpu rss etimes comm cpu_whole cpu_frac cpu10
     local uptime='' sec fraction up_cs=0 before after start_cs age read_bytes write_bytes key value effective
-    local read_rate write_rate total_rate i status=0
+    local read_rate write_rate total_rate i status=0 cpu_on=0 ram_on=0 io_on=0 cpu_last ram_last io_last
     local _wm_top_n=${TOP_COUNT:-3}
     local -a _wm_scores=() _wm_rows=() _wm_ids=()
     local -A users=()
@@ -629,6 +644,11 @@ wm_collect_processes() {
     WM_IO_INVALID=0; WM_PROC_PARTIAL=0; WM_PROCESS_NOTE=''; WM_PROCESS_SOURCE_OK=0
     [[ $_wm_top_n =~ ^[1-9][0-9]?$ ]] || _wm_top_n=3
     (( _wm_top_n <= 10 )) || _wm_top_n=10
+    [[ ${SHOW_TOP_CPU:-true} == true ]] && cpu_on=1
+    [[ ${SHOW_TOP_RAM:-true} == true ]] && ram_on=1
+    [[ ${SHOW_TOP_IO:-true} == true ]] && io_on=1
+    cpu_last=$((_wm_top_n-1)); ram_last=$((_wm_top_n*2-1)); io_last=$((_wm_top_n*3-1))
+    for i in "$cpu_last" "$ram_last" "$io_last"; do _wm_scores[i]=-1; _wm_ids[i]=0; done
     if [[ -r $passwd ]]; then
         while IFS=: read -r name x uid rest; do
             [[ $uid =~ ^[0-9]{1,10}$ && -n $name ]] || continue
@@ -650,12 +670,13 @@ wm_collect_processes() {
         fi
     fi
     WM_PROCESS_SOURCE_OK=1
-    if [[ ${SHOW_TOP_IO:-true} == true && -z $hz ]]; then if wm_run 20 getconf CLK_TCK; then hz=$WM_OUT; else hz=''; fi; fi
+    if ((io_on)) && [[ -z $hz ]]; then if wm_run 20 getconf CLK_TCK; then hz=$WM_OUT; else hz=''; fi; fi
     if [[ $hz =~ ^[0-9]{1,7}$ ]]; then hz=$((10#$hz)); else hz=0; fi
     (( hz > 0 && hz <= 1000000 )) || hz=0
     while read -r pid uid cpu rss etimes comm; do
         [[ $pid =~ ^[0-9]{1,10}$ && $uid =~ ^[0-9]{1,10}$ && $cpu =~ ^[0-9]{1,9}(\.[0-9])?$ ]] || continue
-        wm_proc_uint "$rss" || continue
+        [[ $rss != *[!0-9]* && -n $rss && ${#rss} -le 19 ]] || continue
+        [[ ${#rss} -lt 19 || $rss < 9223372036854775808 ]] || continue
         # Fixture IDs are synthetic and may coincide with this shell's PID.
         [[ -z $ps_fixture && ( $pid == "$$" || $pid == "$BASHPID" ) ]] && continue
         # Helpers such as this observation's ps/timeout may already have exited.
@@ -666,31 +687,31 @@ wm_collect_processes() {
         pid=$((10#$pid)); rss=$((10#$rss)); cpu_whole=${cpu%%.*}; cpu_frac=${cpu#*.}
         [[ $cpu == *.* ]] || cpu_frac=0
         cpu10=$((10#$cpu_whole * 10 + 10#$cpu_frac))
-        owner=${users[$uid]:-$uid}
-        wm_clean "$comm" 64; comm=$REPLY
         ((WM_PROC_COUNT+=1))
-        wm_proc_rank 0 "$cpu10" "$pid|$owner|$cpu10|$comm" "$pid"
-        wm_proc_rank "$_wm_top_n" "$rss" "$pid|$owner|$rss|$comm" "$pid"
-        [[ ${SHOW_TOP_IO:-true} == true ]] || continue
+        if ((cpu_on && (cpu10>_wm_scores[cpu_last] || (cpu10==_wm_scores[cpu_last] && pid<_wm_ids[cpu_last])))); then
+            wm_proc_rank 0 "$cpu10" "$pid" "$uid" "$comm"
+        fi
+        if ((ram_on && (rss>_wm_scores[ram_last] || (rss==_wm_scores[ram_last] && pid<_wm_ids[ram_last])))); then
+            wm_proc_rank "$_wm_top_n" "$rss" "$pid" "$uid" "$comm"
+        fi
+        ((io_on)) || continue
         # Check the budget for each I/O record. CPU/RAM enumeration can still
         # finish from the already-captured ps text if the I/O budget runs out.
         if (( WM_PROC_PARTIAL )) || ! wm_budget_left; then WM_PROC_PARTIAL=1; continue; fi
         if (( hz == 0 )); then ((WM_IO_INVALID+=1)); continue; fi
+        if [[ ! -r $proc/$pid/io ]]; then
+            [[ -d $proc/$pid ]] && ((WM_IO_DENIED+=1)) || ((WM_IO_RACED+=1))
+            continue
+        fi
         if ! wm_proc_stat "$proc/$pid/stat" "$pid"; then ((WM_IO_RACED+=1)); continue; fi
         before=$WM_STAT_START
         # Reread status and the name for I/O: the PID may have been reused
         # since ps ran. Never attach old ps metadata to a new process's I/O.
         effective='?'
-        if [[ -r $proc/$pid/status ]]; then
-            while read -r key value x rest; do
-                if [[ $key == Uid: ]]; then [[ $x =~ ^[0-9]{1,10}$ ]] && effective=$x; break; fi
-            done < "$proc/$pid/status" 2>/dev/null
-        fi
+        while read -r key value x rest; do
+            if [[ $key == Uid: ]]; then [[ $x =~ ^[0-9]{1,10}$ ]] && effective=$x; break; fi
+        done 2>/dev/null < "$proc/$pid/status"
         read_bytes=''; write_bytes=''
-        if [[ ! -r $proc/$pid/io ]]; then
-            [[ -d $proc/$pid ]] && ((WM_IO_DENIED+=1)) || ((WM_IO_RACED+=1))
-            continue
-        fi
         status=0
         { while read -r key value rest; do
             case $key in read_bytes:) read_bytes=$value ;; write_bytes:) write_bytes=$value ;; esac
@@ -720,10 +741,11 @@ wm_collect_processes() {
         wm_proc_rate "$read_bytes" "$age" || { ((WM_IO_INVALID+=1)); continue; }; read_rate=$REPLY
         wm_proc_rate "$write_bytes" "$age" || { ((WM_IO_INVALID+=1)); continue; }; write_rate=$REPLY
         (( read_rate <= 9223372036854775807 - write_rate )) || { ((WM_IO_INVALID+=1)); continue; }
-        total_rate=$((read_rate + write_rate)); owner=${users[$effective]:-$effective}
-        wm_clean "$WM_STAT_NAME" 64; comm=$REPLY
+        total_rate=$((read_rate + write_rate))
         ((WM_IO_READABLE+=1))
-        wm_proc_rank "$((_wm_top_n * 2))" "$total_rate" "$pid|$owner|$read_rate|$write_rate|$total_rate|$comm" "$pid"
+        if ((total_rate>_wm_scores[io_last] || (total_rate==_wm_scores[io_last] && pid<_wm_ids[io_last]))); then
+            wm_proc_rank "$((_wm_top_n * 2))" "$total_rate" "$pid" "$effective" "$WM_STAT_NAME" "$read_rate" "$write_rate"
+        fi
     done <<< "$ps_text"
     for ((i=0; i<_wm_top_n; i++)); do
         [[ -n ${_wm_rows[i]+set} ]] && WM_TOP_CPU+=("${_wm_rows[i]}")
@@ -731,7 +753,7 @@ wm_collect_processes() {
         [[ -n ${_wm_rows[i+_wm_top_n*2]+set} ]] && WM_TOP_IO+=("${_wm_rows[i+_wm_top_n*2]}")
     done
     WM_PROCESS_NOTE="CPU/I/O: lifetime avg; I/O coverage $WM_IO_READABLE/$WM_PROC_COUNT"
-    [[ ${SHOW_TOP_IO:-true} == true ]] || WM_PROCESS_NOTE='CPU: lifetime avg; RAM: current RSS'
+    ((io_on)) || WM_PROCESS_NOTE='CPU: lifetime avg; RAM: current RSS'
     (( WM_PROC_PARTIAL )) && WM_PROCESS_NOTE+='; time budget reached'
     (( WM_IO_DENIED )) && WM_PROCESS_NOTE+="; $WM_IO_DENIED unreadable"
     (( WM_IO_INVALID )) && WM_PROCESS_NOTE+="; $WM_IO_INVALID unavailable"
@@ -1089,14 +1111,24 @@ wm_render_services() {
     for row in "${WM_SECURITY[@]}"; do wm_line "$row"; done
 }
 wm_process_row() {
-    local row=$1 type=$2 width=$3 pid owner amount command value left part
+    local row=$1 type=$2 width=$3 pid owner amount command value left
     IFS='|' read -r pid owner amount command <<< "$row"
     if [[ $type == cpu ]]; then wm_number "$amount" 10; else wm_number "$amount" 1024; fi; value=$REPLY
     wm_fit "$pid" 7 true; left=$REPLY; wm_fit "$owner" 8; left+=" $REPLY"; wm_fit "$value" 7 true; left+=" $REPLY"
     wm_fit "$command" "$((width-25))"; REPLY="$left $REPLY"
 }
+wm_process_hint() {
+    local subject='Top processes' command='' path=${BASH_SOURCE[0]}
+    if [[ $1 == io ]]; then
+        subject='Disk I/O'
+        command -v iotop >/dev/null 2>&1 && command='iotop (may need sudo)'
+    elif command -v htop >/dev/null 2>&1; then command=htop
+    elif command -v top >/dev/null 2>&1; then command=top; fi
+    [[ -n $command ]] || printf -v command 'bash %q --doctor' "$path"
+    wm_line "$subject: run $command" "$DIM"
+}
 wm_render_processes() {
-    local row c r i left right lw rw heading cols pid owner readrate writerate total command a b sum text
+    local row c r i left right lw rw cols pid owner readrate writerate total command a b sum text
     local cpu=false ram=false io=false count=0
     $SHOW_TOP_CPU && ((${#WM_TOP_CPU[@]})) && cpu=true
     $SHOW_TOP_RAM && ((${#WM_TOP_RAM[@]})) && ram=true
@@ -1124,25 +1156,26 @@ wm_render_processes() {
     fi
     if $io; then
         wm_section 'Top disk I/O (lifetime avg MiB/s)'
-        if ((WM_WIDTH>=66)); then
-            wm_line '    PID USER        READ/s   WRITE/s     R+W/s COMMAND' "$DIM"
-            for row in "${WM_TOP_IO[@]}"; do
-                IFS='|' read -r pid owner readrate writerate total command <<< "$row"
-                wm_number "$readrate" 1048576; a=$REPLY; wm_number "$writerate" 1048576; b=$REPLY; wm_number "$total" 1048576; sum=$REPLY
+        ((WM_WIDTH<66)) || wm_line '    PID USER        READ/s   WRITE/s     R+W/s COMMAND' "$DIM"
+        for row in "${WM_TOP_IO[@]}"; do
+            IFS='|' read -r pid owner readrate writerate total command <<< "$row"
+            wm_number "$readrate" 1048576; a=$REPLY; wm_number "$writerate" 1048576; b=$REPLY; wm_number "$total" 1048576; sum=$REPLY
+            if ((WM_WIDTH>=66)); then
                 wm_fit "$pid" 7 true; text=$REPLY; wm_fit "$owner" 8; text+=" $REPLY"
                 for cols in "$a" "$b" "$sum"; do wm_fit "$cols" 9 true; text+=" $REPLY"; done
                 wm_fit "$command" "$((WM_WIDTH-47))"; text+=" $REPLY"; wm_line "$text"
-            done
-        else
-            for row in "${WM_TOP_IO[@]}"; do
-                IFS='|' read -r pid owner readrate writerate total command <<< "$row"
-                wm_number "$readrate" 1048576; a=$REPLY; wm_number "$writerate" 1048576; b=$REPLY; wm_number "$total" 1048576; sum=$REPLY
+            else
                 wm_line "$pid $owner $command"; wm_line "  R $a W $b R+W $sum MiB/s"
-            done
-        fi
+            fi
+        done
         wm_line "${WM_PROCESS_NOTE:-I/O unavailable}; CPU 100%=1 logical CPU" "$DIM"
     elif $cpu; then
         wm_line 'CPU 100%=1 logical CPU' "$DIM"
+    fi
+    if { $SHOW_TOP_CPU && ! $cpu; } || { $SHOW_TOP_RAM && ! $ram; }; then
+        wm_process_hint processes
+    elif $SHOW_TOP_IO && { ! $io || (( ${WM_PROC_PARTIAL:-0} || ${WM_IO_DENIED:-0} || ${WM_IO_INVALID:-0} )); }; then
+        wm_process_hint io
     fi
 }
 wm_panel_title() {
@@ -1158,6 +1191,11 @@ wm_render_process_linear() {
 }
 wm_render_sessions() {
     local row name tty stamp host text
+    if ((${#WM_SESSION_ROWS[@]}==0)); then
+        if ${WM_WHO_OK:-false} || ${WM_LOGIND_OK:-false}; then text="none reported ($WM_SESSIONS_NOTE)"
+        else text=$WM_SESSIONS_NOTE; fi
+        wm_kv Sessions "$text"; return
+    fi
     wm_section "Current sessions (${#WM_SESSION_ROWS[@]}; $WM_SESSIONS_NOTE)"
     if ((WM_WIDTH>=70)); then
         wm_line 'USER         TTY          LOGIN              SOURCE' "$DIM"
@@ -1169,7 +1207,6 @@ wm_render_sessions() {
     else
         for row in "${WM_SESSION_ROWS[@]}"; do IFS='|' read -r name tty stamp host <<< "$row"; wm_line "$name $tty $stamp"; wm_line "  $host"; done
     fi
-    ((${#WM_SESSION_ROWS[@]})) || wm_line 'No session rows reported.' "$DIM"
 }
 wm_render() {
     local row mount used total avail resources=false
@@ -1217,7 +1254,7 @@ wm_help() {
       'bash workshop-motd.sh --show             Render manually' \
       'bash workshop-motd.sh --doctor           Read-only startup and collector diagnosis' \
       'Install option: --suppress-fastfetch-ssh (opt-in); --keep-fastfetch-ssh (undo)' \
-      'Options: --plain --ascii --width N --details --profile --version' \
+      'Options: --top N (1..10, default 3) --plain --ascii --width N --details --profile --version' \
       'Development: --show --fixture DIR (data files; visibly labelled)' \
       'Automatic output: interactive Bash SSH login with a terminal, once per session.'
 }
@@ -1240,7 +1277,8 @@ wm_main() {
         case $1 in
             --show) ;; --plain) COLOR=never ;; --ascii) UNICODE=never ;; --details) SHOW_SECURITY_DETAIL=true ;;
             --profile) WM_PROFILE=true ;;
-            --width) shift; [[ ${1:-} =~ ^[0-9]+$ ]] && ((10#$1>=10 && 10#$1<=500)) || { printf 'Invalid width (10..500).\n' >&2; return 2; }; WM_COLUMNS=$1 ;;
+            --top) shift; [[ ${1:-} =~ ^([1-9]|10)$ ]] || { printf 'Invalid process maximum (1..10).\n' >&2; return 2; }; TOP_COUNT=$1 ;;
+            --width) shift; [[ ${1:-} =~ ^[0-9]{1,3}$ ]] && ((10#$1>=10 && 10#$1<=500)) || { printf 'Invalid width (10..500).\n' >&2; return 2; }; WM_COLUMNS=$1 ;;
             --fixture) shift; [[ -n ${1:-} && -d $1 ]] || { printf 'Fixture directory required.\n' >&2; return 2; }; WM_FIXTURE=$1 ;;
             *) printf 'Unknown option: %s\n' "$1" >&2; return 2 ;;
         esac
@@ -1252,9 +1290,13 @@ wm_main() {
     [[ $TOTAL_BUDGET_MS =~ ^[0-9]{2,4}$ ]] && ((10#$TOTAL_BUDGET_MS>=10 && 10#$TOTAL_BUDGET_MS<=5000)) || TOTAL_BUDGET_MS=400
     [[ $PROBE_TIMEOUT_MS =~ ^[0-9]{1,4}$ ]] && ((10#$PROBE_TIMEOUT_MS>=1 && 10#$PROBE_TIMEOUT_MS<=5000)) || PROBE_TIMEOUT_MS=150
     [[ $PROCESS_BUDGET_MS =~ ^[0-9]{2,4}$ ]] && ((10#$PROCESS_BUDGET_MS>=10 && 10#$PROCESS_BUDGET_MS<=5000)) || PROCESS_BUDGET_MS=200
+    [[ $WARN_PERCENT =~ ^[0-9]{1,3}$ ]] && ((10#$WARN_PERCENT<=100)) || WARN_PERCENT=70
+    [[ $CRIT_PERCENT =~ ^[0-9]{1,3}$ ]] && ((10#$CRIT_PERCENT<=100)) || CRIT_PERCENT=90
     # Treat accepted leading-zero settings as decimal in later arithmetic too.
     MAX_WIDTH=$((10#$MAX_WIDTH)); TOTAL_BUDGET_MS=$((10#$TOTAL_BUDGET_MS)); PROBE_TIMEOUT_MS=$((10#$PROBE_TIMEOUT_MS))
     PROCESS_BUDGET_MS=$((10#$PROCESS_BUDGET_MS))
+    WARN_PERCENT=$((10#$WARN_PERCENT)); CRIT_PERCENT=$((10#$CRIT_PERCENT))
+    ((WARN_PERCENT<=CRIT_PERCENT)) || { WARN_PERCENT=70; CRIT_PERCENT=90; }
     if [[ -n $WM_FIXTURE ]]; then WM_PROC=$WM_FIXTURE/proc; WM_PASSWD=$WM_FIXTURE/passwd; fi
     wm_now_ms; WM_DEADLINE_MS=$((WM_NOW_MS+TOTAL_BUDGET_MS)); wm_stamp; started=$WM_US
     if $SHOW_TOP_CPU || $SHOW_TOP_RAM || $SHOW_TOP_IO; then

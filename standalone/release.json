@@ -1,6 +1,6 @@
 {
-  "version": "3.0.0-rc.1",
-  "tag": "workshop-v3.0.0-rc.1",
+  "version": "3.0.0-rc.2",
+  "tag": "workshop-v3.0.0-rc.2",
   "prerelease": true,
-  "runtime_sha256": "2b0e0c5722c0ce720ef56e8218d82a5ca158b45f06008d62b96595b95ffc2860"
+  "runtime_sha256": "b87765dbc846ed8e38dcf957c247635a889d7e64c787660becb0662fe52cef76"
 }

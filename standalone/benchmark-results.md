@@ -1,8 +1,8 @@
 # Workshop MOTD benchmark
 
-Runtime SHA-256: `2b0e0c5722c0ce720ef56e8218d82a5ca158b45f06008d62b96595b95ffc2860`.
+Runtime SHA-256: `b87765dbc846ed8e38dcf957c247635a889d7e64c787660becb0662fe52cef76`.
 
-Measured at 2026-12-02T07:37:57.899929+00:00.
+Measured at 2026-12-02T08:51:55.928675+00:00.
 
 Measurements were taken in the execution workspace described below. They are not predictions or measurements of an Interactive workshop host.
 
@@ -12,15 +12,15 @@ Each command wrote actual coloured output to an 80×50 pseudo-terminal. The timi
 
 | Series | Runs | Median ms | P95 ms | P99 ms | Min ms | Max ms |
 |---|---:|---:|---:|---:|---:|---:|
-| Standalone, ordinary user | 100 | 115.380 | 144.244 | 162.130 | 90.596 | 180.349 |
-| Standalone, isolated comparison | 20 | 114.417 | 157.785 | 187.889 | 95.241 | 195.415 |
-| Unmodified EXT-IT, isolated comparison | 20 | 168.742 | 197.704 | 198.755 | 130.294 | 199.018 |
+| Standalone, ordinary user | 100 | 77.739 | 90.566 | 131.918 | 66.659 | 140.399 |
+| Standalone, isolated comparison | 20 | 85.199 | 119.697 | 126.511 | 72.074 | 128.215 |
+| Unmodified EXT-IT, isolated comparison | 20 | 134.178 | 182.840 | 194.431 | 117.457 | 197.329 |
 
-First recorded standalone run: **103.342 ms**. This is a first invocation in this benchmark, not a cold-cache guarantee; caches were not dropped.
+First recorded standalone run: **94.901 ms**. This is a first invocation in this benchmark, not a cold-cache guarantee; caches were not dropped.
 
-Warm median CPU time: **67.458 ms user + 46.893 ms system**. Maximum reported `wait4` RSS: **9740 KiB**. RSS is the kernel-reported maximum for the launched command/its reaped descendants, not the sum of all concurrent processes; harness launch also contributes overhead.
+Warm median CPU time: **53.414 ms user + 24.916 ms system**. Maximum reported `wait4` RSS: **9688 KiB**. RSS is the kernel-reported maximum for the launched command/its reaped descendants, not the sum of all concurrent processes; harness launch also contributes overhead.
 
-A separate ten-run empty-Bash launch control measured 3.217 ms median and 9824 KiB maximum reported RSS. This demonstrates the harness/process-launch measurement floor. Those values were not subtracted from the MOTD results; the RSS figure is not a claim about isolated Bash memory consumption.
+A separate ten-run empty-Bash launch control measured 3.300 ms median and 9740 KiB maximum reported RSS. This demonstrates the harness/process-launch measurement floor. Those values were not subtracted from the MOTD results; the RSS figure is not a claim about isolated Bash memory consumption.
 
 ## Individual stages
 
@@ -28,16 +28,16 @@ Twenty instrumented runs used `--profile`. Stage timestamps use the runtime's cl
 
 | Stage | Median ms | P95 ms |
 |---|---:|---:|
-| processes | 20.567 | 27.180 |
-| capabilities | 4.566 | 7.015 |
-| system | 30.187 | 42.551 |
-| network | 5.338 | 8.868 |
-| filesystems | 5.170 | 7.314 |
-| sessions | 16.815 | 21.722 |
-| services | 11.479 | 23.633 |
-| history_updates | 0.264 | 0.853 |
-| render | 4.758 | 9.563 |
-| total | 99.059 | 127.682 |
+| processes | 14.074 | 16.182 |
+| capabilities | 3.756 | 4.388 |
+| system | 9.911 | 12.506 |
+| network | 4.239 | 4.819 |
+| filesystems | 4.018 | 5.110 |
+| sessions | 11.372 | 14.997 |
+| services | 9.234 | 12.397 |
+| history_updates | 0.220 | 0.390 |
+| render | 3.575 | 4.517 |
+| total | 62.813 | 66.649 |
 
 ## Process-count scaling
 
@@ -45,8 +45,8 @@ These are deterministic fixtures, not thousands of live processes. The real coll
 
 | Processes | Fixture bytes | Median ms | P95 ms | Budget/coverage observation |
 |---:|---:|---:|---:|---|
-| 1000 | 120247 | 424.368 | 552.185 | I/O coverage 210/1000; collection budget reached |
-| 4096 | 472881 | 1131.792 | 1352.243 | I/O coverage 208/4096; collection budget reached |
+| 1000 | 120247 | 382.384 | 402.243 | I/O coverage 217/1000; collection budget reached |
+| 4096 | 472881 | 985.390 | 1065.134 | I/O coverage 223/4096; collection budget reached |
 
 ## Process and syscall overhead
 
@@ -82,14 +82,14 @@ strace: cleanup: waitpid(-1, __WALL): No child processes
 | cpu_model | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz |
 | logical_cpus_visible | 9 |
 | euid | 1000 |
-| processes_visible_before_benchmark | 3 |
+| processes_visible_before_benchmark | 2 |
 | terminal | 80 columns x 50 rows; real PTY; xterm-256color; C.UTF-8 |
 | location | ChatGPT execution workspace; not the Interactive workshop machine |
 
 ## Reproduce
 
 ```bash
-python3 tools/benchmark.py --runs 100 --upstream ../ext-it-motd/motd/10-system-info.sh
+python3 tools/benchmark.py --runs 100 --upstream /path/to/ext-it/motd/10-system-info.sh
 ```
 
 The benchmark is development tooling. Neither it nor Python is installed by the standalone MOTD.

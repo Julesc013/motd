@@ -11,23 +11,23 @@
     "scratch_size_bounded": true
   },
   "passed": true,
-  "cpu_percent": 98.5,
+  "cpu_percent": 100.0,
   "rss_KiB": 23364,
   "io_row_Bps": [
-    "8",
+    "4",
     "agent",
-    "6301",
-    "25811101",
-    "25817402",
+    "0",
+    "28435959",
+    "28435959",
     "motd-write-test"
   ],
-  "collector_wall_seconds_including_bash_start": 0.034572581999782415,
+  "collector_wall_seconds_including_bash_start": 0.023035734000586672,
   "scratch_bytes": 16777216,
   "euid": 1000,
   "raw_kernel_write_bytes": 16777216,
   "writer_age_bound_centiseconds": [
-    62,
-    66
+    56,
+    59
   ],
   "scratch_filesystem": "ext2/ext3",
   "test_correction": "Initial scratch path was tmpfs and correctly produced zero storage write_bytes; validation moved to a bounded regular file on the workspace filesystem.",
@@ -38,5 +38,5 @@
   ],
   "scratch_cleaned": true,
   "children_cleaned": true,
-  "collector_source_sha256": "fa83bf90ff61cc422ebcc21e753d508eaaa95654873bf2708b0e477ec6904cc3"
+  "collector_source_sha256": "0ccf238e30dbf49b40095ceb1ccddd6792d9a9e96b82de2bed43d8c08ffcb4f7"
 }

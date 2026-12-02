@@ -1,22 +1,268 @@
 {
-  "runtime_sha256": "2b0e0c5722c0ce720ef56e8218d82a5ca158b45f06008d62b96595b95ffc2860",
-  "reviewed_utc": "2026-12-02T07:39:32.003606+00:00",
-  "method": "Direct visual inspection of the terminal-cell rasterizations produced from actual PTY output",
-  "images": {
-    "examples/workshop-80x50.png": "946e4d676ba6507f7d020f11f9d7c439c76f328f16500b05a907f808bbaa2105",
-    "examples/workshop-80x50-light.png": "bca93ac717de76f63588e4f9891500314a3d00085d0f26f83e543dd6725e6533",
-    "examples/live/live-80x50.png": "cdabef3e5e19b3d8d6fdd0a1e80afe941bd94dbef73fea4cb7a462f4f3ddaaa7"
-  },
-  "observations": [
-    "Header and full dividers share margins and width",
-    "CPU/RAM tables align; unavailable panels omitted in live output",
-    "Whole devices are capacity rows; root usage is separate",
-    "Main fixture uses45 rows including final cursor; live capture33; neither scrolls at80x50",
-    "Fixture disclaimer visible; colours legible in both dark and light palettes"
+  "reviewed_utc": "2026-12-02T08:55:27.086268+00:00",
+  "runtime_sha256": "b87765dbc846ed8e38dcf957c247635a889d7e64c787660becb0662fe52cef76",
+  "source_unchanged": true,
+  "scope": "Actual PTY captures of the shipped Bash file; synthetic fixtures and a bounded live preparation-environment workload. No actual Interactive host access.",
+  "passed": true,
+  "capture_count": 12,
+  "visually_reviewed_image_count": 7,
+  "all_capture_artifact_hashes_match": true,
+  "all_80x50_captures_fit_without_scroll": true,
+  "capture_reports": [
+    {
+      "path": "examples/capture-report.json",
+      "sha256": "0a4451489cb762ab55c11fc40795208ba9f0ce506e0e2ffb8912fa52240fa112"
+    },
+    {
+      "path": "examples/live/capture-report.json",
+      "sha256": "f0e7d448a1568994c947bb68ccf49f76ec36cf6642aca04b26d676915d190351"
+    },
+    {
+      "path": "examples/cardinality/0/capture-report.json",
+      "sha256": "7f782d186b3cc8ca08a54ede3caa7956c7d969644aeb41bdb5485d6ee11f8ecc"
+    },
+    {
+      "path": "examples/cardinality/1/capture-report.json",
+      "sha256": "9859df567bfbe3efc391095e3012b3f46ac1527517923a83e5eabcc6c8e9f4c8"
+    },
+    {
+      "path": "examples/cardinality/2/capture-report.json",
+      "sha256": "f95622f820ab2b5f6091e04e0d4fe56a55077f66e079759d780a58a519773457"
+    },
+    {
+      "path": "examples/cardinality/3/capture-report.json",
+      "sha256": "ee4774144e1383d8eef770b6348cba2819d99ed99ecd92ad6d9126ba5914e899"
+    }
   ],
+  "captures": [
+    {
+      "capture_report": "examples/capture-report.json",
+      "name": "workshop-40x25",
+      "columns": 40,
+      "terminal_rows": 25,
+      "total_rows_including_cursor": 62,
+      "scrolled_rows": 37,
+      "max_logical_line_cells": 39,
+      "ansi_sha256": "36e7c934dbbc4d6e92920e3c5dbee3670880c5547a30fa71204fe633cee89e8c"
+    },
+    {
+      "capture_report": "examples/capture-report.json",
+      "name": "workshop-80x25",
+      "columns": 80,
+      "terminal_rows": 25,
+      "total_rows_including_cursor": 45,
+      "scrolled_rows": 20,
+      "max_logical_line_cells": 78,
+      "ansi_sha256": "4a44e4fd92eefe93bf3c164e65fbc1bd6d251bda3cb0b222d04c71b00bd1eca9"
+    },
+    {
+      "capture_report": "examples/capture-report.json",
+      "name": "workshop-80x50",
+      "columns": 80,
+      "terminal_rows": 50,
+      "total_rows_including_cursor": 45,
+      "scrolled_rows": 0,
+      "max_logical_line_cells": 78,
+      "ansi_sha256": "4a44e4fd92eefe93bf3c164e65fbc1bd6d251bda3cb0b222d04c71b00bd1eca9"
+    },
+    {
+      "capture_report": "examples/capture-report.json",
+      "name": "workshop-120x50",
+      "columns": 120,
+      "terminal_rows": 50,
+      "total_rows_including_cursor": 45,
+      "scrolled_rows": 0,
+      "max_logical_line_cells": 118,
+      "ansi_sha256": "8e8978c5678f63abf9925e0a6952d1a8a2434b400a6b620a24a9b3881d16ba10"
+    },
+    {
+      "capture_report": "examples/capture-report.json",
+      "name": "workshop-160x50",
+      "columns": 160,
+      "terminal_rows": 50,
+      "total_rows_including_cursor": 45,
+      "scrolled_rows": 0,
+      "max_logical_line_cells": 158,
+      "ansi_sha256": "ec4d89d72790c013d3f6bca96649fa158b8ecc53cb5098d1d854cfcb90cc274c"
+    },
+    {
+      "capture_report": "examples/capture-report.json",
+      "name": "workshop-80x50-ascii",
+      "columns": 80,
+      "terminal_rows": 50,
+      "total_rows_including_cursor": 45,
+      "scrolled_rows": 0,
+      "max_logical_line_cells": 78,
+      "ansi_sha256": "798cdf4e8235cbe580a6607eb32f7222bd45d230464e8edfb64209418460d988"
+    },
+    {
+      "capture_report": "examples/capture-report.json",
+      "name": "workshop-80x50-plain",
+      "columns": 80,
+      "terminal_rows": 50,
+      "total_rows_including_cursor": 45,
+      "scrolled_rows": 0,
+      "max_logical_line_cells": 78,
+      "ansi_sha256": "9f7c2767a770118aae72485e7bd0c055a4b4f5f3d0fca41d36ce757a180b541c"
+    },
+    {
+      "capture_report": "examples/live/capture-report.json",
+      "name": "live-80x50",
+      "columns": 80,
+      "terminal_rows": 50,
+      "total_rows_including_cursor": 30,
+      "scrolled_rows": 0,
+      "max_logical_line_cells": 78,
+      "ansi_sha256": "094c60e2729c12caf2c45d7de0e815a2aed4308f18305fc26469eb83285510ae"
+    },
+    {
+      "capture_report": "examples/cardinality/0/capture-report.json",
+      "name": "rows-0-80x50",
+      "columns": 80,
+      "terminal_rows": 50,
+      "total_rows_including_cursor": 28,
+      "scrolled_rows": 0,
+      "max_logical_line_cells": 78,
+      "ansi_sha256": "90f1062cdf0b2e7a5ac8a0ba2c9be221270c0c4cab3bb35a6096ec4cc120a1a6"
+    },
+    {
+      "capture_report": "examples/cardinality/1/capture-report.json",
+      "name": "rows-1-80x50",
+      "columns": 80,
+      "terminal_rows": 50,
+      "total_rows_including_cursor": 39,
+      "scrolled_rows": 0,
+      "max_logical_line_cells": 78,
+      "ansi_sha256": "7aa3d294ce4c204342cd985ee22227b444f6ee7a5ea87a7fe134d09cff406af8"
+    },
+    {
+      "capture_report": "examples/cardinality/2/capture-report.json",
+      "name": "rows-2-80x50",
+      "columns": 80,
+      "terminal_rows": 50,
+      "total_rows_including_cursor": 42,
+      "scrolled_rows": 0,
+      "max_logical_line_cells": 78,
+      "ansi_sha256": "6b0b2b3fecc4d0483d53aec1edc366e6fd0585172dd0edd17d314799f2f6a996"
+    },
+    {
+      "capture_report": "examples/cardinality/3/capture-report.json",
+      "name": "rows-3-80x50",
+      "columns": 80,
+      "terminal_rows": 50,
+      "total_rows_including_cursor": 45,
+      "scrolled_rows": 0,
+      "max_logical_line_cells": 78,
+      "ansi_sha256": "228677e6c741460b3e706fc8f67a8724c167295f9be541133535aa4662837760"
+    }
+  ],
+  "images": [
+    {
+      "png": "examples/workshop-80x50.png",
+      "png_sha256": "946e4d676ba6507f7d020f11f9d7c439c76f328f16500b05a907f808bbaa2105",
+      "capture_report": "examples/capture-report.json",
+      "total_rows_including_cursor": 45,
+      "scrolled_rows": 0,
+      "visually_reviewed": true,
+      "method": "Direct inspection of the PNG through view_image",
+      "observations": [
+        "Header and full section dividers share boundaries.",
+        "CPU and RAM panels each show three observed rows; disk I/O shows three independently ranked rows.",
+        "All three current sessions and the simulation label remain visible without scroll.",
+        "Long names use deliberate ellipses within aligned columns."
+      ]
+    },
+    {
+      "png": "examples/workshop-80x50-light.png",
+      "png_sha256": "bca93ac717de76f63588e4f9891500314a3d00085d0f26f83e543dd6725e6533",
+      "capture_report": "examples/capture-report.json",
+      "total_rows_including_cursor": 45,
+      "scrolled_rows": 0,
+      "visually_reviewed": true,
+      "method": "Direct inspection of the PNG through view_image",
+      "observations": [
+        "Same terminal cells and geometry as the dark theme.",
+        "Headings, body text, state colors and dim annotations remain readable on the light background."
+      ]
+    },
+    {
+      "png": "examples/cardinality/1/rows-1-80x50.png",
+      "png_sha256": "2c7ce185e5564a5ad787d3419c3b7853ee0a344dc15a9fb83e426d1d450b7172",
+      "capture_report": "examples/cardinality/1/capture-report.json",
+      "total_rows_including_cursor": 39,
+      "scrolled_rows": 0,
+      "visually_reviewed": true,
+      "method": "Direct inspection of the PNG through view_image",
+      "observations": [
+        "Each process table has exactly one row and the session section has exactly one row.",
+        "No dash placeholders or reserved blank process rows are present."
+      ]
+    },
+    {
+      "png": "examples/cardinality/2/rows-2-80x50.png",
+      "png_sha256": "478dd114bb4e25014ec6135e082484d62abf0f9e78d98142c2e7e7fa8845cb37",
+      "capture_report": "examples/cardinality/2/capture-report.json",
+      "total_rows_including_cursor": 42,
+      "scrolled_rows": 0,
+      "visually_reviewed": true,
+      "method": "Direct inspection of the PNG through view_image",
+      "observations": [
+        "Each process table has exactly two rows and the session section has exactly two rows.",
+        "The measured zero I/O row remains visible as a real observation."
+      ]
+    },
+    {
+      "png": "examples/cardinality/3/rows-3-80x50.png",
+      "png_sha256": "735174e06dbde9ba595c0324e729e49a63e22c95156736a297dfca5da22d7a61",
+      "capture_report": "examples/cardinality/3/capture-report.json",
+      "total_rows_including_cursor": 45,
+      "scrolled_rows": 0,
+      "visually_reviewed": true,
+      "method": "Direct inspection of the PNG through view_image",
+      "observations": [
+        "Each process table has exactly three rows and the session section has exactly three rows.",
+        "I/O coverage is labelled 3/3 for this reduced fixture."
+      ]
+    },
+    {
+      "png": "examples/cardinality/0/rows-0-80x50.png",
+      "png_sha256": "62d0517b817672759e60966131903e04bd0aede968459b8ab1a1511cd6d3f123",
+      "capture_report": "examples/cardinality/0/capture-report.json",
+      "total_rows_including_cursor": 28,
+      "scrolled_rows": 0,
+      "visually_reviewed": true,
+      "method": "Direct inspection of the PNG through view_image",
+      "observations": [
+        "The missing process snapshot produces one Top processes: run htop hint.",
+        "Known empty session providers produce a compact none reported line.",
+        "No empty CPU, RAM, I/O or session table remains."
+      ]
+    },
+    {
+      "png": "examples/live/live-80x50.png",
+      "png_sha256": "ea3cc6304d5d015f5a6e6bc54f9dc8ee00febc55be7be81f38bf58acad4459b0",
+      "capture_report": "examples/live/capture-report.json",
+      "total_rows_including_cursor": 30,
+      "scrolled_rows": 0,
+      "visually_reviewed": true,
+      "method": "Direct inspection of the PNG through view_image",
+      "observations": [
+        "Real bounded CPU and scratch-write children appear in the process tables.",
+        "I/O coverage is labelled 4/4; the write child leads observed I/O.",
+        "The compact session line explicitly retains logind unavailable.",
+        "No empty process panels or unintended clipping appear."
+      ]
+    }
+  ],
+  "live_workload_cleanup": {
+    "scratch_cleaned": true,
+    "children_cleaned": true
+  },
   "limitations": [
-    "PNG uses fixed bundled palette; actual terminal theme can differ",
-    "Live capture is execution environment, not workshophost",
-    "Narrow25rowmatrices intentionally scroll; fulltranscriptsretained"
+    "The verbose fixture scrolls at 40x25 and 80x25; those PNGs show the final viewport and the complete ANSI/full-text transcripts are retained.",
+    "PNG colors use the bundled dark/light ANSI palettes; actual SSH terminal themes can differ.",
+    "The zero variant is an unavailable process snapshot plus zero sessions reported by successful fixture providers; it is not a complete zero-process enumeration.",
+    "Availability-aware fallback hints can differ across hosts depending on installed viewers.",
+    "The live capture is from the preparation environment, not the workshop machine."
   ]
 }

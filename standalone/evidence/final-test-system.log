@@ -1,0 +1,13 @@
+test_disabled_hardware_does_not_open_cpu_sources (__main__.SystemTests.test_disabled_hardware_does_not_open_cpu_sources) ... ok
+test_empty_model_field_keeps_searching_for_a_value (__main__.SystemTests.test_empty_model_field_keeps_searching_for_a_value) ... ok
+test_kernel_cpu_count_handles_sparse_ids_and_ignores_other_statistics (__main__.SystemTests.test_kernel_cpu_count_handles_sparse_ids_and_ignores_other_statistics) ... ok
+test_missing_cpuinfo_keeps_kernel_count (__main__.SystemTests.test_missing_cpuinfo_keeps_kernel_count) ... ok
+test_missing_model_does_not_lose_known_cpu_count (__main__.SystemTests.test_missing_model_does_not_lose_known_cpu_count) ... ok
+test_missing_stat_falls_back_to_complete_cpuinfo_count (__main__.SystemTests.test_missing_stat_falls_back_to_complete_cpuinfo_count) ... ok
+test_model_can_precede_processor_rows_and_keeps_first_value (__main__.SystemTests.test_model_can_precede_processor_rows_and_keeps_first_value) ... ok
+test_stat_without_cpu_rows_falls_back_to_cpuinfo (__main__.SystemTests.test_stat_without_cpu_rows_falls_back_to_cpuinfo) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.088s
+
+OK

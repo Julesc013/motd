@@ -1,0 +1,22 @@
+test_actual_zero_one_two_three_and_excess_process_counts (__main__.AdaptiveTests.test_actual_zero_one_two_three_and_excess_process_counts) ... ok
+test_asymmetric_panels_use_only_the_larger_actual_row_count (__main__.AdaptiveTests.test_asymmetric_panels_use_only_the_larger_actual_row_count) ... ok
+test_configurable_maximum_one_two_three_and_ten (__main__.AdaptiveTests.test_configurable_maximum_one_two_three_and_ten) ... ok
+test_disabled_process_sections_have_no_hint (__main__.AdaptiveTests.test_disabled_process_sections_have_no_hint) ... ok
+test_hint_fallback_quotes_actual_source_path_and_does_not_assume_install (__main__.AdaptiveTests.test_hint_fallback_quotes_actual_source_path_and_does_not_assume_install) ... ok
+test_hint_prefers_available_viewer_without_running_it (__main__.AdaptiveTests.test_hint_prefers_available_viewer_without_running_it) ... ok
+test_invalid_process_maxima_fail_instead_of_silently_expanding (__main__.AdaptiveTests.test_invalid_process_maxima_fail_instead_of_silently_expanding) ... ok
+test_io_hint_only_suggests_installed_monitor_and_does_not_run_it (__main__.AdaptiveTests.test_io_hint_only_suggests_installed_monitor_and_does_not_run_it) ... ok
+test_missing_snapshot_has_one_hint_and_no_empty_process_panels (__main__.AdaptiveTests.test_missing_snapshot_has_one_hint_and_no_empty_process_panels) ... ok
+test_narrow_fallback_and_rows_stay_inside_terminal_width (__main__.AdaptiveTests.test_narrow_fallback_and_rows_stay_inside_terminal_width) ... ok
+test_narrow_hints_keep_the_entire_command_visible (__main__.AdaptiveTests.test_narrow_hints_keep_the_entire_command_visible) ... ok
+test_partial_io_retains_observations_and_offers_inspection (__main__.AdaptiveTests.test_partial_io_retains_observations_and_offers_inspection) ... ok
+test_real_zero_process_measurements_keep_their_rows (__main__.AdaptiveTests.test_real_zero_process_measurements_keep_their_rows) ... ok
+test_session_count_zero_one_two_three_and_thirty_is_not_process_capped (__main__.AdaptiveTests.test_session_count_zero_one_two_three_and_thirty_is_not_process_capped) ... ok
+test_snapshot_timeout_shows_one_actionable_hint_without_empty_tables (__main__.AdaptiveTests.test_snapshot_timeout_shows_one_actionable_hint_without_empty_tables) ... ok
+test_unavailable_sessions_are_not_reported_as_zero (__main__.AdaptiveTests.test_unavailable_sessions_are_not_reported_as_zero) ... ok
+test_unreadable_io_keeps_cpu_ram_and_adds_only_io_hint (__main__.AdaptiveTests.test_unreadable_io_keeps_cpu_ram_and_adds_only_io_hint) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 1.231s
+
+OK

@@ -1,7 +1,7 @@
 {
-  "captured_utc": "2026-12-02T07:38:32.098031+00:00",
+  "captured_utc": "2026-12-02T08:53:36.162763+00:00",
   "data_origin": "LIVE preparation Linux environment with bounded real CPU/RAM and scratch-write children; not Interactive's machine",
-  "runtime_sha256": "2b0e0c5722c0ce720ef56e8218d82a5ca158b45f06008d62b96595b95ffc2860",
+  "runtime_sha256": "b87765dbc846ed8e38dcf957c247635a889d7e64c787660becb0662fe52cef76",
   "runtime": "workshop-motd.sh; only Bash and standard Linux utilities in production",
   "capture": "real pseudo-terminal, original stdout/stderr bytes retained",
   "viewport": "final terminal screen after the MOTD completes, without an added prompt",
@@ -11,14 +11,14 @@
       "columns": 80,
       "rows": 50,
       "exit_code": 0,
-      "elapsed_seconds": 0.118438,
+      "elapsed_seconds": 0.104421,
       "ansi": "live-80x50.ansi",
-      "ansi_sha256": "ec1a7ab1e25f9f99b6207a37e986d71eabb87948039285f2a889a0b1ba703b0f",
+      "ansi_sha256": "094c60e2729c12caf2c45d7de0e815a2aed4308f18305fc26469eb83285510ae",
       "max_logical_line_cells": 78,
       "plain": false,
       "ascii": false,
       "renderer": {
-        "source_sha256": "ec1a7ab1e25f9f99b6207a37e986d71eabb87948039285f2a889a0b1ba703b0f",
+        "source_sha256": "094c60e2729c12caf2c45d7de0e815a2aed4308f18305fc26469eb83285510ae",
         "columns": 80,
         "terminal_rows": 50,
         "image_rows": 50,
@@ -28,14 +28,14 @@
         "image_height_px": 1200,
         "full_scrollback": false,
         "scrolled_rows": 0,
-        "total_rows_including_cursor": 33,
+        "total_rows_including_cursor": 30,
         "cursor_column_0_based": 0,
-        "cursor_row_0_based": 32,
+        "cursor_row_0_based": 29,
         "palette": "fixed bundled dark ANSI palette; terminal theme may differ",
         "font": "DejaVu Sans Mono 20px, normal/bold",
         "unsupported_glyphs": [],
         "png": "live-80x50.png",
-        "png_sha256": "cdabef3e5e19b3d8d6fdd0a1e80afe941bd94dbef73fea4cb7a462f4f3ddaaa7",
+        "png_sha256": "ea3cc6304d5d015f5a6e6bc54f9dc8ee00febc55be7be81f38bf58acad4459b0",
         "screen_text": "live-80x50.screen.txt"
       },
       "geometry": {
@@ -61,16 +61,11 @@
             "row": 23,
             "left_margin": 2,
             "cells": 76
-          },
-          {
-            "row": 30,
-            "left_margin": 2,
-            "cells": 76
           }
         ]
       },
       "light_theme": {
-        "source_sha256": "ec1a7ab1e25f9f99b6207a37e986d71eabb87948039285f2a889a0b1ba703b0f",
+        "source_sha256": "094c60e2729c12caf2c45d7de0e815a2aed4308f18305fc26469eb83285510ae",
         "columns": 80,
         "terminal_rows": 50,
         "image_rows": 50,
@@ -80,24 +75,24 @@
         "image_height_px": 1200,
         "full_scrollback": false,
         "scrolled_rows": 0,
-        "total_rows_including_cursor": 33,
+        "total_rows_including_cursor": 30,
         "cursor_column_0_based": 0,
-        "cursor_row_0_based": 32,
+        "cursor_row_0_based": 29,
         "palette": "fixed bundled light ANSI palette; terminal theme may differ",
         "font": "DejaVu Sans Mono 20px, normal/bold",
         "unsupported_glyphs": [],
         "png": "live-80x50-light.png",
-        "png_sha256": "b744fa06ca36f75bbb6d518fd3fc5158da02a21c77e238c5d4264856e6f8c82f",
+        "png_sha256": "5fabe1aaefb34b81b0f5789baa47b956a91d6ab4ef5d135b649f834df21b70c5",
         "screen_text": "live-80x50-light.screen.txt"
       }
     }
   ],
   "live_workload": {
-    "cpu_pid": 6191,
-    "write_pid": 6192,
+    "cpu_pid": 5,
+    "write_pid": 6,
     "scratch_bytes": 16777216,
     "resident_allocation_bytes": 16777216,
-    "scratch_path": "/workspace/scratch/a8ab9726ca3f/motd-v3/standalone/.motd-live-load-hx6uyron/scratch.bin",
+    "scratch_path": "/workspace/scratch/a8ab9726ca3f/motd-v3/standalone/.motd-live-load-zmbvn2e0/scratch.bin",
     "description": "CPU loop with 16 MiB resident allocation; one 16 MiB regular-file write followed by an idle hold; lifetime averages",
     "warmup_seconds": 0.5,
     "scratch_cleaned": true,

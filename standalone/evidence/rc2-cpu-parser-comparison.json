@@ -1,0 +1,170 @@
+{
+  "scope": "Synthetic CPU parser only; excludes other collection, rendering and process startup; does not represent the workshop machine",
+  "baseline": "HEAD:standalone/workshop-motd.sh",
+  "baseline_block_sha256": "5b2fc0ef4657b7a2063b2b5d1726e5366fc5b08c1ff35860c998e19d57e7ccf6",
+  "candidate_block_sha256": "8f6b60d48cc96a787cce87229059d7614c823c15adb7c81c58dd7771c9f2eff4",
+  "kernel": "6.18.64",
+  "bash": "GNU bash, version 5.2.37(1)-release (x86_64-pc-linux-gnu)",
+  "method": "20 alternating-order pairs after one warm-up pair; Bash EPOCHREALTIME; microseconds; synthetic x86-like cpuinfo with 20 metadata lines per processor; values checked on every iteration",
+  "results": {
+    "9": {
+      "raw_us": {
+        "old": [
+          3899,
+          3628,
+          5342,
+          3432,
+          2387,
+          1771,
+          4059,
+          3080,
+          3648,
+          2825,
+          4183,
+          3743,
+          3353,
+          2861,
+          2319,
+          2205,
+          1045,
+          2788,
+          3833,
+          3247
+        ],
+        "new": [
+          2242,
+          227,
+          300,
+          324,
+          2616,
+          225,
+          1152,
+          249,
+          339,
+          994,
+          1194,
+          2129,
+          677,
+          1317,
+          949,
+          201,
+          2405,
+          289,
+          250,
+          861
+        ]
+      },
+      "median_us": {
+        "old": 3300.0,
+        "new": 769.0
+      },
+      "paired_median_saved_us": 2442.5
+    },
+    "32": {
+      "raw_us": {
+        "old": [
+          4380,
+          4888,
+          3796,
+          4321,
+          7013,
+          4103,
+          4400,
+          5263,
+          3673,
+          4189,
+          4667,
+          4005,
+          3697,
+          6174,
+          3790,
+          3874,
+          4360,
+          4771,
+          5031,
+          4908
+        ],
+        "new": [
+          523,
+          439,
+          488,
+          417,
+          451,
+          469,
+          821,
+          870,
+          498,
+          418,
+          441,
+          451,
+          487,
+          472,
+          739,
+          864,
+          427,
+          477,
+          451,
+          676
+        ]
+      },
+      "median_us": {
+        "old": 4370.0,
+        "new": 474.5
+      },
+      "paired_median_saved_us": 3880.5
+    },
+    "256": {
+      "raw_us": {
+        "old": [
+          29872,
+          29027,
+          29628,
+          30002,
+          28626,
+          30371,
+          32193,
+          28939,
+          29825,
+          30362,
+          28273,
+          30257,
+          30553,
+          29401,
+          30585,
+          30849,
+          28523,
+          29101,
+          30184,
+          28770
+        ],
+        "new": [
+          3381,
+          3231,
+          3168,
+          2917,
+          2900,
+          2949,
+          2835,
+          2836,
+          3104,
+          2734,
+          3590,
+          3735,
+          2878,
+          2729,
+          3227,
+          2850,
+          2966,
+          3090,
+          3106,
+          2844
+        ]
+      },
+      "median_us": {
+        "old": 29848.5,
+        "new": 2957.5
+      },
+      "paired_median_saved_us": 26597.0
+    }
+  }
+}

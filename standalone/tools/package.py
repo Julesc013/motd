@@ -67,11 +67,15 @@ def main():
         'README.md': 'INSTALL.md',
         'verification-report.md': 'verification-report.md',
         'benchmark-results.md': 'benchmark-results.md',
+        'evidence/rc2-comparison.md': 'rc2-comparison.md',
         'examples/workshop-80x50.png': 'workshop-80x50.png',
         'examples/workshop-80x50-light.png': 'workshop-80x50-light.png',
         'examples/workshop-80x50.ansi': 'workshop-80x50.ansi',
         'examples/live/live-80x50.png': 'live-80x50.png',
         'examples/live/live-80x50.ansi': 'live-80x50.ansi',
+        'examples/cardinality/0/rows-0-80x50.png': 'unavailable-80x50.png',
+        'examples/cardinality/1/rows-1-80x50.png': 'one-row-80x50.png',
+        'examples/cardinality/2/rows-2-80x50.png': 'two-rows-80x50.png',
     }
     for source, name in selected.items():
         (args.out / name).write_bytes(files[source])

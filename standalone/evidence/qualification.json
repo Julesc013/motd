@@ -1,43 +1,72 @@
 {
-  "runtime_sha256": "2b0e0c5722c0ce720ef56e8218d82a5ca158b45f06008d62b96595b95ffc2860",
-  "qualified_utc": "2026-12-02T07:39:32.004322+00:00",
-  "passed_checks": 139,
+  "runtime_sha256": "b87765dbc846ed8e38dcf957c247635a889d7e64c787660becb0662fe52cef76",
+  "qualification_started_utc": "2026-12-02T08:50:21.923528+00:00",
+  "qualified_utc": "2026-12-02T08:50:36.983134+00:00",
+  "passed_checks": 175,
   "blocked_checks": 5,
   "failed_checks": 0,
   "groups": [
     {
       "name": "Runtime contracts",
-      "passed": 26,
+      "passed": 28,
+      "blocked": 0,
+      "failed": 0,
       "evidence": "runtime.json"
     },
     {
       "name": "Process collector fixtures",
-      "passed": 19,
+      "passed": 28,
+      "blocked": 0,
+      "failed": 0,
       "evidence": "processes.json"
     },
     {
       "name": "V3 collector/session regressions",
       "passed": 20,
+      "blocked": 0,
+      "failed": 0,
       "evidence": "v3-collectors.json"
     },
     {
       "name": "V3 display/storage/service regressions",
       "passed": 12,
+      "blocked": 0,
+      "failed": 0,
       "evidence": "v3-display.json"
     },
     {
       "name": "V3 isolated startup/installer regressions",
       "passed": 17,
+      "blocked": 0,
+      "failed": 0,
       "evidence": "v3-startup.json"
+    },
+    {
+      "name": "Adaptive rows and actionable fallbacks",
+      "passed": 17,
+      "blocked": 0,
+      "failed": 0,
+      "evidence": "adaptive.json"
+    },
+    {
+      "name": "System CPU collection regressions",
+      "passed": 8,
+      "blocked": 0,
+      "failed": 0,
+      "evidence": "system.json"
     },
     {
       "name": "Real same-user CPU/RAM/I/O workload checks",
       "passed": 8,
+      "blocked": 0,
+      "failed": 0,
       "evidence": "processes-live.json"
     },
     {
       "name": "Installation and real SSH integration",
       "passed": 37,
+      "blocked": 5,
+      "failed": 0,
       "evidence": "integration.json"
     }
   ],
@@ -45,6 +74,26 @@
   "actual_workshop_host_accessed": false,
   "preview_reports": [
     "examples/capture-report.json",
-    "examples/live/capture-report.json"
+    "examples/live/capture-report.json",
+    "examples/cardinality/report.json"
+  ],
+  "gates": {
+    "bash_syntax": true,
+    "ordinary_user_euid": 1000
+  },
+  "versions": {
+    "python": "3.12.16",
+    "kernel": "6.18.64",
+    "bash": "GNU bash, version 5.2.37(1)-release (x86_64-pc-linux-gnu)"
+  },
+  "limitations": [
+    "Test sshd used UsePAM=no; no actual host PAM session integration was exercised.",
+    "Rootless namespace maps only the invoking host UID; cross-UID process visibility is not established by these tests.",
+    "This run covers the installed Debian 13 / Bash 5.2 / OpenSSH versions, not every proposed platform.",
+    "real_ssh_multiplexed_login_1_once: Execution environment denied OpenSSH's Unix control socket before the remote session could start",
+    "real_ssh_multiplexed_login_2_once: Execution environment denied OpenSSH's Unix control socket before the remote session could start",
+    "real_rsync_integration: rsync is not installed in this execution environment",
+    "real_tmux_integration: tmux is not installed in this execution environment",
+    "real_screen_integration: screen is not installed in this execution environment"
   ]
 }

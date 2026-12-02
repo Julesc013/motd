@@ -5,12 +5,12 @@
   System:      Debian GNU/Linux 13 (trixie) | x86_64 | container-other[0m
   Kernel:      6.18.64[0m
   CPU:         Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz (9 logical)[0m
-  Uptime:      0d 01h 07m[0m
+  Uptime:      0d 02h 20m[0m
   Network:     unavailable or no relevant address[0m
-  Load:        0.16, 0.08, 0.03[0m
+  Load:        0.10, 0.14, 0.09[0m
 
   [36m--- Resources --------------------------------------------------------------[0m
-  RAM          821.4 MiB / 9.7 GiB       [32m##[2m..............................[0m   8%[0m
+  RAM          845.5 MiB / 9.7 GiB       [32m##[2m..............................[0m   8%[0m
   Swap:        none configured[0m
   Root /       0 B / 4.8 GiB             [32m[2m................................[0m   0%[0m
 

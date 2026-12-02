@@ -211,10 +211,36 @@ class RuntimeTests(unittest.TestCase):
         self.assertNotIn('microseconds', result.stdout)
 
     def test_invalid_cli_is_rejected(self):
-        for args in (['--width', '0'], ['--width', 'abc'], ['--nonsense'], ['--install', '--show']):
+        for args in (['--width', '0'], ['--width', 'abc'], ['--width', str(2**64 + 80)],
+                     ['--width', '9' * 200], ['--width'], ['--top', '0'], ['--top', '11'],
+                     ['--top', '-1'], ['--top', 'abc'], ['--top', '9' * 200], ['--top'],
+                     ['--nonsense'], ['--install', '--show']):
             with self.subTest(args=args):
                 result = subprocess.run(['bash', str(SCRIPT), *args], capture_output=True, timeout=3)
                 self.assertNotEqual(result.returncode, 0)
+
+    def test_environment_width_cannot_wrap_signed_integer_arithmetic(self):
+        result = subprocess.run(['bash', str(SCRIPT), '--show', '--fixture', str(self.data),
+                                 '--plain', '--ascii'], capture_output=True, text=True,
+                                env=dict(os.environ, TERM='dumb', COLUMNS=str(2**64 + 40)), timeout=4)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(len(result.stdout.splitlines()[0]), 78)
+
+    def test_thresholds_accept_decimal_zeros_and_reject_reversed_ranges(self):
+        script = Path(self.temp.name) / 'thresholds.sh'
+        source = SCRIPT.read_text().replace('COLOR=auto', 'COLOR=always', 1)
+        for warn, critical in [('008', '009'), ('100', '20'), ('999', '999')]:
+            with self.subTest(warn=warn, critical=critical):
+                script.write_text(source.replace('WARN_PERCENT=70', 'WARN_PERCENT=' + warn, 1)
+                                  .replace('CRIT_PERCENT=90', 'CRIT_PERCENT=' + critical, 1))
+                output = self.run_motd(script=script).stdout
+                self.assertIn('Interactive | Workshop', output)
+                if warn == '008':
+                    self.assertIn('\x1b[31m', output)
+                else:
+                    # Invalid/reversed thresholds fall back to 70/90; fixture RAM62% is green.
+                    ram = next(line for line in output.splitlines() if line.startswith('  RAM '))
+                    self.assertIn('\x1b[32m', ram)
 
     def test_bounded_command_timeout_and_status(self):
         source = SCRIPT.read_text()

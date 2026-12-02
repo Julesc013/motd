@@ -1,10 +1,12 @@
-# Interactive Workshop MOTD 3.0.0-rc.1
+# Interactive Workshop MOTD 3.0.0-rc.2
 
 A single installed Bash file, derived from [EXT-IT/motd](https://github.com/EXT-IT/motd), for a Linux workshop machine. It shows a verbose, coloured overview once when an interactive Bash SSH login starts. There is no production Python dependency, separate configuration file, background sampler, timer or cache.
 
-This is the standalone component on the [`new` branch](https://github.com/Julesc013/motd/tree/new/standalone), released as the [`workshop-v3.0.0-rc.1` prerelease](https://github.com/Julesc013/motd/releases/tag/workshop-v3.0.0-rc.1). Its version is separate from the repository's Python configurator.
+This is the standalone component on the [`new` branch](https://github.com/Julesc013/motd/tree/new/standalone), released as the [`workshop-v3.0.0-rc.2` prerelease](https://github.com/Julesc013/motd/releases/tag/workshop-v3.0.0-rc.2). Its version is separate from the repository's Python configurator.
 
 V3 addresses the supplied Debian workshop captures: optional probes could consume the collection budget before `ps`; newer `who` output shifted session columns; firmware and partition mount rows cluttered the resource section; and unavailable providers left empty tables. It preserves the existing dashboard style while correcting those behaviours. Fastfetch suppression is an explicit option because the notes leave that preference undecided.
+
+RC2 makes the process maximum directly selectable with `--top N`, retains only observed rows, adds an actionable command hint when process data cannot be shown, and keeps every reported session. It reduces work on process candidates that cannot enter the displayed leaders and shortens CPU-model parsing on large machines. The installed artifact remains one Bash file.
 
 ## Install
 
@@ -49,6 +51,9 @@ The complete component package also includes an internal `SHA256SUMS` manifest f
 ```bash
 # Show current data manually, even from a local terminal.
 bash /etc/profile.d/workshop-motd.sh --show
+
+# Show at most one process per metric for this invocation; sessions stay uncapped.
+bash /etc/profile.d/workshop-motd.sh --show --top 1
 
 # Plain ASCII output, suitable for saving in a log.
 bash /etc/profile.d/workshop-motd.sh --show --plain --ascii
@@ -110,10 +115,10 @@ The script does not change SSH/PAM configuration, `/etc/motd`, `/etc/issue`, or 
 | Resources | RAM and swap usage bars; root filesystem usage; whole-disk device names and capacities |
 | Services | One batched systemd state query for recognised installed units; observed inactive, failed and masked states remain visible; unknown optional rows are hidden |
 | Updates | A readable existing update-notifier count, including a known zero; omitted when the cache is unavailable; reboot-required notice when present |
-| Top CPU | Three processes by `ps` CPU lifetime percentage |
-| Top RAM | Three processes by current RSS, in MiB |
-| Top disk I/O | Three readable processes ranked by lifetime read-plus-write byte rate; separate read, write and combined MiB/s columns |
-| Current sessions | Reported sessions across accounts, including multiple terminals for the same user; `who`, logind and current SSH metadata are reconciled conservatively |
+| Top CPU | Up to three observed processes by `ps` CPU lifetime percentage |
+| Top RAM | Up to three observed processes by current RSS, in MiB |
+| Top disk I/O | Up to three readable processes ranked by lifetime read-plus-write byte rate; separate read, write and combined MiB/s columns |
+| Current sessions | Every reported session across accounts, including multiple terminals for the same user; `who`, logind and current SSH metadata are reconciled conservatively; no process-count cap |
 | Recent logins | Up to three readable completed login records for the current account from `last`; omitted when unavailable or empty |
 
 The service catalogue includes SSH, FTP, TFTP, RDP, SMART daemon, Samba, NFS, DNS/PXE, DHCP, firewall, databases, web servers, monitoring, backup and security services. Only recognised installed services with useful observed states are normally displayed. Add company-required units to `REQUIRED_SERVICES` to retain explicit `missing` or `unknown` rows when a requirement cannot be established.
@@ -124,7 +129,11 @@ The service catalogue includes SSH, FTP, TFTP, RDP, SMART daemon, Samba, NFS, DN
 
 Root filesystem usage is never assigned to an assumed parent disk: LVM, RAID and other arrangements can span devices, and raw disks do not have a meaningful filesystem-used percentage. The collector reads existing kernel metadata without invoking SMART, scanning devices or mounting anything.
 
-Empty CPU, RAM-process and I/O tables are omitted. Missing memory/storage observations, unknown optional service states, absent update data and empty recent history no longer produce explanatory placeholder rows in the normal dashboard. Known zero measurements remain valid data. A populated I/O table keeps its brief coverage/measurement note; detailed absence and timeout reasons remain available through `--profile` or `--doctor`.
+Process tables contain only the rows actually observed, up to the configured maximum. One observed process produces one row per enabled metric; two produce two; a real zero CPU or I/O value is still a valid observation. Adjacent CPU/RAM panels use the larger observed row count, so a shorter neighbour may have empty cells but no extra whole placeholder rows. Sessions are independent: one session has one data row at ordinary widths, while 30 sessions retain all 30. Narrow terminals can wrap a record onto multiple physical lines.
+
+Empty process tables and their column headings are omitted. If CPU/RAM observations are unavailable, the dashboard shows one `Top processes: run htop` hint when `htop` is installed, otherwise `top` when available. Missing or partial I/O observations get a `Disk I/O` hint for installed `iotop`, or a shell-quoted invocation of this script with `--doctor`. No suggested command is launched or installed. `iotop` can require privileges and kernel accounting support; see its [Debian manual](https://manpages.debian.org/trixie/iotop/iotop.8.en.html). If all process observations are missing, one shared hint keeps the display compact. Disabled sections generate no hints.
+
+An empty session list becomes one `Sessions:` status line, distinguishing a successful provider reporting none from unavailable providers. Missing memory/storage observations, unknown optional service states, absent update data and empty recent history are omitted. A populated I/O table retains its coverage/measurement note; detailed absence and timeout reasons remain available through `--profile` or `--doctor`. Long diagnostic command paths wrap at the terminal width and must be rejoined if copied from several screen lines.
 
 Default colours use standard ANSI foreground colours with no forced background. Warnings and states also have text labels. `NO_COLOR`, `TERM=dumb`, ASCII fallback and explicit plain mode are supported. All observed names and strings are sanitised for terminal controls; non-ASCII data characters become `?` to keep cell widths predictable without a Unicode-width runtime library. Decorative borders can remain Unicode in a UTF-8 terminal.
 
@@ -154,6 +163,8 @@ Matching uses exact user/terminal identity where available. For a record without
 
 One batched `ps` call supplies CPU/RAM rankings; one batched systemctl call supplies service states; one `df` call supplies root filesystem usage. Direct Bash `/proc` and sysfs reads avoid spawning a command for each I/O record or disk. There is no production Python, `top` sampling loop, `pidstat` delay, package refresh, public-IP request, network service probe, SMART scan or persistent write during display.
 
+Selecting `--top 1` reduces retained-ranking and formatting work; it does not permit examining only one arbitrary process. CPU/RAM still consider all valid captured candidates, and I/O considers the readable candidates reached within its allowance. RC2 rejects candidates below an established cutoff before formatting them, skips disabled metric rankings, and avoids opening I/O metadata when its counters are unreadable. The logical CPU count comes from kernel `cpuN` records, allowing CPU-model parsing to stop at the first nonempty model; a full `cpuinfo` fallback remains when the kernel count is unavailable. This count is not a per-process CPU quota.
+
 The default external probe timeout is 150 ms; the cooperative collection budget is 400 ms. V3 gives the process collector first priority with a separate 200 ms allowance **within** that overall budget. It runs the single bounded `ps` observation before optional system/session/service probes, so those probes cannot consume its allowance first. I/O traversal stops at the process allowance, leaving the remaining overall time for other providers. This adds no intentional sleep.
 
 A timeout has a short termination grace. These allowances **are not hard end-to-end deadlines**: captured CPU/RAM rows still need ranking, and output still needs rendering. Kernel I/O stalls and filesystem behaviour also prevent an unconditional shell-level ceiling. Large process namespaces can therefore exceed the collection budget while retaining captured CPU/RAM rows and only partial I/O coverage. See [benchmark-results.md](benchmark-results.md) for the measured distribution, per-stage timings, scaling and exact conditions for the released bytes.
@@ -164,7 +175,7 @@ One installed file does not mean one operating-system process. Bash uses an isol
 
 Edit the clearly marked **EDITABLE COMPANY DEFAULTS** block near the top of your deployment copy, then rerun the install command. Keep that copy in your own source control and deploy the same reviewed file across machines.
 
-Relevant defaults are `COMPANY_NAME`, `MOTD_SUBTITLE`, `MAX_WIDTH`, `COLOR`, `UNICODE`, `TOP_COUNT`, `SHOW_*`, warning/critical percentages, `PROBE_TIMEOUT_MS`, `PROCESS_BUDGET_MS`, `TOTAL_BUDGET_MS`, service candidates, required services, and a footer. Use `true` or `false` for `SHOW_*`. Numeric settings use ordinary decimal integers. `TOP_COUNT` supports 1–10; the workshop default is three.
+Relevant defaults are `COMPANY_NAME`, `MOTD_SUBTITLE`, `MAX_WIDTH`, `COLOR`, `UNICODE`, `TOP_COUNT`, `SHOW_*`, warning/critical percentages, `PROBE_TIMEOUT_MS`, `PROCESS_BUDGET_MS`, `TOTAL_BUDGET_MS`, service candidates, required services, and a footer. Use `true` or `false` for `SHOW_*`. Numeric settings use ordinary decimal integers. `TOP_COUNT` supports 1–10; the workshop default is three. Change that inline setting and reinstall to persist the maximum for SSH logins. `--top 1`, `--top 2` or `--top 3` overrides it for one manual invocation; it does not edit the file. The setting never limits sessions, devices or recent-login history.
 
 `SHOW_SECURITY_DETAIL=false` is deliberate: the core security/service status remains enabled, while extra fail2ban and Docker queries are available with `--details`. Broad audit-log scans, remote checks and package-manager refreshes are not part of the SSH path. Docker access may itself require additional account permissions.
 
@@ -202,16 +213,21 @@ python3 tests/test-processes.py
 python3 tests/test-v3-collectors.py
 python3 tests/test-v3-display.py
 python3 tests/test-v3-startup.py
+python3 tests/test-adaptive.py
+python3 tests/test-system.py
 python3 tests/test-processes.py --live-check
 python3 tests/test-integration.py
 python3 tools/capture.py --fixture tests/fixtures/workshop --matrix
 python3 tools/capture.py --live-load --out examples/live --prefix live
+python3 tools/capture_variants.py
 python3 tools/benchmark.py --runs 100
 ```
 
 Run from the complete component package, or `cd standalone` in the repository checkout. The integration/startup harnesses need `bwrap`; real SSH tests also need OpenSSH client/server programs. System-file changes run inside private mounts and user namespaces, never against the development host's login files. The optional upstream timing comparison accepts `--upstream /path/to/motd/motd/10-system-info.sh`. See each tool's `--help` where supported. Run the test suite as an ordinary user; permission tests rely on that boundary.
 
 The capture matrix covers 40×25, 80×25, 80×50, 120×50 and 160×50, plus 80×50 ASCII, plain and light-palette views. Width, terminal-control and screen/scroll results are recorded in the capture report; the full transcript is retained when a small viewport needs scrollback. The tests additionally exercise malformed/missing providers, service requirements, storage filtering, session multiplicity, slow optional probes, terminal widths and installation failures.
+
+`capture_variants.py` adds actual 80×50 executions with zero, one, two and three synthetic process/session observations while retaining the default maximum of three. Its zero-process case deliberately removes the snapshot to exercise the unavailable-data hint. The independent adaptive tests also check a real empty snapshot, injected timeout, valid zero measurements, 30 sessions with `--top 1`, asymmetric panels and maximum ten. Outputs and fixture digests are under `examples/cardinality/`.
 
 The preview tool executes the delivered Bash file in a real pseudo-terminal, retains the original ANSI bytes, and rasterises its terminal cells into a PNG using a bundled font and fixed ANSI palette. It does not invent the layout or values. Fixture previews are visibly labelled **SIMULATED**; they use the included deterministic data and can be compared byte for byte with matching terminal settings. The workshop fixture includes the service-prefixed/month-date session shape from the supplied evidence using documentation addresses. Live previews show the preparation container, not Interactive's host. The bounded live writer writes one 16 MiB scratch file and then waits; its displayed lifetime rate is not a sustained disk benchmark. Test children and scratch files are cleaned up.
 

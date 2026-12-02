@@ -1,0 +1,29 @@
+{
+  "scope": "Executed production-runtime regression suite",
+  "command": "python3 tests/test-system.py",
+  "passed": true,
+  "tests_passed": 8,
+  "test_names": [
+    "test_disabled_hardware_does_not_open_cpu_sources",
+    "test_empty_model_field_keeps_searching_for_a_value",
+    "test_kernel_cpu_count_handles_sparse_ids_and_ignores_other_statistics",
+    "test_missing_cpuinfo_keeps_kernel_count",
+    "test_missing_model_does_not_lose_known_cpu_count",
+    "test_missing_stat_falls_back_to_complete_cpuinfo_count",
+    "test_model_can_precede_processor_rows_and_keeps_first_value",
+    "test_stat_without_cpu_rows_falls_back_to_cpuinfo"
+  ],
+  "runtime_sha256": "b87765dbc846ed8e38dcf957c247635a889d7e64c787660becb0662fe52cef76",
+  "test_source_sha256": "d23a428e7c6e3f0b8e3120a6240785b4b777758a7963cbefcc93838546220e8c",
+  "recorded_utc": "2026-12-02T08:50:29.263463+00:00",
+  "evidence_basis": "Actual runner output and exit status; see final-test-system.log",
+  "boundary": "Synthetic proc/stat and cpuinfo sources; FIFO proves disabled hardware does not open CPU sources.",
+  "tests_run": 8,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "expected_tests": 8,
+  "source_unchanged": true,
+  "exit_code": 0,
+  "wall_seconds": 0.157665
+}

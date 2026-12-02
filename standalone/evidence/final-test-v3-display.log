@@ -12,6 +12,6 @@ test_virtual_stacks_partitions_hidden_paths_and_empty_media_excluded (__main__.D
 test_whole_devices_include_unmounted_disks_without_invented_usage (__main__.DisplayV3Tests.test_whole_devices_include_unmounted_disks_without_invented_usage) ... ok
 
 ----------------------------------------------------------------------
-Ran 12 tests in 0.775s
+Ran 12 tests in 0.726s
 
 OK
