@@ -3,7 +3,7 @@
 
 Example from the project directory:
   python3 tools/capture.py --fixture tests/fixtures/workshop --matrix
-  python3 tools/capture.py --out examples/live --label 'LIVE test environment'
+  python3 tools/capture.py --out examples/stable/live --label 'LIVE test environment'
 
 Only the Python runtime and the tiny SSH profile hook are installed on the target.
 The capture utility, font and PNG renderer are development-only files.
@@ -34,7 +34,7 @@ import time
 import unicodedata
 
 SGR = re.compile(r"\x1b\[[0-9;]*m")
-MATRIX = ((40, 25), (80, 25), (80, 50), (120, 50), (160, 50))
+MATRIX = ((40, 25), (80, 25), (80, 50), (100, 50), (120, 50), (160, 50))
 
 
 def digest(path: Path) -> str:
@@ -141,10 +141,14 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--script", type=Path, default=project / "workshop-motd.py")
     parser.add_argument("--fixture", type=Path)
-    parser.add_argument("--out", type=Path, default=project / "examples")
+    parser.add_argument("--out", type=Path, default=project / "examples/stable")
     parser.add_argument("--label", default="LIVE preparation environment; not the user's workshop machine")
     parser.add_argument("--matrix", action="store_true")
     parser.add_argument("--top", type=int, default=3)
+    parser.add_argument("--accent", metavar="COLOR", help="Forward the main accent choice to the runtime")
+    parser.add_argument("--no-color-coded", action="store_true", help="Forward single-accent status coloring")
+    parser.add_argument("--set", dest="settings", action="append", default=[], metavar="KEY=VALUE",
+                        help="Forward a runtime setting literally; repeat for multiple settings")
     parser.add_argument("--size", default="80x50")
     parser.add_argument("--prefix", default="workshop")
     args = parser.parse_args()
@@ -159,6 +163,12 @@ def main() -> int:
     sizes = MATRIX if args.matrix else (tuple(map(int, args.size.split("x"))),)
     fixture = args.fixture.resolve() if args.fixture else None
     command = [sys.executable, "-I", "-S", str(script), "--show", "--top", str(args.top)]
+    if args.accent is not None:
+        command += ["--accent", args.accent]
+    if args.no_color_coded:
+        command.append("--no-color-coded")
+    for setting in args.settings:
+        command += ["--set", setting]
     if fixture:
         command += ["--fixture", str(fixture)]
     specs = [(c, r, "", False, False) for c, r in sizes]
@@ -212,6 +222,7 @@ def capture_one(command: list[str], args: argparse.Namespace, report: dict, capt
     (args.out / (stem + ".full.txt")).write_text(uncoloured, encoding="utf-8")
     rendered = render(raw_path, columns, rows)
     item = {"name": stem, "columns": columns, "rows": rows, "exit_code": 0,
+            "runtime_arguments": child_command[4:],
             "elapsed_seconds": round(elapsed, 6), "ansi": raw_path.name, "ansi_sha256": digest(raw_path),
             "max_logical_line_cells": max(lengths, default=0), "plain": plain, "ascii": ascii_only,
             "renderer": rendered, "geometry": geometry(uncoloured)}

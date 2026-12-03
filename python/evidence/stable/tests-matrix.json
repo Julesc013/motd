@@ -1,0 +1,29 @@
+{
+  "runtime_sha256": "1eaf79b7092659beaccbdcbe904c320f6c91808efe2dd358cbcc23ffe4898b44",
+  "started_utc": "2026-12-03T04:01:21Z",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "runs": [
+    {
+      "interpreter": "/home/agent/.local/share/uv/python/cpython-3.8-linux-x86_64-gnu/bin/python3.8",
+      "version": "Python 3.8.20 (default, Oct  2 2024, 16:34:12) \n[Clang 18.1.8 ]",
+      "exit": 0,
+      "tests": 135,
+      "log": "tests-python-3.8.20.txt"
+    },
+    {
+      "interpreter": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+      "version": "Python 3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+      "exit": 0,
+      "tests": 135,
+      "log": "tests-python-3.12.16.txt"
+    },
+    {
+      "interpreter": "/usr/bin/python3",
+      "version": "Python 3.13.5 (main, Aug 10 2026, 12:06:59) [GCC 14.2.0]",
+      "exit": 0,
+      "tests": 135,
+      "log": "tests-python-3.13.5.txt"
+    }
+  ],
+  "runtime_unchanged": true
+}

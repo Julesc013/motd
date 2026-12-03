@@ -24,7 +24,7 @@ import os
 import sys
 import time
 
-VERSION = "4.0.0-rc.1"
+VERSION = "4.0.0"
 MIN_PYTHON = (3, 8)
 
 # BEGIN COMPANY DEFAULTS
@@ -32,8 +32,10 @@ DEFAULTS = {
     "COMPANY_NAME": "Interactive",
     "MOTD_SUBTITLE": " | Workshop",
     "MARGIN": 2,
-    "MAX_WIDTH": 160,
+    "MAX_WIDTH": 100,
     "COLOR": "auto",                 # auto, always, never; no background colour
+    "ACCENT_COLOR": "cyan",          # named ANSI colour; independent of status
+    "COLOR_CODED": True,              # False uses the accent for all status colours
     "UNICODE": "auto",               # frame only; observations remain cell-safe
     "TOP_COUNT": 3,                   # 1..100; sessions are always uncapped
     "SHOW_KERNEL": True,
@@ -49,6 +51,8 @@ DEFAULTS = {
     "SHOW_TOP_CPU": True,
     "SHOW_TOP_RAM": True,
     "SHOW_TOP_IO": True,
+    "SHOW_PROCESS_DIAGNOSTICS": False,  # routine coverage/CPU notes; --profile keeps them
+    "SHOW_PROCESS_HINTS": False,      # opt-in commands for unavailable process panels
     "SHOW_SECURITY_DETAIL": False,    # optional fail2ban/Docker probes; --details
     "WARN_PERCENT": 70,
     "CRIT_PERCENT": 90,
@@ -1006,7 +1010,11 @@ def collect_history_updates(ctx):
     data.update(UPDATES=updates, REBOOT=reboot, HISTORY=history, SECURITY=security)
 
 
-# ── Presentation: V3-compatible cells, colours and adaptive row counts ────────
+# ── Presentation: shared cell geometry, colour policy and adaptive rows ──────
+
+# Named foreground colours only: settings cannot inject terminal control codes.
+ANSI_COLORS = dict(zip(('black', 'red', 'green', 'yellow', 'blue', 'magenta', 'cyan', 'white'), range(30, 38)))
+ANSI_COLORS['default'] = 39
 
 class _Renderer:
     """Accumulate one output string; every block shares the same cell boundaries."""
@@ -1015,7 +1023,9 @@ class _Renderer:
         self.width, self.margin = ctx.width, ctx.margin
         self.parts = []
         self.rst, self.bold, self.dim = ('\x1b[0m', '\x1b[1m', '\x1b[2m') if ctx.colour else ('', '', '')
-        self.red, self.green, self.yellow, self.cyan = ('\x1b[31m', '\x1b[32m', '\x1b[33m', '\x1b[36m') if ctx.colour else ('', '', '', '')
+        self.accent = '\x1b[%dm' % ANSI_COLORS[self.cfg['ACCENT_COLOR']] if ctx.colour else ''
+        self.red, self.green, self.yellow = (('\x1b[31m', '\x1b[32m', '\x1b[33m')
+                                            if ctx.colour and self.cfg['COLOR_CODED'] else (self.accent,) * 3)
         self.h, self.tl, self.tr, self.bl, self.br, self.v, self.fill, self.empty = (
             ('─', '╭', '╮', '╰', '╯', '│', '█', '░') if ctx.unicode else
             ('-', '+', '+', '+', '+', '|', '#', '.'))
@@ -1041,16 +1051,20 @@ class _Renderer:
         return text.replace('---', self.h * 3, 1) + self.h * (width - len(text))
 
     def section(self, title):
-        self.parts.append('\n' + self.margin + self.cyan + self.panel_title(title, self.width) + self.rst + '\n')
+        self.parts.append('\n' + self.margin + self.accent + self.panel_title(title, self.width) + self.rst + '\n')
 
     def header(self):
         inner = self.width - 2
         title = fit(clean(self.cfg['COMPANY_NAME'] + self.cfg['MOTD_SUBTITLE'], 256, True), inner).rstrip(' ')
         left = (inner - len(title)) // 2
         right = inner - len(title) - left
-        self.parts.append(self.margin + self.cyan + self.tl + self.h * inner + self.tr + self.rst + '\n')
-        self.parts.append(self.margin + self.cyan + self.v + ' ' * left + self.bold + title + ' ' * right + self.v + self.rst + '\n')
-        self.parts.append(self.margin + self.cyan + self.bl + self.h * inner + self.br + self.rst + '\n')
+        # SGR dim does not clear bold. Reset at each transition so the right
+        # edge has the same dim accent as the left, regardless of title style.
+        border = self.rst + self.dim + self.accent
+        heading = self.rst + self.bold + self.accent
+        self.parts.append(self.margin + border + self.tl + self.h * inner + self.tr + self.rst + '\n')
+        self.parts.append(self.margin + border + self.v + ' ' * left + heading + title + border + ' ' * right + self.v + self.rst + '\n')
+        self.parts.append(self.margin + border + self.bl + self.h * inner + self.br + self.rst + '\n')
 
     def resource(self, label, used, total):
         if total <= 0 or used < 0:
@@ -1126,7 +1140,7 @@ class _Renderer:
             if self.width >= 76 and cpu and ram:
                 left_width = (self.width - 2) // 2
                 right_width = self.width - left_width - 2
-                self.parts.append('\n' + self.margin + self.cyan + self.panel_title('CPU % (lifetime avg)', left_width) + '  ' + self.panel_title('RAM (RSS MiB)', right_width) + self.rst + '\n')
+                self.parts.append('\n' + self.margin + self.accent + self.panel_title('CPU % (lifetime avg)', left_width) + '  ' + self.panel_title('RAM (RSS MiB)', right_width) + self.rst + '\n')
                 self.parts.append(self.margin + self.dim + fit('    PID USER        CPU% COMMAND', left_width) + '  ' + fit('    PID USER         MiB COMMAND', right_width) + self.rst + '\n')
                 for index in range(max(len(cpu), len(ram))):
                     left = self.process_row(cpu[index], 'cpu', left_width) if index < len(cpu) else ' ' * left_width
@@ -1151,16 +1165,19 @@ class _Renderer:
                 else:
                     self.line('%s %s %s' % (pid, owner, command))
                     self.line('  R %s W %s R+W %s MiB/s' % (a, b, total_text))
-            self.line((data.get('PROCESS_NOTE') or 'I/O unavailable') + '; CPU 100%=1 logical CPU', self.dim)
-        elif cpu:
-            self.line('CPU 100%=1 logical CPU', self.dim)
-        if data.get('PROC_PARTIAL') and not io and (cfg['SHOW_TOP_CPU'] or cfg['SHOW_TOP_RAM'] or cfg['SHOW_TOP_IO']):
-            self.line('Partial process snapshot; ' + data.get('PROCESS_NOTE', 'time budget reached'), self.dim)
-        if ((cfg['SHOW_TOP_CPU'] and not cpu) or (cfg['SHOW_TOP_RAM'] and not ram)
-                or (data.get('PROC_PARTIAL') and not cfg['SHOW_TOP_IO'] and (cpu or ram))):
-            self.process_hint()
-        elif cfg['SHOW_TOP_IO'] and (not io or data.get('PROC_PARTIAL') or data.get('IO_DENIED') or data.get('IO_INVALID')):
-            self.process_hint(io=True)
+        if cfg['SHOW_PROCESS_DIAGNOSTICS']:
+            if io:
+                self.line((data.get('PROCESS_NOTE') or 'I/O unavailable') + '; CPU 100%=1 logical CPU', self.dim)
+            elif cpu:
+                self.line('CPU 100%=1 logical CPU', self.dim)
+            if data.get('PROC_PARTIAL') and not io and (cfg['SHOW_TOP_CPU'] or cfg['SHOW_TOP_RAM'] or cfg['SHOW_TOP_IO']):
+                self.line('Partial process snapshot; ' + data.get('PROCESS_NOTE', 'time budget reached'), self.dim)
+        if cfg['SHOW_PROCESS_HINTS']:
+            if ((cfg['SHOW_TOP_CPU'] and not cpu) or (cfg['SHOW_TOP_RAM'] and not ram)
+                    or (data.get('PROC_PARTIAL') and not cfg['SHOW_TOP_IO'] and (cpu or ram))):
+                self.process_hint()
+            elif cfg['SHOW_TOP_IO'] and (not io or data.get('PROC_PARTIAL') or data.get('IO_DENIED') or data.get('IO_INVALID')):
+                self.process_hint(io=True)
 
     def sessions(self):
         rows, note = self.data.get('SESSION_ROWS', []), self.data.get('SESSIONS_NOTE', 'session sources unavailable')
@@ -1222,7 +1239,8 @@ def render(ctx):
         r.line('SIMULATED fixture; not measurements from your machine.', r.yellow)
     if cfg['MOTD_FOOTER']:
         r.line(clean(cfg['MOTD_FOOTER']), r.dim)
-    return ''.join(r.parts)
+    # Leave exactly one empty terminal row between the greeting and the prompt.
+    return ''.join(r.parts) + '\n'
 
 # ---------------------------------------------------------------------------
 # Explicit management. None of this runs during an automatic login.
@@ -1238,6 +1256,7 @@ _DEFAULTS_END = b"# END COMPANY DEFAULTS\n"
 _RUNTIME_PATH = "/usr/local/bin/workshop-motd.py"
 _HOOK_PATH = "/etc/profile.d/workshop-motd.sh"
 _LEGACY_CODE_SHA256 = "0023bf9f3410301eb6593f4c155952c991cc4c24976d295e21d1fe11c04d3574"
+_RC1_CODE_SHA256 = "397970586f0228d5b2c8cb4a94c7154323c89f1d5da91e0335e4512d73dac1e4"
 
 
 class ManagementError(Exception):
@@ -1380,6 +1399,20 @@ def _legacy_defaults(data):
     for key, previous in (("TOTAL_BUDGET_MS", 400), ("PROCESS_BUDGET_MS", 200), ("PROBE_TIMEOUT_MS", 150)):
         if values.get(key) == previous:
             values[key] = 0 if key == "PROCESS_BUDGET_MS" else 2000
+    # The exact reviewed V3 code used 160; let an untouched width adopt the
+    # incoming release default, as with the supported Python RC1 migration.
+    if values.get("MAX_WIDTH") == 160:
+        del values["MAX_WIDTH"]
+    return values
+
+
+def _installed_defaults(data):
+    """Keep local policy; let the reviewed RC1 width default follow the release."""
+    values = _literal_defaults(data)
+    # Recognize the exact released code, independently of its editable defaults.
+    # A custom width survives; an untouched 160 adopts the incoming default.
+    if values.get("MAX_WIDTH") == 160 and _code_digest(data) == _RC1_CODE_SHA256:
+        del values["MAX_WIDTH"]
     return values
 
 
@@ -1681,7 +1714,7 @@ def install(source, suppress="preserve", root=""):
                 _verify_python(installed)
             elif _PY_MARKER not in installed:
                 raise ManagementError("The installed runtime has no managed marker.")
-            raw = _merge_defaults(raw, _literal_defaults(installed))
+            raw = _merge_defaults(raw, _installed_defaults(installed))
         if snapshots[hook] is not None:
             previous = snapshots[hook][0]
             if previous.startswith(b"# WORKSHOP_MOTD_PYTHON_HOOK_V4\n"):
@@ -1816,8 +1849,8 @@ SETTING_TYPES.update(dict.fromkeys((
     "SHOW_KERNEL", "SHOW_HARDWARE", "SHOW_NETWORK", "SHOW_MEMORY", "SHOW_SWAP",
     "SHOW_STORAGE", "SHOW_SERVICES", "SHOW_UPDATES", "SHOW_SESSIONS",
     "SHOW_RECENT_LOGINS", "SHOW_TOP_CPU", "SHOW_TOP_RAM", "SHOW_TOP_IO",
-    "SHOW_SECURITY_DETAIL"), bool))
-SETTING_TYPES.update(dict.fromkeys(("COMPANY_NAME", "MOTD_SUBTITLE", "COLOR", "UNICODE", "MOTD_FOOTER", "DOCKER_SOCKET"), str))
+    "SHOW_SECURITY_DETAIL", "SHOW_PROCESS_DIAGNOSTICS", "SHOW_PROCESS_HINTS", "COLOR_CODED"), bool))
+SETTING_TYPES.update(dict.fromkeys(("COMPANY_NAME", "MOTD_SUBTITLE", "COLOR", "ACCENT_COLOR", "UNICODE", "MOTD_FOOTER", "DOCKER_SOCKET"), str))
 SETTING_TYPES.update(dict.fromkeys(("SERVICE_CANDIDATES", "REQUIRED_SERVICES"), list))
 
 
@@ -1864,6 +1897,8 @@ def validate_settings(cfg):
     for key in ("COLOR", "UNICODE"):
         if cfg[key] not in ("auto", "always", "never"):
             raise ValueError(key + " must be auto, always or never")
+    if cfg['ACCENT_COLOR'] not in ANSI_COLORS:
+        raise ValueError('ACCENT_COLOR must be ' + ', '.join(ANSI_COLORS))
     if not os.path.isabs(cfg['DOCKER_SOCKET']) or '\0' in cfg['DOCKER_SOCKET']:
         raise ValueError('DOCKER_SOCKET must be an absolute local Unix-socket path')
     return cfg
@@ -1906,12 +1941,16 @@ Display and collection:
   --timeout-ms N         Overall collection allowance (default 2000; 0 disables)
   --plain / --ascii      Disable colours / use ASCII frames
   --color MODE           auto, always, never
+  --accent COLOR         Main accent: black/red/green/yellow/blue/magenta/cyan/white/default
+  --no-color-coded       Use the accent instead of green/yellow/red status colours
   --unicode MODE         auto, always, never
   --width N              Terminal columns (10..500; layout max is a setting)
   --details              Enable optional fail2ban/Docker detail
   --set KEY=VALUE        Override one inline company setting for this run
   --dump-settings        Print effective settings as JSON; no collection
   --profile              Stage microseconds and diagnostics on stderr
+  --set SHOW_PROCESS_DIAGNOSTICS=true  Show routine process coverage/CPU notes
+  --set SHOW_PROCESS_HINTS=true        Show commands for unavailable process data
   --json                 Observations, coverage and timings as JSON
   --fixture DIR          Development data files; visibly labelled in output
 
@@ -1937,7 +1976,7 @@ def parse_options(argv):
                "--version": "version", "--help": "help", "-h": "help",
                "--dump-settings": "settings", "--json": "json"}
     value_options = {"--top": "TOP_COUNT", "--timeout-ms": "TOTAL_BUDGET_MS",
-                     "--color": "COLOR", "--unicode": "UNICODE"}
+                     "--color": "COLOR", "--accent": "ACCENT_COLOR", "--unicode": "UNICODE"}
     chosen_action = False
     iterator = iter(argv)
     for argument in iterator:
@@ -1955,6 +1994,9 @@ def parse_options(argv):
             options["suppress"] = "suppress" if argument.startswith("--suppress") else "keep"
         elif argument == "--profile":
             options["profile"] = True
+        elif argument == "--no-color-coded":
+            cfg['COLOR_CODED'] = False
+            options['modified'] = True
         elif argument in ("--plain", "--ascii", "--details"):
             cfg[{"--plain": "COLOR", "--ascii": "UNICODE", "--details": "SHOW_SECURITY_DETAIL"}[argument]] = True if argument == "--details" else "never"
             options["modified"] = True

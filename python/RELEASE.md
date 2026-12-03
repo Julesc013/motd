@@ -1,8 +1,8 @@
-# Interactive Workshop MOTD 4.0.0-rc.1 — Python
+# Interactive Workshop MOTD 4.0.0 — stable Python release
 
-V4 replaces the standalone Bash runtime with a standard-library Python program while keeping the released V3 RC2 default presentation exactly. The normal 80×50 ANSI output and PNG are byte-identical to the prior release.
+This release applies the requested workshop presentation refinements to V4 RC1. It keeps the single Python runtime, small Bash SSH hook, top-three default, uncapped current sessions and two-second collection allowance.
 
-## Install
+## Install or upgrade
 
 Download the `workshop-motd.py` asset and run:
 
@@ -10,32 +10,29 @@ Download the `workshop-motd.py` asset and run:
 sudo /usr/bin/python3 -I -S ./workshop-motd.py --install
 ```
 
-Exactly two active files are installed: the Python runtime and a small Bash profile hook. Automatic output is limited to interactive Bash SSH logins with a terminal, once per session. The installer migrates reviewed V3 RC2 literal settings, preserves unrelated startup text, checks managed-code ownership and retains inactive recovery backups.
+The same command upgrades a managed RC1 installation. Exactly two active files are installed. RC1's unchanged factory width of 160 becomes 100; other custom widths and settings are preserved, and new settings receive their defaults.
 
 ## Changes
 
-- One direct procfs scan for CPU, RSS and storage-I/O leaders; no sampling sleep.
-- Default three leaders, configurable 1–100, with variable section heights. Current sessions remain uncapped.
-- Default overall collection allowance raised to **2 seconds**; the process scan inherits it. `--timeout-ms 0` disables the overall deadline.
-- Inline company settings plus validated `--set`, `--dump-settings`, `--json`, colour/Unicode controls and detailed timing/coverage diagnostics.
-- Python **3.8+ compatibility**, standard library only. Prefer the maintained Python provided by the target distribution.
-- Explicit partial/permission reporting, conservative session matching, trusted-interpreter installation and guarded migration of Bash settings.
+- Leave one empty line between the final MOTD message and the shell prompt.
+- Cap the default layout at **100 terminal columns**, including margins.
+- Keep the title bold while explicitly restoring the header border to dim accent styling, including its right edge.
+- Add `--accent COLOR` / `ACCENT_COLOR` for the main colour independently of semantic status/resource colouring.
+- Add `--no-color-coded` / `COLOR_CODED=false` to disable semantic colour coding while retaining the accent. Global colour capability and `--plain` controls still apply.
+- Hide routine CPU/I/O coverage text and tool hints by default. Usable partial leaders remain visible; empty process panels collapse. Readable zero values remain valid observations.
+- Keep detailed observation quality in `--profile` and `--json`. Set `SHOW_PROCESS_DIAGNOSTICS=true` or `SHOW_PROCESS_HINTS=true` to restore those display annotations.
 
-## Qualified results
+Supported accent names are `black`, `red`, `green`, `yellow`, `blue`, `magenta`, `cyan`, `white` and `default`. For example:
 
-All **116 unittest methods** pass on real Python 3.8.20, 3.12.16 and 3.13.5. The suite includes 30 real-PTY comparisons against RC2. Real private OpenSSH checks: **18 passed, 5 explicitly blocked** by control-socket restrictions or absent optional programs.
+```bash
+python3 -I -S workshop-motd.py --show --accent magenta
+python3 -I -S workshop-motd.py --show --accent blue --no-color-coded
+```
 
-Final performance evidence includes **1,700 Python pipe invocations and 100 colour 80×50 PTY invocations**, with zero nonzero exits or collection cutoffs. Top-three median time was **52.48 ms with 1,000 loaded children** and **85.45 ms with 4,000**. The deliberately contended single-CPU case reached **267.41 ms** at its slowest observed invocation. These are results from the documented test environment, not guarantees for the workshop hardware.
+## Verification and evidence
 
-The regular-file I/O worker performed actual reads/writes, but this environment reported zero block-storage byte counters. Nonzero read/write ranking is validated with fixtures; physical disk-throughput accounting remains a deployment check.
+[Stable changes and qualification](STABLE-4.0.0.md) records the fresh source-bound test matrix, terminal captures, upgrade regressions and short end-to-end performance check. The release workflow runs actual Python versions, reproduces the reviewed ANSI output and PNG pixels, and downloads and verifies its assets before publishing.
 
-## Included material
+The source ZIP retains the RC1 [performance study](BENCHMARKS.md), [verification report](VERIFICATION.md), [postmortem](POSTMORTEM.md) and [conditional C V5 premortem](V5-PREMORTEM.md) as historical material. Their old runtime hashes are not represented as a fresh full stress qualification of 4.0.0. Live storage accounting and the physical workshop's complete SSH/PAM environment retain the previously documented deployment limits.
 
-- [Installation and configuration guide](README.md)
-- [Verification and limitations](VERIFICATION.md)
-- [Performance results, complexity and raw evidence](BENCHMARKS.md)
-- [Python V4 postmortem](POSTMORTEM.md)
-- [Conditional C V5 premortem](V5-PREMORTEM.md)
-- Exact 80×50 dark/light previews, a real loaded-environment preview, adaptive-row examples, raw ANSI transcripts, fixtures and development tools.
-
-C remains a contingency. No C MOTD runtime is included or scheduled by this release. The complete source archive and individual assets are covered by SHA-256 manifests.
+[Installation and configuration](README.md) contains all settings, migration, diagnostics, preview reproduction and removal instructions.

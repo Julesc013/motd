@@ -1,5 +1,7 @@
 # V4 Python postmortem
 
+> **Historical RC1 record.** This document describes `workshop-v4.0.0-rc.1` and the source hashes recorded below. For the requested stable presentation changes and fresh qualification, see [STABLE-4.0.0.md](STABLE-4.0.0.md). The historical measurements are retained unchanged.
+
 Qualification date: 2 December 2026 UTC / 3 December 2026 AEDT. Runtime: `4.0.0-rc.1`.
 
 This report concerns the implemented, tested Python runtime. It distinguishes its measured behavior from earlier exploratory scanners, and from behavior that still requires validation on Interactive's workshop machine. The [benchmark report](BENCHMARKS.md) and [verification report](VERIFICATION.md) contain the detailed evidence, raw-file links and reproduction commands.

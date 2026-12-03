@@ -24,7 +24,7 @@ def digest(path):
 def main():
     project = Path(__file__).resolve().parents[1]
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--out', type=Path, default=project / 'examples')
+    parser.add_argument('--out', type=Path, default=project / 'examples/stable')
     parser.add_argument('--skip-live', action='store_true')
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
@@ -33,9 +33,10 @@ def main():
     capture = project / 'tools/capture.py'
     report = {'runtime_sha256': digest(runtime), 'cases': []}
 
-    def run(name, source=None, matrix=False):
+    def run(name, source=None, matrix=False, size='80x50', options=()):
         out = args.out / name if name != 'workshop' else args.out
-        argv = [sys.executable, '-I', '-S', str(capture), '--out', str(out), '--prefix', name]
+        argv = [sys.executable, '-I', '-S', str(capture), '--out', str(out), '--prefix', name,
+                '--size', size] + list(options)
         if source:
             argv += ['--fixture', str(source)]
         if matrix:
@@ -49,6 +50,9 @@ def main():
                                 'data_origin': details['data_origin']})
 
     run('workshop', fixture, matrix=True)
+    run('accent-magenta', fixture, size='100x50', options=('--accent', 'magenta'))
+    run('accent-blue-monochrome', fixture, size='100x50',
+        options=('--accent', 'blue', '--no-color-coded'))
     with tempfile.TemporaryDirectory(prefix='motd-preview-fixtures-') as temporary:
         temporary = Path(temporary)
         keep = ('2140', '2510', '2308')
@@ -65,6 +69,18 @@ def main():
             blocks = (changed / 'loginctl').read_text().strip().split('\n\n')[:count]
             (changed / 'loginctl').write_text('\n\n'.join(blocks) + ('\n' if blocks else ''))
             run(name, changed)
+        unavailable = temporary / 'unavailable-io'
+        shutil.copytree(str(fixture), str(unavailable))
+        for entry in (unavailable / 'proc').iterdir():
+            counter = entry / 'io'
+            if entry.name.isdigit() and counter.is_file():
+                counter.unlink()
+        run('unavailable-io', unavailable, size='100x50')
+        rendered = (args.out / 'unavailable-io/unavailable-io-100x50.full.txt').read_text()
+        if not all(title in rendered for title in ('CPU % (lifetime avg)', 'RAM (RSS MiB)')):
+            raise RuntimeError('Unavailable I/O must preserve CPU and RAM panels')
+        if any(title in rendered for title in ('Top disk I/O', 'CPU/I/O:', 'Disk I/O:')):
+            raise RuntimeError('Unavailable I/O must collapse without routine diagnostics')
         many = temporary / 'many-sessions'
         shutil.copytree(str(fixture), str(many))
         (many / 'who').write_text(''.join('user%d pts/%d Dec 2 17:43 (192.0.2.15)\n' % (i, i) for i in range(150)))

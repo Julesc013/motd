@@ -1,5 +1,7 @@
 # V4 verification record
 
+> **Historical RC1 record.** This document describes `workshop-v4.0.0-rc.1` and the source hashes recorded below. For the requested stable presentation changes and fresh qualification, see [STABLE-4.0.0.md](STABLE-4.0.0.md). The historical measurements are retained unchanged.
+
 Qualification date: **3 December 2026 AEDT / 2 December 2026 UTC**.
 
 The qualified Python runtime is [workshop-motd.py](workshop-motd.py), SHA-256:

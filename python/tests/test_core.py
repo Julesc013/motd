@@ -239,9 +239,30 @@ class CLI(unittest.TestCase):
     def test_management_and_display_flags_are_not_silently_mixed(self):
         for args in (['--install', '--top', '1'], ['--show', '--install'],
                      ['--install', '--show'], ['--show', '--keep-fastfetch-ssh'],
-                     ['--version', '--json'], ['--top']):
+                     ['--version', '--json'], ['--top'], ['--install', '--accent', 'blue'],
+                     ['--install', '--no-color-coded']):
             with self.subTest(args=args), self.assertRaises(ValueError):
                 M.parse_options(args)
+
+    def test_colour_policy_cli_and_invalid_accents(self):
+        cfg, _ = M.parse_options(['--accent', 'magenta', '--no-color-coded'])
+        self.assertEqual(cfg['ACCENT_COLOR'], 'magenta')
+        self.assertFalse(cfg['COLOR_CODED'])
+        self.assertFalse(cfg['SHOW_PROCESS_DIAGNOSTICS'])
+        self.assertFalse(cfg['SHOW_PROCESS_HINTS'])
+        for value in ('orange', '36', '\x1b[31m', '', 'CYAN'):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                M.parse_options(['--accent', value])
+
+    def test_hidden_process_notes_remain_available_in_profile(self):
+        command = [sys.executable, '-I', '-S', str(RUNTIME), '--show', '--plain',
+                   '--fixture', str(FIXTURE), '--profile']
+        result = subprocess.run(command, capture_output=True, timeout=5)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertNotIn(b'CPU/I/O:', result.stdout)
+        self.assertIn(b'# process_note\tCPU/I/O:', result.stderr)
+        self.assertIn(b'# process_stats\t', result.stderr)
+        self.assertTrue(result.stdout.endswith(b'\n\n'))
 
     def test_json_reports_observations_and_coverage(self):
         result = subprocess.run([sys.executable, '-I', '-S', str(RUNTIME), '--json', '--fixture', str(FIXTURE)], capture_output=True, timeout=5)

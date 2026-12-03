@@ -1,16 +1,18 @@
 # motd
 
-## Python Workshop MOTD V4 prerelease on `new`
+## Python Workshop MOTD 4.0.0 stable on `new`
 
-**[Interactive Workshop MOTD V4](python/README.md)** keeps the released V3 presentation
-and provides a single-file Python runtime plus a small Bash SSH hook. It includes
-validated inline settings, direct procfs collection, a 2-second default allowance,
-complete stress evidence and an exact 80×50 preview. Python 3.8+ compatibility is
-actually tested; use the maintained Python from your distribution.
+**[Interactive Workshop MOTD V4](python/README.md)** provides a single-file Python
+runtime plus a small Bash SSH hook. Stable 4.0.0 adds a blank line before the
+prompt, a 100-column default cap, corrected header border styling, independent
+accent/status colour controls, and quiet compact process panels. Collection
+keeps its two-second default allowance; current sessions remain uncapped.
+Python 3.8+ compatibility is tested with real interpreters. Use your maintained
+distribution Python.
 
-[Install and configure](python/README.md) · [Performance](python/BENCHMARKS.md) ·
-[Verification](python/VERIFICATION.md) · [V4 postmortem](python/POSTMORTEM.md) ·
-[Conditional C V5 premortem](python/V5-PREMORTEM.md)
+[Stable release](https://github.com/Julesc013/motd/releases/tag/workshop-v4.0.0) ·
+[Install and configure](python/README.md) · [Stable changes and verification](python/STABLE-4.0.0.md) ·
+[RC1 performance study](python/BENCHMARKS.md) · [Conditional C V5 premortem](python/V5-PREMORTEM.md)
 
 ## Standalone Workshop MOTD V3 prerelease on `new`
 

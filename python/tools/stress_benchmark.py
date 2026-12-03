@@ -166,6 +166,7 @@ def summarize(rows):
                 min_ms=min(durations), max_ms=max(durations),
                 exits=sorted(set(item["exit"] for item in rows)),
                 partial_runs=sum(bool(item["partial"]) for item in rows),
+                status_unknown_runs=sum(item["partial"] is None for item in rows),
                 complete_io_runs=sum(item["io_readable"] == item["io_seen"]
                                      for item in rows if item["io_seen"] is not None))
 
@@ -179,15 +180,25 @@ def measure(command, env):
     err = result.stderr.decode("utf-8", "replace")
     combined = out + err
     match = re.search(r"I/O coverage (\d+)/(\d+)", combined)
-    stages = {}
+    stages, process_stats = {}, None
     for line in err.splitlines():
         name, _, amount = line.partition("\t")
         if amount.isdigit():
             stages[name] = int(amount)
+        elif name == '# process_stats':
+            process_stats = json.loads(amount)
+    timed_out = ("time budget reached" in combined or "collection allowance exhausted" in combined
+                 or '# budget\tTrue;' in err)
+    # Stable hides routine notes by default. No visible warning is not proof of
+    # complete collection. The separate --profile invocation supplies that proof;
+    # ordinary timed output keeps unknown status explicit instead of inventing it.
+    partial = bool(process_stats['partial'] or timed_out) if process_stats is not None else (
+        True if timed_out else False if match else None)
     row = dict(ms=elapsed, exit=result.returncode, stages_us=stages,
-               partial="time budget reached" in combined or "collection allowance exhausted" in combined,
-               io_readable=int(match.group(1)) if match else None,
-               io_seen=int(match.group(2)) if match else None,
+               partial=partial,
+               io_readable=process_stats['io_readable'] if process_stats is not None else int(match.group(1)) if match else None,
+               io_seen=process_stats['seen'] if process_stats is not None else int(match.group(2)) if match else None,
+               process_stats=process_stats,
                stdout_bytes=len(result.stdout), stderr_bytes=len(result.stderr))
     return row, dict(stdout=out, stderr=err)
 
@@ -346,7 +357,7 @@ def main():
                             first_raw = raw.decode("utf-8", "replace")
                         match = re.search(rb"I/O coverage (\d+)/(\d+)", raw)
                         pty_rows.append(dict(ms=elapsed * 1000, exit=0,
-                                             partial=b"time budget reached" in raw,
+                                             partial=True if b"time budget reached" in raw else False if match else None,
                                              io_readable=int(match.group(1)) if match else None,
                                              io_seen=int(match.group(2)) if match else None))
                     case["pty"] = dict(candidate=candidate_name, command=command,
@@ -370,9 +381,9 @@ def main():
                     case["capture_directory"] = str(args.capture_dir.resolve())
                     captured = True
                 for name, summary in case["summary"].items():
-                    print("  %s: P50 %.3fms P95 %.3fms P99 %.3fms; partial %d/%d" %
+                    print("  %s: P50 %.3fms P95 %.3fms P99 %.3fms; observed partial %d, unknown %d/%d" %
                           (name, summary["p50_ms"], summary["p95_ms"], summary["p99_ms"],
-                           summary["partial_runs"], summary["n"]), flush=True)
+                           summary["partial_runs"], summary["status_unknown_runs"], summary["n"]), flush=True)
             finally:
                 if load.stdin:
                     load.stdin.close()

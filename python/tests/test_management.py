@@ -58,6 +58,16 @@ class ManagementTests(unittest.TestCase):
         a, b, _ = motd._company_block(raw)
         path.write_bytes(raw[:a] + motd._DEFAULTS_BEGIN + ("DEFAULTS = %r\n" % values).encode() + motd._DEFAULTS_END + raw[b:])
 
+    def install_rc1(self):
+        # Exact Python runtime from Julesc013/motd tag workshop-v4.0.0-rc.1.
+        raw = gzip.decompress((ROOT / "tests/fixtures/v4-rc1.py.gz").read_bytes())
+        self.assertEqual(motd._digest(raw), "a9a56c9461607c8c578c829e07555e766f2de611c6ab5b26144bf8a71e1bc1cd")
+        self.assertEqual(motd._code_digest(raw), motd._RC1_CODE_SHA256)
+        previous = self.root / "rc1.py"
+        previous.write_bytes(raw)
+        self.install(source=previous)
+        motd._verify_python(self.runtime.read_bytes())
+
     def test_fresh_install_has_two_files_and_valid_seal(self):
         self.install()
         self.assertEqual(self.runtime.stat().st_mode & 0o777, 0o755)
@@ -78,6 +88,56 @@ class ManagementTests(unittest.TestCase):
         self.assertEqual(self.state(), (None, None, self.original))
         self.uninstall()
         self.assertEqual(self.state(), (None, None, self.original))
+
+    def test_rc1_default_width_adopts_stable_default_and_adds_new_settings(self):
+        self.install_rc1()
+        self.set_defaults(self.runtime, {"TOP_COUNT": 1, "COMPANY_NAME": "Local Workshop"})
+        self.install()
+        values = motd._literal_defaults(self.runtime.read_bytes())
+        self.assertEqual(values["MAX_WIDTH"], 100)
+        self.assertEqual(values["TOP_COUNT"], 1)
+        self.assertEqual(values["COMPANY_NAME"], "Local Workshop")
+        self.assertEqual(values["ACCENT_COLOR"], "cyan")
+        self.assertTrue(values["COLOR_CODED"])
+        self.assertFalse(values["SHOW_PROCESS_DIAGNOSTICS"])
+        self.assertFalse(values["SHOW_PROCESS_HINTS"])
+        motd._verify_python(self.runtime.read_bytes())
+
+    def test_rc1_custom_width_survives_stable_upgrade(self):
+        self.install_rc1()
+        self.set_defaults(self.runtime, {"MAX_WIDTH": 120})
+        self.install()
+        self.assertEqual(motd._literal_defaults(self.runtime.read_bytes())["MAX_WIDTH"], 120)
+
+    def test_rc1_existing_100_column_policy_survives_stable_upgrade(self):
+        self.install_rc1()
+        self.set_defaults(self.runtime, {"MAX_WIDTH": 100})
+        self.install()
+        self.assertEqual(motd._literal_defaults(self.runtime.read_bytes())["MAX_WIDTH"], 100)
+
+    def test_rc1_code_drift_is_refused_before_default_migration(self):
+        self.install_rc1()
+        self.runtime.write_bytes(self.runtime.read_bytes() + b"# unreviewed local change\n")
+        before = self.state()
+        self.install(expect=1)
+        self.assertEqual(self.state(), before)
+
+    def test_reviewed_custom_rc1_code_is_not_mistaken_for_known_defaults(self):
+        self.install_rc1()
+        raw = self.runtime.read_bytes() + b"# Reviewed local code, same VERSION text\n"
+        self.runtime.write_bytes(motd._seal_python(raw))
+        self.install()
+        self.assertEqual(motd._literal_defaults(self.runtime.read_bytes())["MAX_WIDTH"], 160)
+
+    def test_stable_default_width_and_explicit_160_survive_reinstall(self):
+        self.install()
+        self.assertEqual(motd._literal_defaults(self.runtime.read_bytes())["MAX_WIDTH"], 100)
+        before = self.state()
+        self.install()
+        self.assertEqual(self.state(), before)
+        self.set_defaults(self.runtime, {"MAX_WIDTH": 160})
+        self.install()
+        self.assertEqual(motd._literal_defaults(self.runtime.read_bytes())["MAX_WIDTH"], 160)
 
     def test_debian13_run_parts_dispatch_is_recognised(self):
         raw = b"for f in $(run-parts --list --regex '.*\\.sh$' /etc/profile.d); do . \"$f\"; done\n"
@@ -256,10 +316,18 @@ class ManagementTests(unittest.TestCase):
         values = motd._literal_defaults(self.runtime.read_bytes())
         self.assertEqual(values["TOP_COUNT"], 1)
         self.assertEqual(values["COMPANY_NAME"], "Company Local")
+        self.assertEqual(values["MAX_WIDTH"], 100)
         for key in ("TOTAL_BUDGET_MS", "PROCESS_BUDGET_MS", "PROBE_TIMEOUT_MS"):
             self.assertEqual(values[key], 0 if key == "PROCESS_BUDGET_MS" else 2000)
         backups = list((self.root / "var/backups/workshop-motd").glob("change-*/etc/profile.d/workshop-motd.sh"))
         self.assertTrue(any(p.read_bytes() == data for p in backups))
+
+    def test_legacy_custom_width_survives_stable_upgrade(self):
+        data = gzip.decompress((ROOT / "tests/fixtures/v3-rc2.sh.gz").read_bytes())
+        a, b, _ = motd._company_block(data, legacy=True)
+        self.hook.write_bytes(data[:a] + data[a:b].replace(b"MAX_WIDTH=160", b"MAX_WIDTH=120") + data[b:])
+        self.install()
+        self.assertEqual(motd._literal_defaults(self.runtime.read_bytes())["MAX_WIDTH"], 120)
 
     def test_legacy_nondefault_timeout_is_preserved(self):
         data = gzip.decompress((ROOT / "tests/fixtures/v3-rc2.sh.gz").read_bytes())

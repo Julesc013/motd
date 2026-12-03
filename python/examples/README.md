@@ -1,5 +1,7 @@
 # V4 terminal previews
 
+> **Historical RC1 gallery.** The files and measurements described below belong to `workshop-v4.0.0-rc.1`. Stable captures are under [`stable/`](stable/) and are described in [STABLE-4.0.0.md](../STABLE-4.0.0.md). The current preview tools generate the stable presentation; the old byte-for-byte reproduction instructions below require the RC1 checkout.
+
 These images are deterministic renderings of **actual captured PTY output**. The
 terminal cells and ANSI colours come from `workshop-motd.py`. The bundled DejaVu
 Sans Mono atlas and fixed palettes make the screenshots reproducible without a

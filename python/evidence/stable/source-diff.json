@@ -1,0 +1,32 @@
+{
+  "runtime_sha256": "1eaf79b7092659beaccbdcbe904c320f6c91808efe2dd358cbcc23ffe4898b44",
+  "reference_runtime_sha256": "a9a56c9461607c8c578c829e07555e766f2de611c6ab5b26144bf8a71e1bc1cd",
+  "unchanged_collectors": [
+    "Context",
+    "collect_system",
+    "collect_network",
+    "collect_disks",
+    "collect_services",
+    "_proc_read_at",
+    "_proc_uint",
+    "_proc_stat",
+    "_proc_io",
+    "_proc_offer",
+    "_proc_uptime_ns",
+    "_proc_owner",
+    "collect_processes",
+    "collect_sessions",
+    "collect_history_updates"
+  ],
+  "changed_existing_definitions": [
+    "_Renderer",
+    "render",
+    "_legacy_defaults",
+    "install",
+    "validate_settings",
+    "parse_options"
+  ],
+  "added_definitions": [
+    "_installed_defaults"
+  ]
+}

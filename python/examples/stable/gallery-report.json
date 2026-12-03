@@ -1,0 +1,93 @@
+{
+  "runtime_sha256": "1eaf79b7092659beaccbdcbe904c320f6c91808efe2dd358cbcc23ffe4898b44",
+  "cases": [
+    {
+      "case": "workshop",
+      "capture_report": "capture-report.json",
+      "rows": {
+        "workshop-40x25": 61,
+        "workshop-80x25": 45,
+        "workshop-80x50": 45,
+        "workshop-100x50": 45,
+        "workshop-120x50": 45,
+        "workshop-160x50": 45,
+        "workshop-80x50-ascii": 45,
+        "workshop-80x50-plain": 45
+      },
+      "data_origin": "SIMULATED WORKSHOP FIXTURE; not measurements from Interactive"
+    },
+    {
+      "case": "accent-magenta",
+      "capture_report": "accent-magenta/capture-report.json",
+      "rows": {
+        "accent-magenta-100x50": 45
+      },
+      "data_origin": "SIMULATED WORKSHOP FIXTURE; not measurements from Interactive"
+    },
+    {
+      "case": "accent-blue-monochrome",
+      "capture_report": "accent-blue-monochrome/capture-report.json",
+      "rows": {
+        "accent-blue-monochrome-100x50": 45
+      },
+      "data_origin": "SIMULATED WORKSHOP FIXTURE; not measurements from Interactive"
+    },
+    {
+      "case": "zero-items",
+      "capture_report": "zero-items/capture-report.json",
+      "rows": {
+        "zero-items-80x50": 28
+      },
+      "data_origin": "SIMULATED WORKSHOP FIXTURE; not measurements from Interactive"
+    },
+    {
+      "case": "one-item",
+      "capture_report": "one-item/capture-report.json",
+      "rows": {
+        "one-item-80x50": 39
+      },
+      "data_origin": "SIMULATED WORKSHOP FIXTURE; not measurements from Interactive"
+    },
+    {
+      "case": "two-items",
+      "capture_report": "two-items/capture-report.json",
+      "rows": {
+        "two-items-80x50": 42
+      },
+      "data_origin": "SIMULATED WORKSHOP FIXTURE; not measurements from Interactive"
+    },
+    {
+      "case": "three-items",
+      "capture_report": "three-items/capture-report.json",
+      "rows": {
+        "three-items-80x50": 45
+      },
+      "data_origin": "SIMULATED WORKSHOP FIXTURE; not measurements from Interactive"
+    },
+    {
+      "case": "unavailable-io",
+      "capture_report": "unavailable-io/capture-report.json",
+      "rows": {
+        "unavailable-io-100x50": 39
+      },
+      "data_origin": "SIMULATED WORKSHOP FIXTURE; not measurements from Interactive"
+    },
+    {
+      "case": "many-sessions",
+      "capture_report": "many-sessions/capture-report.json",
+      "rows": {
+        "many-sessions-80x50": 192
+      },
+      "data_origin": "SIMULATED WORKSHOP FIXTURE; not measurements from Interactive"
+    },
+    {
+      "case": "live",
+      "capture_report": "live/capture-report.json",
+      "rows": {
+        "live-80x50": 30
+      },
+      "data_origin": "LIVE preparation environment; not the user's workshop machine"
+    }
+  ],
+  "runtime_unchanged": true
+}

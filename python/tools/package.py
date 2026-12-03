@@ -6,6 +6,7 @@ independent of the packaging host's compression library. No working-tree files
 are silently mixed into a committed release.
 """
 import argparse
+import ast
 import hashlib
 import io
 import json
@@ -24,6 +25,15 @@ def qualify(files, release):
     runtime_sha = digest(files['workshop-motd.py'])
     if runtime_sha != release['runtime_sha256']:
         raise ValueError('Runtime differs from qualified release metadata')
+    versions = [ast.literal_eval(node.value) for node in ast.parse(files['workshop-motd.py']).body
+                if isinstance(node, ast.Assign) and any(isinstance(target, ast.Name)
+                and target.id == 'VERSION' for target in node.targets)]
+    if versions != [release['version']]:
+        raise ValueError('Runtime VERSION does not match release metadata')
+    if release.get('qualification'):
+        return qualify_current(files, release)
+    if release['prerelease'] is not True:
+        raise ValueError('A stable release requires fresh qualification metadata')
     for name in ('evidence/tests-matrix.json', 'evidence/integration-ssh.json',
                  'evidence/installation-file-count.json', 'examples/gallery-report.json',
                  'evidence/stress-final.json', 'evidence/stress-versions-final.json',
@@ -62,6 +72,98 @@ def qualify(files, release):
         raise ValueError('Default terminal output differs from reviewed V3 RC2')
 
 
+def qualify_current(files, release):
+    """Bind this release's tests/captures/timings; RC1 records remain historical."""
+    qualification = json.loads(files[release['qualification']])
+    runtime_sha = release['runtime_sha256']
+    if (qualification.get('schema') != 1 or qualification.get('version') != release['version']
+            or qualification.get('runtime_sha256') != runtime_sha):
+        raise ValueError('Stable qualification identity does not match the release')
+    if (qualification.get('reference_tag') != release['presentation_reference']
+            or qualification.get('reference_runtime_sha256') != json.loads(files['evidence/tests-matrix.json'])['runtime_sha256']):
+        raise ValueError('Historical reference identity does not match retained evidence')
+    checksums = qualification['files']
+    if not isinstance(checksums, dict) or not checksums:
+        raise ValueError('Qualification needs a nonempty evidence checksum map')
+    for name, checksum in checksums.items():
+        if name not in files or digest(files[name]) != checksum:
+            raise ValueError('Qualification checksum mismatch: ' + name)
+
+    def checked(name, source=True):
+        if name not in checksums:
+            raise ValueError('Unbound qualification input: ' + name)
+        result = json.loads(files[name])
+        if source and result.get('runtime_sha256') != runtime_sha:
+            raise ValueError('Qualification input describes another runtime: ' + name)
+        return result
+
+    matrix_name = qualification['tests_matrix']
+    matrix = checked(matrix_name)
+    runs = matrix['runs']
+    if (matrix.get('runtime_unchanged') is not True or not runs
+            or any(run['exit'] != 0 or not run['tests'] for run in runs)):
+        raise ValueError('Current interpreter matrix failed or source changed')
+    if not any(run['version'].startswith('Python 3.8.') for run in runs):
+        raise ValueError('Actual Python 3.8 compatibility evidence is required')
+    for run in runs:
+        if str(Path(matrix_name).parent / run['log']) not in checksums:
+            raise ValueError('Interpreter matrix log is not checksum-bound')
+
+    observed = set()
+    if not qualification['capture_reports']:
+        raise ValueError('Current terminal captures are required')
+    for name in qualification['capture_reports']:
+        report = checked(name)
+        if not report['runs']:
+            raise ValueError('Empty terminal capture report')
+        parent = Path(name).parent
+        for run in report['runs']:
+            if run['exit_code'] != 0 or run['max_logical_line_cells'] > run['columns']:
+                raise ValueError('Terminal capture failed or exceeded its width')
+            ansi = str(parent / run['ansi'])
+            if ansi not in checksums or digest(files[ansi]) != run['ansi_sha256']:
+                raise ValueError('Terminal transcript checksum mismatch')
+            for renderer in (run['renderer'], run.get('light_theme')):
+                if renderer is None:
+                    continue
+                png = str(parent / renderer['png'])
+                if (png not in checksums or digest(files[png]) != renderer['png_sha256']
+                        or renderer['source_sha256'] != run['ansi_sha256']
+                        or renderer.get('unsupported_glyphs')):
+                    raise ValueError('Terminal image does not match its qualified transcript')
+            if run['name'] in ('workshop-80x50', 'workshop-100x50'):
+                observed.add(run['name'])
+    if observed != {'workshop-80x50', 'workshop-100x50'}:
+        raise ValueError('Default 80x50 and 100x50 terminal captures are required')
+
+    benchmark = checked(qualification['benchmark'])
+    if not benchmark['cases']:
+        raise ValueError('A current end-to-end benchmark is required')
+    measured = 0
+    for case in benchmark['cases']:
+        if case['created'] != case['requested']:
+            raise ValueError('Benchmark did not create its declared population')
+        for candidate, rows in case['measurements'].items():
+            if benchmark['candidates'][candidate]['kind'] != 'python':
+                continue
+            if not rows or any(row['exit'] != 0 or row.get('partial') is True for row in rows):
+                raise ValueError('Current runtime benchmark contains a failed or explicitly partial invocation')
+            measured += len(rows)
+            # Quiet default output carries no coverage footer. Completeness is
+            # checked in the separate diagnostic call, never invented for each
+            # uninstrumented timing sample.
+            profile = case['profiles'][candidate]['measurement']
+            seen = profile.get('io_seen')
+            if (profile['exit'] != 0 or profile.get('partial') is not False
+                    or seen is None or seen < case['created']):
+                raise ValueError('Benchmark diagnostic observation is incomplete')
+        if any(row['exit'] != 0 or row.get('partial') is True
+               for row in case.get('pty', {}).get('measurements', [])):
+            raise ValueError('Current terminal benchmark contains a failed or explicitly partial invocation')
+    if not measured:
+        raise ValueError('No current Python invocations were measured')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--ref', default='HEAD', help='committed Git revision')
@@ -83,10 +185,11 @@ def main():
             files[name] = archive.extractfile(member).read()
     release = json.loads(files['release.json'])
     version = release['version']
-    if not re.fullmatch(r'[0-9]+\.[0-9]+\.[0-9]+-rc\.[0-9]+', version):
-        raise ValueError('This publisher accepts release candidates only')
-    if release['tag'] != 'workshop-v' + version or release['prerelease'] is not True:
-        raise ValueError('Inconsistent prerelease metadata')
+    match = re.fullmatch(r'[0-9]+\.[0-9]+\.[0-9]+(-rc\.[0-9]+)?', version)
+    if not match:
+        raise ValueError('Version must be X.Y.Z or X.Y.Z-rc.N')
+    if release['tag'] != 'workshop-v' + version or release['prerelease'] is not bool(match.group(1)):
+        raise ValueError('Version, tag and prerelease status disagree')
     qualify(files, release)
     if 'SHA256SUMS' in files:
         raise ValueError('Do not track the generated archive checksum manifest')
@@ -116,6 +219,20 @@ def main():
         'examples/one-item/one-item-80x50.png': 'one-item-80x50.png',
         'examples/two-items/two-items-80x50.png': 'two-items-80x50.png',
     }
+    if release.get('qualification'):
+        # The archive retains RC1 research with its original source hashes.
+        # Individual stable assets present only fresh output and current guides.
+        selected = {
+            'workshop-motd.py': 'workshop-motd.py',
+            'README.md': 'INSTALL.md',
+            release['qualification_report']: release['qualification_report'],
+            release['qualification']: 'stable-qualification.json',
+            'examples/stable/workshop-80x50.png': 'workshop-80x50.png',
+            'examples/stable/workshop-80x50-light.png': 'workshop-80x50-light.png',
+            'examples/stable/workshop-80x50.ansi': 'workshop-80x50.ansi',
+            'examples/stable/workshop-100x50.png': 'workshop-100x50.png',
+            'examples/stable/workshop-100x50.ansi': 'workshop-100x50.ansi',
+        }
     for source, name in selected.items():
         (args.out / name).write_bytes(files[source])
     checksum_text = ''.join('%s  %s\n' % (digest(path.read_bytes()), path.name) for path in sorted(args.out.iterdir()))

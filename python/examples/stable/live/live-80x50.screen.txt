@@ -1,0 +1,50 @@
+  ╭──────────────────────────────────────────────────────────────────────────╮  
+  │                          Interactive | Workshop                          │  
+  ╰──────────────────────────────────────────────────────────────────────────╯  
+  Logged as:   agent@8ae494be58ab                                               
+  System:      Debian GNU/Linux 13 (trixie) | x86_64 | container-other          
+  Kernel:      6.18.64                                                          
+  CPU:         AMD EPYC 9V45 96-Core Processor (9 logical)                      
+  Uptime:      0d 06h 12m                                                       
+  Network:     unavailable or no relevant address                               
+  Load:        0.15, 0.07, 0.02                                                 
+                                                                                
+  ─── Resources ──────────────────────────────────────────────────────────────  
+  RAM          1.0 GiB / 9.7 GiB         ███░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  10%  
+  Swap:        none configured                                                  
+  Root /       1.1 MiB / 4.8 GiB         ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░   0%  
+                                                                                
+  ─── CPU % (lifetime avg) ────────────  ─── RAM (RSS MiB) ───────────────────  
+      PID USER        CPU% COMMAND           PID USER         MiB COMMAND       
+       52 agent       14.0 python3            52 agent       11.8 python3       
+        2 agent        0.7 python3             2 agent       11.3 python3       
+        1 agent        0.0 codex               1 agent        5.6 codex         
+                                                                                
+  ─── Top disk I/O (lifetime avg MiB/s) ──────────────────────────────────────  
+      PID USER        READ/s   WRITE/s     R+W/s COMMAND                        
+        2 agent          0.0       0.5       0.5 python3                        
+        1 agent          0.0       0.0       0.0 codex                          
+       52 agent          0.0       0.0       0.0 python3                        
+  Sessions:    none reported (who; logind unavailable)                          
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                

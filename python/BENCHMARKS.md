@@ -1,5 +1,7 @@
 # V4 performance qualification
 
+> **Historical RC1 record.** This document describes `workshop-v4.0.0-rc.1` and the source hashes recorded below. For the requested stable presentation changes and fresh qualification, see [STABLE-4.0.0.md](STABLE-4.0.0.md). The historical measurements are retained unchanged.
+
 The released Python runtime completed the tested process populations without a collection cutoff. With the default three rows, its median full-run time was **52.48 ms with 1,000 additional processes and active workloads**, and **85.45 ms with 4,000 additional processes and active workloads**. When two CPU workers and the MOTD competed on one allowed CPU, the median was **165.09 ms**, with a largest observed time of **267.41 ms**. These are measurements in the preparation environment, not measurements of the Interactive workshop machine.
 
 All final qualification files identify the same runtime:

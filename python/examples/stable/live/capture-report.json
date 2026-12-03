@@ -1,0 +1,97 @@
+{
+  "captured_utc": "2026-12-03T04:00:42.966867+00:00",
+  "data_origin": "LIVE preparation environment; not the user's workshop machine",
+  "runtime_sha256": "1eaf79b7092659beaccbdcbe904c320f6c91808efe2dd358cbcc23ffe4898b44",
+  "runtime": "workshop-motd.py; Python standard library plus bounded optional system providers",
+  "capture": "real pseudo-terminal, original stdout/stderr bytes retained",
+  "viewport": "final terminal screen after the MOTD completes, without an added prompt",
+  "runs": [
+    {
+      "name": "live-80x50",
+      "columns": 80,
+      "rows": 50,
+      "exit_code": 0,
+      "runtime_arguments": [
+        "--show",
+        "--top",
+        "3",
+        "--width",
+        "80"
+      ],
+      "elapsed_seconds": 0.073093,
+      "ansi": "live-80x50.ansi",
+      "ansi_sha256": "4e7a01621f941353a951964a1d1d2eaff4c71190a679a65f0593e43e961dce85",
+      "max_logical_line_cells": 78,
+      "plain": false,
+      "ascii": false,
+      "renderer": {
+        "source_sha256": "4e7a01621f941353a951964a1d1d2eaff4c71190a679a65f0593e43e961dce85",
+        "columns": 80,
+        "terminal_rows": 50,
+        "image_rows": 50,
+        "cell_width_px": 12,
+        "cell_height_px": 24,
+        "image_width_px": 960,
+        "image_height_px": 1200,
+        "full_scrollback": false,
+        "scrolled_rows": 0,
+        "total_rows_including_cursor": 30,
+        "cursor_column_0_based": 0,
+        "cursor_row_0_based": 29,
+        "palette": "fixed bundled dark ANSI palette; terminal theme may differ",
+        "font": "DejaVu Sans Mono 20px, normal/bold",
+        "unsupported_glyphs": [],
+        "png": "live-80x50.png",
+        "png_sha256": "7eea3e0a4e0f0b44aad5e6e773a4bb2899a48fd2303ef2c6c985a6ddc083b04f",
+        "screen_text": "live-80x50.screen.txt"
+      },
+      "geometry": {
+        "borders": [
+          {
+            "row": 1,
+            "left_margin": 2,
+            "cells": 76
+          },
+          {
+            "row": 3,
+            "left_margin": 2,
+            "cells": 76
+          }
+        ],
+        "full_dividers": [
+          {
+            "row": 12,
+            "left_margin": 2,
+            "cells": 76
+          },
+          {
+            "row": 23,
+            "left_margin": 2,
+            "cells": 76
+          }
+        ]
+      },
+      "light_theme": {
+        "source_sha256": "4e7a01621f941353a951964a1d1d2eaff4c71190a679a65f0593e43e961dce85",
+        "columns": 80,
+        "terminal_rows": 50,
+        "image_rows": 50,
+        "cell_width_px": 12,
+        "cell_height_px": 24,
+        "image_width_px": 960,
+        "image_height_px": 1200,
+        "full_scrollback": false,
+        "scrolled_rows": 0,
+        "total_rows_including_cursor": 30,
+        "cursor_column_0_based": 0,
+        "cursor_row_0_based": 29,
+        "palette": "fixed bundled light ANSI palette; terminal theme may differ",
+        "font": "DejaVu Sans Mono 20px, normal/bold",
+        "unsupported_glyphs": [],
+        "png": "live-80x50-light.png",
+        "png_sha256": "2b3054a044f0d4c82fb15fabfcf9df397e4190f271631efaaeeb6cceed73de96",
+        "screen_text": "live-80x50-light.screen.txt"
+      }
+    }
+  ]
+}
