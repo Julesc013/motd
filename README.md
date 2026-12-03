@@ -1,6 +1,4 @@
-# motd
-
-## Python Workshop MOTD 4.0.0 stable on `new`
+![Workshop MOTD Preview](https://raw.githubusercontent.com/Julesc013/motd/bd9ef8d98dcecbafe71fe4e98b6152e339cca3d4/python/examples/stable/workshop-80x50.png)
 
 **[Interactive Workshop MOTD V4](python/README.md)** provides a single-file Python
 runtime plus a small Bash SSH hook. Stable 4.0.0 adds a blank line before the
