@@ -1,5 +1,7 @@
 # motd
 
+![Workshop MOTD Preview](https://raw.githubusercontent.com/Julesc013/motd/bd9ef8d98dcecbafe71fe4e98b6152e339cca3d4/python/examples/stable/workshop-80x50.png)
+
 A small configurator for messages of the day. Start from a preset, preview the sections and presentation, then generate a standalone shell script or a static login notice.
 
 The configurator needs **Python 3.8 or later**. It contains a readable, licensed TOML parser for Python versions before 3.11; no package download is needed. Generation, inspection and previews are portable across Linux, macOS and Windows. Generated displays do not need Python, TOML, this repository, or the configurator at login. Choose **Bash, Zsh, portable sh, fish, native PowerShell or a CMD launcher**, or export static text. Their prerequisites and collector coverage differ; see the [compatibility guide](docs/compatibility.md).
