@@ -1,5 +1,3 @@
-# motd
-
 ![Workshop MOTD Preview](https://raw.githubusercontent.com/Julesc013/motd/bd9ef8d98dcecbafe71fe4e98b6152e339cca3d4/python/examples/stable/workshop-80x50.png)
 
 A small configurator for messages of the day. Start from a preset, preview the sections and presentation, then generate a standalone shell script or a static login notice.
